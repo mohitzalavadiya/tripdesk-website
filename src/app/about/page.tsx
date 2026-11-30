@@ -81,7 +81,7 @@ export default function AboutPage() {
                 Experience {BRAND.name} Today
               </h4>
               <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 max-w-md">
-                Explore our full feature suite risk-free with our 7-day free trial on the Starter plan.
+                {BRAND.name} is currently free to use. Access the platform and manage your travel agency operations without a subscription fee.
               </p>
             </div>
             <div className="mt-5 sm:mt-0 shrink-0">

@@ -19,7 +19,7 @@ export function FaqPreviewSection() {
             We&apos;ve got answers.
           </h2>
           <p className="mt-3 sm:mt-5 text-sm sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-            Everything you need to know about {BRAND.name}, our 7-day free trial, and onboarding.
+            Everything you need to know about {BRAND.name}, free access, and onboarding.
           </p>
         </div>
 
@@ -29,7 +29,7 @@ export function FaqPreviewSection() {
 
         <div className="mt-12 text-center">
           <p className="text-sm text-slate-600">
-            Have more questions about specific features, custom workflows, or billing?
+            Have more questions about specific features, custom workflows, or getting started?
           </p>
           <Link
             href="/faq"

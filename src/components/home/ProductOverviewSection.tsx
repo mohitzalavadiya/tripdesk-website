@@ -16,10 +16,10 @@ import {
 const MODULES = [
   {
     icon: Users,
-    title: 'Customer CRM',
-    tag: 'CONTACTS & ROSTERS',
+    title: 'Customer CRM & Enquiries',
+    tag: 'ENQUIRIES & FOLLOW-UPS',
     description:
-      'Store complete customer profiles, family passenger rosters, passport notes, and lifetime booking history in one searchable database.',
+      'Manage customer profiles, travel enquiries, follow-up activities, and interaction history alongside trips and bookings in one database.',
     href: '/features#crm',
   },
   {
@@ -89,7 +89,7 @@ export function ProductOverviewSection() {
           <h2 className="text-2xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-slate-950 leading-[1.14] sm:leading-[1.1]">
             Built for everything you do.
             <br />
-            From inquiry to final tax invoice.
+            From enquiry to final tax invoice.
           </h2>
           <p className="mt-3.5 sm:mt-5 text-xs sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Eight tightly synchronized modules built specifically for travel operators, destination

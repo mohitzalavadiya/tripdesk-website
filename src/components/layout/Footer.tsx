@@ -51,9 +51,11 @@ export function Footer() {
               <li>
                 <a
                   href={APP_SIGNUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-indigo-400 font-semibold hover:text-indigo-300 transition-colors inline-flex items-center gap-1"
                 >
-                  Start Free Trial →
+                  Get Started Free →
                 </a>
               </li>
             </ul>

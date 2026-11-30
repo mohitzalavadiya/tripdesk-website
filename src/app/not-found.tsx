@@ -37,8 +37,8 @@ export default function NotFound() {
           </div>
 
           <div className="mt-10 pt-6 border-t border-slate-100 flex items-center justify-center gap-6 text-xs text-slate-500">
-            <Link href="/pricing" className="hover:text-indigo-600 transition-colors">
-              Pricing Plans
+            <Link href="/faq" className="hover:text-indigo-600 transition-colors">
+              FAQ
             </Link>
             <Link href="/how-it-works" className="hover:text-indigo-600 transition-colors">
               How It Works

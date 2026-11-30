@@ -4,25 +4,29 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import {
   ChevronRight,
-  ChevronDown,
   Star,
   CheckCircle2,
   Calendar,
   FileCheck,
 } from 'lucide-react';
+import { APP_SIGNUP_URL, BRAND } from '@/lib/constants';
 
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden pt-8 sm:pt-12 lg:pt-14 pb-0 bg-[#F9F9F6]">
       <Container size="default">
-        {/* Centered Editorial Header (Locked to 2 Lines on Desktop matching Perk) */}
+        {/* Centered Editorial Header */}
         <div className="max-w-5xl lg:max-w-6xl mx-auto text-center">
-          <h1 className="text-[24px] xs:text-[28px] sm:text-5xl lg:text-[70px] xl:text-[76px] font-black tracking-tight text-slate-950 leading-[1.14] sm:leading-[1.05] break-words">
-            Automate travel, itineraries,<br className="hidden sm:inline" /> and bookings in one platform
+          <h1 className="text-[24px] xs:text-[28px] sm:text-5xl lg:text-[56px] xl:text-[62px] font-black tracking-tight text-slate-950 leading-[1.14] sm:leading-[1.08] break-words">
+            Manage Your Travel Agency<br className="hidden sm:inline" /> and Customer Relationships in One Place.
           </h1>
 
+          <p className="mt-3.5 sm:mt-5 text-xs sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            From customer enquiries and follow-ups to trips, quotations and bookings — manage your travel agency operations with {BRAND.name}.
+          </p>
+
           {/* Review / Social Proof Rating Strip (Perk Style: Crisp Dark Stars) */}
-          <div className="mt-3.5 sm:mt-5 flex items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-semibold text-slate-900">
+          <div className="mt-3.5 sm:mt-4 flex items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-semibold text-slate-900">
             {/* Circular G Badge */}
             <div className="h-4 w-4 sm:h-4.5 sm:w-4.5 rounded-full border border-slate-900 flex items-center justify-center text-[9px] sm:text-[10px] font-black text-slate-900 shrink-0">
               G
@@ -38,23 +42,29 @@ export function HeroSection() {
             <span className="font-bold text-slate-900 tracking-tight">+100 reviews</span>
           </div>
 
-          {/* Dual Pill Action Buttons (Brand Logo Color Combination: Indigo-600 + Slate White Pill) */}
+          {/* Dual Pill Action Buttons */}
           <div className="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5">
-            <Link
-              href="/request-demo"
+            <a
+              href={APP_SIGNUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-base font-bold shadow-md shadow-indigo-600/25 transition-all w-full sm:w-auto"
             >
-              <span>Book a demo</span>
+              <span>{BRAND.primaryCta}</span>
               <ChevronRight className="h-4 w-4 stroke-[2.5]" />
-            </Link>
-            <a
-              href="#product-overview"
+            </a>
+            <Link
+              href="/request-demo"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-900 border border-slate-300 px-5 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-base font-bold shadow-xs transition-all w-full sm:w-auto"
             >
-              <span>Explore our product</span>
-              <ChevronDown className="h-4 w-4 stroke-[2.5] text-slate-500" />
-            </a>
+              <span>{BRAND.secondaryCta}</span>
+              <ChevronRight className="h-4 w-4 stroke-[2.5] text-slate-500" />
+            </Link>
           </div>
+
+          <p className="mt-3 text-xs sm:text-sm font-semibold text-emerald-700">
+            Currently Free to Use.
+          </p>
         </div>
 
         {/* Device Showcase (1300px max container with Laptop SaaS Dashboard + Overlapping Phone & Quotations Card) */}

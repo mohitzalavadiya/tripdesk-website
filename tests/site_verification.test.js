@@ -30,7 +30,6 @@ async function testSuite() {
   const pages = [
     { path: '/', titlePart: 'Your Travel Desk' },
     { path: '/features', titlePart: 'Features' },
-    { path: '/pricing', titlePart: 'Pricing' },
     { path: '/how-it-works', titlePart: 'How It Works' },
     { path: '/request-demo', titlePart: 'Request a Demo' },
     { path: '/about', titlePart: 'About' },
@@ -62,14 +61,13 @@ async function testSuite() {
     console.log(`[PASS] ${page.path} (Status: 200, Content verified)`);
   }
 
-  // --- 3. Testing Static Screenshot Assets ---
-  console.log('\n--- 3. Testing Screenshot Assets ---');
+  // --- 3. Testing Static Screenshot & Favicon Assets ---
+  console.log('\n--- 3. Testing Screenshot & Favicon Assets ---');
   const screenshots = [
     '/screenshots/dashboard.png',
     '/screenshots/trips.png',
     '/screenshots/quotations.png',
     '/screenshots/bookings.png',
-    '/screenshots/pricing.png',
   ];
 
   for (const asset of screenshots) {
@@ -176,15 +174,22 @@ async function testSuite() {
     assert.fail(`Mock webhook test suite failed: ${err.message}`);
   }
 
-  // --- 7. Pricing Verification ---
-  console.log('\n--- 7. Pricing & Currency Verification ---');
-  const pricingHtmlRes = await fetch(`${baseUrl}/pricing`);
-  const pricingHtml = await pricingHtmlRes.text();
-  assert(pricingHtml.includes('₹499'), 'Pricing page must include canonical ₹499 monthly price');
-  assert(pricingHtml.includes('₹999'), 'Pricing page must include canonical ₹999 monthly price');
-  assert(pricingHtml.includes('₹4,999'), 'Pricing page must include canonical ₹4,999 yearly price');
-  assert(pricingHtml.includes('₹9,999'), 'Pricing page must include canonical ₹9,999 yearly price');
-  console.log('[PASS] Verified canonical INR pricing (₹499, ₹999, ₹4,999, ₹9,999) on /pricing');
+  // --- 7. Free Access, Removed Pricing & Favicon Verification ---
+  console.log('\n--- 7. Free Access, Removed Pricing & Favicon Verification ---');
+  const homeHtmlRes = await fetch(`${baseUrl}/`);
+  const homeHtml = await homeHtmlRes.text();
+  assert(homeHtml.replace(/<!--\s*-->/g, '').includes('Your Travel Desk is Free to Use'), 'Homepage must communicate free access');
+  assert(!homeHtml.includes('₹499') && !homeHtml.includes('₹999'), 'Homepage must not contain outdated INR pricing');
+  assert(!homeHtml.includes('7-Day Free Trial'), 'Homepage must not contain outdated 7-Day Free Trial copy');
+
+  const removedPricingRes = await fetch(`${baseUrl}/pricing`);
+  assert.strictEqual(removedPricingRes.status, 404, 'Removed /pricing route must return 404');
+
+  const faviconRes = await fetch(`${baseUrl}/favicon.ico`);
+  assert.strictEqual(faviconRes.status, 200, '/favicon.ico must return HTTP 200');
+  const pngIconRes = await fetch(`${baseUrl}/logo-mark.png`);
+  assert.strictEqual(pngIconRes.status, 200, '/logo-mark.png must return HTTP 200');
+  console.log('[PASS] Verified free-access messaging, 404 on /pricing, and favicon availability');
 
   console.log('\n=============================================');
   console.log('ALL PHASE 1 REMEDIATION TESTS PASSED (100%)');

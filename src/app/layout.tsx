@@ -14,26 +14,39 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700', '800'],
 });
 
+const SEO_TITLE = `${BRAND.name} — Travel Agency Management Software with CRM`;
+const SEO_DESCRIPTION =
+  'Manage customer enquiries, CRM follow-ups, trips, quotations and bookings with Your Travel Desk. Travel agency management software, currently free to use.';
+
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_SITE_URL),
   title: {
-    default: `${BRAND.name} — Travel Agency Operating System`,
+    default: SEO_TITLE,
     template: `%s | ${BRAND.name}`,
   },
-  description: BRAND.description,
+  description: SEO_DESCRIPTION,
   keywords: [
-    'travel agency software',
-    'travel agency CRM',
+    'travel agency CRM software',
+    'travel agency management software',
+    'travel enquiry management',
+    'travel agency customer management',
+    'travel agency follow-up management',
+    'travel booking management software',
     'tour operator software India',
-    'DMC software',
     'travel quotation builder',
-    'itinerary management system',
-    'travel booking software',
-    'travel agency billing software',
   ],
   authors: [{ name: 'Your Travel Desk' }],
   creator: 'Your Travel Desk',
   publisher: 'Your Travel Desk',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/logo-mark.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: [
+      { url: '/logo-mark.png', type: 'image/png', sizes: '512x512' },
+    ],
+  },
   robots: {
     index: true,
     follow: true,
@@ -42,8 +55,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: CANONICAL_SITE_URL,
-    title: `${BRAND.name} — Travel Agency Operating System`,
-    description: BRAND.description,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     siteName: BRAND.name,
     images: [
       {
@@ -56,8 +69,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${BRAND.name} — Travel Agency Operating System`,
-    description: BRAND.description,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     images: [`${CANONICAL_SITE_URL}/screenshots/dashboard.png`],
   },
   alternates: {
@@ -69,16 +82,10 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: BRAND.name,
+  url: CANONICAL_SITE_URL,
   operatingSystem: 'Web Browser (Cloud SaaS)',
   applicationCategory: 'BusinessApplication',
-  description: BRAND.description,
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'INR',
-    lowPrice: '499',
-    highPrice: '999',
-    offerCount: '2',
-  },
+  description: SEO_DESCRIPTION,
   author: {
     '@type': 'Organization',
     name: BRAND.name,
@@ -94,7 +101,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plusJakartaSans.variable} h-full antialiased`}>
       <head>
-        <link rel="icon" href="/logo-mark.svg" type="image/svg+xml" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -11,11 +11,10 @@ export const BRAND = {
   tagline: 'Run Your Entire Travel Agency in One Unified Platform',
   eyebrow: 'Travel Agency Operating System',
   description:
-    'Your Travel Desk is the modern SaaS operating system for small travel agencies, tour operators, and DMCs. Manage customer inquiries, multi-day itineraries, quotation proposals, confirmed bookings, supplier vouchers, invoices, and payments in one place.',
-  primaryCta: 'Start 7-Day Free Trial',
+    'Manage customer enquiries, CRM follow-ups, multi-day itineraries, quotation proposals, confirmed bookings, supplier vouchers, invoices, and payments in one place.',
+  primaryCta: 'Get Started Free',
   secondaryCta: 'Book a Demo',
-  supportingText: 'Instant access. 7 days free. No credit card required.',
-  trialDays: 7,
+  supportingText: 'Your Travel Desk is currently free to use. No subscription fee.',
   contactEmail: 'supportyourtraveldesk@gmail.com',
   supportEmail: 'supportyourtraveldesk@gmail.com',
 } as const;
@@ -23,7 +22,6 @@ export const BRAND = {
 export const NAV_LINKS = [
   { label: 'Features', href: '/features' },
   { label: 'How It Works', href: '/how-it-works' },
-  { label: 'Pricing', href: '/pricing' },
   { label: 'FAQ', href: '/faq' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
@@ -31,7 +29,6 @@ export const NAV_LINKS = [
 
 export const FOOTER_PRODUCT_LINKS = [
   { label: 'Core Features', href: '/features' },
-  { label: 'Pricing & Plans', href: '/pricing' },
   { label: 'Workflow & How It Works', href: '/how-it-works' },
   { label: 'Request a Demo', href: '/request-demo' },
 ] as const;
@@ -44,7 +41,7 @@ export const FOOTER_COMPANY_LINKS = [
 
 export const FOOTER_RESOURCE_LINKS = [
   { label: 'Frequently Asked Questions', href: '/faq' },
-  { label: 'Free Trial Signup', href: APP_SIGNUP_URL, isExternal: true },
+  { label: 'Get Started Free', href: APP_SIGNUP_URL, isExternal: true },
 ] as const;
 
 export const FOOTER_LEGAL_LINKS = [
@@ -52,60 +49,64 @@ export const FOOTER_LEGAL_LINKS = [
   { label: 'Terms of Service', href: '/terms' },
 ] as const;
 
-// Verified Pricing from Staging Subscription Configuration
-export const PRICING_PLANS = [
+export const CRM_PIPELINE_STAGES = [
+  'New',
+  'Contacted',
+  'Qualified',
+  'Follow-Up',
+  'Quotation Sent',
+  'Negotiation',
+  'Converted',
+] as const;
+
+export const CRM_FEATURES = [
   {
-    id: 'starter',
-    name: 'Starter',
-    // badge: '7-Day Free Trial Included',
-    tagline: 'Essential travel planning & quotation workflow for boutique operators.',
-    monthlyPrice: 499,
-    yearlyPrice: 4999, // ~₹416/mo (Save ~17%)
-    monthlyDisplay: '₹499',
-    yearlyDisplay: '₹4,999',
-    yearlySavings: 'Save ~17%',
-    popular: false,
-    ctaText: 'Choose Starter',
-    ctaHref: APP_SIGNUP_URL,
-    isExternal: true,
-    features: [
-      'Up to 20 Trips per month',
-      'Up to 20 Quotations per month',
-      'Up to 20 Bookings per month',
-      'Unlimited Customers & Traveler Profiles',
-      'Custom Itinerary & Trip Workspaces',
-      'Hotels, Vehicles & Rates Master Library',
-      'Invoice & Payment Ledger Tracking',
-      'Email & Community Support',
-    ],
-    limitsNote: 'Monthly counts reset each billing cycle. Overages require upgrade.',
+    id: 'enquiry-management',
+    badge: 'Enquiry Management',
+    title: 'Manage Every Travel Enquiry in One Place',
+    description:
+      'Keep customer travel enquiries organized with destination, travel dates, passenger counts, budget, and notes instead of managing everything through scattered messages and spreadsheets.',
+    icon: 'Inbox',
   },
   {
-    id: 'professional',
-    name: 'Professional',
-    badge: 'Most Popular for Growing Agencies',
-    tagline: 'Comprehensive operating suite for established agencies and tour desks.',
-    monthlyPrice: 999,
-    yearlyPrice: 9999, // ~₹833/mo (Save ~17%)
-    monthlyDisplay: '₹999',
-    yearlyDisplay: '₹9,999',
-    yearlySavings: 'Save ~17%',
-    popular: true,
-    ctaText: 'Choose Professional',
-    ctaHref: APP_SIGNUP_URL,
-    isExternal: true,
-    features: [
-      'Unlimited Trips (No monthly cap)',
-      'Unlimited Quotations & Proposal Exports',
-      'Unlimited Confirmed Bookings',
-      'Unlimited Customers & Complete History',
-      'Custom Agency Logo on Vouchers & Invoices',
-      'Advanced Executive Dashboard & Margin Reports',
-      'Quotation Conversion Funnel & Lead Win Rates',
-      'Customer Feedback & Review Tracking',
-      'Priority Support with Dedicated Desk',
-    ],
-    limitsNote: 'Zero workflow limitations. Scale your operations freely.',
+    id: 'crm-pipeline',
+    badge: 'CRM Pipeline',
+    title: 'Track Enquiries from First Contact to Booking',
+    description:
+      'See where each enquiry stands across supported stages—New, Contacted, Qualified, Follow-Up, Quotation Sent, Negotiation, and Converted (upon booking confirmation), or Lost and Cancelled.',
+    icon: 'GitBranch',
+  },
+  {
+    id: 'follow-up-management',
+    badge: 'Follow-up Management',
+    title: 'Never Lose Track of Customer Follow-ups',
+    description:
+      'Organize upcoming and pending follow-ups, filter overdue or today’s activities, record outcomes, and keep customer communication moving.',
+    icon: 'CalendarClock',
+  },
+  {
+    id: 'customer-management',
+    badge: 'Customer Management',
+    title: 'Keep Customer Information Organized',
+    description:
+      'Manage customer profiles and contact details alongside their enquiries, trips, quotations, and bookings in one connected workspace.',
+    icon: 'Users',
+  },
+  {
+    id: 'interaction-history',
+    badge: 'Interaction History',
+    title: 'Keep Track of Customer Interactions',
+    description:
+      'Record customer conversations and follow-up activities in an enquiry timeline so your team can understand the history of each enquiry.',
+    icon: 'MessageSquareText',
+  },
+  {
+    id: 'enquiry-to-booking',
+    badge: 'Enquiry-to-Booking Workflow',
+    title: 'Move from Enquiry to Confirmed Booking',
+    description:
+      'Connect your CRM workflow with trips, quotations, and bookings. Convert qualified customer enquiries into trip workspaces and continue through quotation and booking confirmation.',
+    icon: 'ArrowRightLeft',
   },
 ] as const;
 
@@ -181,7 +182,7 @@ export const PRODUCT_MODULES = [
     longDesc: 'Maintain high trust with travelers. Your clients see your travel agency name and logo on every generated document, reinforcing your professional brand credibility.',
     badge: 'Brand Presence',
     icon: 'ShieldCheck',
-    screenshot: '/screenshots/pricing.png',
+    screenshot: '/screenshots/quotations.png',
   },
 ] as const;
 
@@ -232,16 +233,34 @@ export const FAQ_ITEMS = [
       'It is designed for boutique travel agencies, customized holiday planners, outbound & inbound tour operators, and destination management companies looking to replace fragmented spreadsheets, disorganized WhatsApp chats, and disconnected invoicing tools.',
   },
   {
-    category: 'Pricing & Trial',
-    question: 'How does the 7-day free trial work?',
+    category: 'General',
+    question: 'Is Your Travel Desk free to use?',
     answer:
-      'You can sign up for the Starter plan with a full 7-day free trial. You get immediate access to all core travel management modules—no credit card or upfront payment required. After 7 days, you can choose to subscribe to Starter (₹499/mo) or Professional (₹999/mo).',
+      'Yes. Your Travel Desk is currently available free of charge. You can access the platform and manage your travel agency operations without a subscription fee.',
   },
   {
-    category: 'Pricing & Trial',
-    question: 'What are the limits on the Starter plan?',
+    category: 'CRM & Enquiries',
+    question: 'Does Your Travel Desk include CRM?',
     answer:
-      'The Starter plan (₹499/mo or ₹4,999/yr) includes up to 20 trips, 20 quotations, and 20 bookings per month, with unlimited customers. For unlimited trips, quotes, bookings, and custom agency branding, you can upgrade to the Professional plan (₹999/mo or ₹9,999/yr).',
+      'Yes. Your Travel Desk includes CRM functionality to help travel agencies organize customer enquiries, manage follow-ups, and track their enquiry pipeline.',
+  },
+  {
+    category: 'CRM & Enquiries',
+    question: 'Can I manage customer follow-ups?',
+    answer:
+      'Yes. You can organize, schedule, reschedule, and track pending or overdue customer follow-up activities within the CRM workflow.',
+  },
+  {
+    category: 'CRM & Enquiries',
+    question: 'Can I track enquiries through the booking process?',
+    answer:
+      'Yes. You can track enquiries through supported CRM stages (New, Contacted, Qualified, Follow-Up, Quotation Sent, Negotiation, Converted, Lost, or Cancelled) and convert qualified enquiries into trip, quotation, and booking workflows.',
+  },
+  {
+    category: 'CRM & Enquiries',
+    question: 'Is the CRM included in the free application?',
+    answer:
+      'Yes. Your Travel Desk is currently free to use, and its CRM functionality is part of the application.',
   },
   {
     category: 'Features & Workflow',

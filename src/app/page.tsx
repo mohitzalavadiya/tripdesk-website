@@ -3,11 +3,12 @@ import type { Metadata } from 'next';
 import { HeroSection } from '@/components/home/HeroSection';
 import { CapabilitiesStrip } from '@/components/home/CapabilitiesStrip';
 import { ProblemSection } from '@/components/home/ProblemSection';
+import { CrmSection } from '@/components/home/CrmSection';
 import { ProductOverviewSection } from '@/components/home/ProductOverviewSection';
 import { ProductScreensSection } from '@/components/home/ProductScreensSection';
 import { WhyTripDeskSection } from '@/components/home/WhyTripDeskSection';
 import { HowItWorksSection } from '@/components/home/HowItWorksSection';
-import { PricingPreviewSection } from '@/components/home/PricingPreviewSection';
+import { FreeAccessSection } from '@/components/home/FreeAccessSection';
 import { BookDemoSection } from '@/components/home/BookDemoSection';
 import { FaqPreviewSection } from '@/components/home/FaqPreviewSection';
 import { FinalCtaSection } from '@/components/home/FinalCtaSection';
@@ -30,7 +31,10 @@ export default function HomePage() {
       {/* 3. Problem / The Struggle */}
       <ProblemSection />
 
-      {/* 4. Product Overview (8 Modules) */}
+      {/* 4. Built-in CRM */}
+      <CrmSection />
+
+      {/* 5. Product Overview (8 Modules) */}
       <ProductOverviewSection />
 
       {/* 5. Inside the Platform: Editorial Screen Spotlights */}
@@ -42,8 +46,8 @@ export default function HomePage() {
       {/* 7. How It Works (6-Stage Lifecycle) */}
       <HowItWorksSection />
 
-      {/* 8. Pricing Preview */}
-      <PricingPreviewSection />
+      {/* 8. Free Access */}
+      <FreeAccessSection />
 
       {/* 9. Book a Demo */}
       <BookDemoSection />

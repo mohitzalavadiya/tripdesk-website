@@ -10,7 +10,7 @@ import { ArrowRight, MessageSquare } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Frequently Asked Questions — Your Travel Desk',
   description:
-    'Comprehensive answers to questions about Your Travel Desk software, 7-day free trial, Starter and Professional plans, quotation generation, and onboarding.',
+    'Comprehensive answers to questions about Your Travel Desk CRM, enquiry and follow-up management, free access, quotation generation, and onboarding.',
   alternates: {
     canonical: '/faq',
   },
@@ -25,7 +25,7 @@ export default function FaqPage() {
         <SectionHeading
           eyebrow="Help & Knowledge Base"
           title="Frequently Asked Questions"
-          description={`Find clear answers to common questions about ${BRAND.name}, plan capabilities, data organization, and trial access.`}
+          description={`Find clear answers to common questions about ${BRAND.name}, free access, data organization, and agency workflows.`}
         />
 
         <div className="mt-8 sm:mt-16 space-y-10 sm:space-y-16">
