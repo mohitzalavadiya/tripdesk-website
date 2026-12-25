@@ -60,17 +60,17 @@ export function ScreenshotFrame({
             <div className="h-2.5 w-2.5 rounded-full bg-slate-300 group-hover:bg-emerald-400 transition-colors shrink-0" />
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 rounded-md bg-white px-2 sm:px-3.5 py-1 text-[10px] sm:text-[11px] font-medium text-slate-600 border border-slate-200 shadow-2xs min-w-0 max-w-[140px] sm:max-w-none">
+          <div className="flex items-center gap-1.5 sm:gap-2 rounded-md bg-white px-2 sm:px-3.5 py-1 text-[10px] sm:text-[11px] font-medium text-slate-600 border border-slate-200 shadow-2xs min-w-0 max-w-[160px] sm:max-w-none">
             {Icon ? (
-              <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-indigo-600 shrink-0" />
+              <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#4F46E5] shrink-0" />
             ) : (
-              <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-emerald-500 shrink-0" />
+              <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#4F46E5] shrink-0" />
             )}
             <span className="font-mono text-slate-500 truncate">app.yourtraveldesk.in/{pathSlug}</span>
           </div>
 
           {badge ? (
-            <span className="hidden sm:inline-flex text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/80 px-2.5 py-0.5 rounded-full shrink-0">
+            <span className="hidden sm:inline-flex text-[10px] font-bold text-[#4F46E5] bg-[#EEF2FF] border border-[#4F46E5]/20 px-2.5 py-0.5 rounded-full shrink-0">
               {badge}
             </span>
           ) : (
@@ -114,7 +114,7 @@ export function ScreenshotFrame({
                         )}
                       >
                         {ChipIcon && (
-                          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EEF2FF] text-[#4F46E5]">
                             <ChipIcon className="h-3.5 w-3.5" />
                           </div>
                         )}
@@ -134,11 +134,11 @@ export function ScreenshotFrame({
             <div className="flex h-full w-full flex-col justify-between p-6 sm:p-8 bg-slate-50/60">
               <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-                    {Icon ? <Icon className="h-5 w-5" /> : <div className="h-4 w-4 rounded-sm bg-indigo-600" />}
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EEF2FF] text-[#4F46E5]">
+                    {Icon ? <Icon className="h-5 w-5" /> : <div className="h-4 w-4 rounded-sm bg-[#4F46E5]" />}
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">{title}</h4>
+                    <h4 className="text-sm font-bold text-[#15283F]">{title}</h4>
                     {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
                   </div>
                 </div>
@@ -147,8 +147,8 @@ export function ScreenshotFrame({
               {children}
 
               <div className="flex items-center justify-between pt-3 border-t border-slate-200/80 text-[11px] text-slate-400">
-                <span>Your Travel Desk Operating System</span>
-                <span className="text-indigo-600 font-medium">Verified Module</span>
+                <span>Your Travel Desk Operating Software</span>
+                <span className="text-[#4F46E5] font-medium">Verified Module</span>
               </div>
             </div>
           )}

@@ -20,6 +20,7 @@ export default function TermsPage() {
           eyebrow="Terms & Conditions"
           title="Terms of Service"
           description="Guidelines and terms governing your use of Your Travel Desk."
+          titleAs="h1"
         />
 
         <div className="mt-6 mb-6 pb-3 border-b border-slate-200 text-xs sm:text-sm text-slate-500">

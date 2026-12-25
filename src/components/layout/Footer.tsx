@@ -8,33 +8,28 @@ import {
   FOOTER_COMPANY_LINKS,
   FOOTER_RESOURCE_LINKS,
   FOOTER_LEGAL_LINKS,
-  APP_SIGNUP_URL,
 } from '@/lib/constants';
 import { CookiePreferencesButton } from '@/components/analytics/CookiePreferencesButton';
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-[#0F172A] text-slate-400">
-      <Container size="default" className="py-10 sm:py-16 lg:py-20">
+    <footer className="border-t border-[#1E3756] bg-[#15283F] text-slate-300">
+      <Container size="default" className="py-12 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-6">
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <BrandLogo variant="dark" showSubtitle />
-            <p className="mt-4 text-sm text-slate-400 max-w-sm leading-relaxed">
+            <p className="mt-4 text-sm font-medium text-white max-w-sm leading-relaxed">
               {BRAND.tagline}
             </p>
-            <p className="mt-2 text-xs text-slate-500 max-w-sm">
-              Purpose-built SaaS for Indian travel agencies, boutique holiday planners, tour operators, and destination management companies worldwide.
+            <p className="mt-2 text-xs text-slate-300/80 max-w-sm leading-relaxed">
+              Travel agency management software with built-in CRM for customer enquiries, follow-ups, trip planning, quotations, bookings, invoices, and payments. Currently free to use.
             </p>
-            {/* <div className="mt-4 flex items-center gap-2 text-xs text-slate-400 font-medium">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Production Infrastructure Ready</span>
-            </div> */}
           </div>
 
           {/* Product Links */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
               Product
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm" role="list">
@@ -42,50 +37,10 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-white transition-colors"
+                    className="text-slate-300 hover:text-[#A5B4FC] transition-colors"
                   >
                     {link.label}
                   </Link>
-                </li>
-              ))}
-              <li>
-                <a
-                  href={APP_SIGNUP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-indigo-400 font-semibold hover:text-indigo-300 transition-colors inline-flex items-center gap-1"
-                >
-                  Get Started Free →
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company Links */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
-              Company
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm" role="list">
-              {FOOTER_COMPANY_LINKS.map((link) => (
-                <li key={link.label}>
-                  {'isExternal' in link && link.isExternal ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-slate-400 hover:text-white transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      className="text-slate-400 hover:text-white transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
                 </li>
               ))}
             </ul>
@@ -93,7 +48,7 @@ export function Footer() {
 
           {/* Resources Links */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
               Resources
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm" role="list">
@@ -104,14 +59,44 @@ export function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-slate-400 hover:text-white transition-colors"
+                      className="text-[#A5B4FC] font-semibold hover:text-white transition-colors inline-flex items-center gap-1"
+                    >
+                      {link.label} →
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-slate-300 hover:text-[#A5B4FC] transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company Links */}
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+              Company
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm" role="list">
+              {FOOTER_COMPANY_LINKS.map((link) => (
+                <li key={link.label}>
+                  {'isExternal' in link && link.isExternal ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-300 hover:text-[#A5B4FC] transition-colors"
                     >
                       {link.label}
                     </a>
                   ) : (
                     <Link
                       href={link.href}
-                      className="text-slate-400 hover:text-white transition-colors"
+                      className="text-slate-300 hover:text-[#A5B4FC] transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -123,7 +108,7 @@ export function Footer() {
 
           {/* Legal Links */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
               Legal
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm" role="list">
@@ -131,14 +116,14 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-white transition-colors"
+                    className="text-slate-300 hover:text-[#A5B4FC] transition-colors"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <CookiePreferencesButton className="text-slate-400 hover:text-white transition-colors cursor-pointer text-sm text-left">
+                <CookiePreferencesButton className="text-slate-300 hover:text-[#A5B4FC] transition-colors cursor-pointer text-sm text-left">
                   Cookie Preferences
                 </CookiePreferencesButton>
               </li>
@@ -147,16 +132,17 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-500 text-center sm:text-left">
+        <div className="mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-[#233E5F] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-400 text-center sm:text-left">
           <p>© 2026 {BRAND.name}. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            <Link href="/privacy" className="hover:text-slate-300 transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-slate-300 transition-colors">
-              Terms of Service
-            </Link>
-            <CookiePreferencesButton className="hover:text-slate-300 transition-colors cursor-pointer text-xs" />
+            <a
+              href={`mailto:${BRAND.contactEmail}`}
+              className="hover:text-white transition-colors"
+            >
+              {BRAND.contactEmail}
+            </a>
+            <span className="hidden sm:inline text-slate-600">•</span>
+            <span>Currently Free to Use</span>
           </div>
         </div>
       </Container>

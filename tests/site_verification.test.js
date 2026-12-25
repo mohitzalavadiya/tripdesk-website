@@ -30,6 +30,13 @@ async function testSuite() {
   const pages = [
     { path: '/', titlePart: 'Your Travel Desk' },
     { path: '/features', titlePart: 'Features' },
+    { path: '/features/crm', titlePart: 'Customer Relationship Management' },
+    { path: '/features/trips', titlePart: 'Trip & Itinerary Management' },
+    { path: '/features/quotations', titlePart: 'Quotations' },
+    { path: '/features/bookings', titlePart: 'Booking Operations' },
+    { path: '/features/suppliers', titlePart: 'Suppliers' },
+    { path: '/features/finance', titlePart: 'Invoicing' },
+    { path: '/features/reports', titlePart: 'Executive Dashboard' },
     { path: '/how-it-works', titlePart: 'How It Works' },
     { path: '/request-demo', titlePart: 'Request a Demo' },
     { path: '/about', titlePart: 'About' },
@@ -178,7 +185,7 @@ async function testSuite() {
   console.log('\n--- 7. Free Access, Removed Pricing & Favicon Verification ---');
   const homeHtmlRes = await fetch(`${baseUrl}/`);
   const homeHtml = await homeHtmlRes.text();
-  assert(homeHtml.replace(/<!--\s*-->/g, '').includes('Your Travel Desk is Free to Use'), 'Homepage must communicate free access');
+  assert(homeHtml.replace(/<!--\s*-->/g, '').includes('Your Travel Desk is Currently Free to Use'), 'Homepage must communicate free access');
   assert(!homeHtml.includes('₹499') && !homeHtml.includes('₹999'), 'Homepage must not contain outdated INR pricing');
   assert(!homeHtml.includes('7-Day Free Trial'), 'Homepage must not contain outdated 7-Day Free Trial copy');
 

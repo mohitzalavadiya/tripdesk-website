@@ -2,14 +2,13 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { HeroSection } from '@/components/home/HeroSection';
 import { CapabilitiesStrip } from '@/components/home/CapabilitiesStrip';
-import { ProblemSection } from '@/components/home/ProblemSection';
 import { CrmSection } from '@/components/home/CrmSection';
 import { ProductOverviewSection } from '@/components/home/ProductOverviewSection';
-import { ProductScreensSection } from '@/components/home/ProductScreensSection';
-import { WhyTripDeskSection } from '@/components/home/WhyTripDeskSection';
+import { ProblemSection } from '@/components/home/ProblemSection';
 import { HowItWorksSection } from '@/components/home/HowItWorksSection';
+import { WhyTripDeskSection } from '@/components/home/WhyTripDeskSection';
+import { SecurityAndTrustSection } from '@/components/home/SecurityAndTrustSection';
 import { FreeAccessSection } from '@/components/home/FreeAccessSection';
-import { BookDemoSection } from '@/components/home/BookDemoSection';
 import { FaqPreviewSection } from '@/components/home/FaqPreviewSection';
 import { FinalCtaSection } from '@/components/home/FinalCtaSection';
 
@@ -22,40 +21,35 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
-      {/* 1. Hero */}
+      {/* 1-2. Hero & Dashboard Proof */}
       <HeroSection />
 
-      {/* 2. Core Capabilities Proof Strip */}
+      {/* 3. Real Application Preview Tabs */}
       <CapabilitiesStrip />
 
-      {/* 3. Problem / The Struggle */}
-      <ProblemSection />
-
-      {/* 4. Built-in CRM */}
+      {/* 4. CRM Introduction */}
       <CrmSection />
 
-      {/* 5. Product Overview (8 Modules) */}
+      {/* 5. Travel Agency Operations */}
       <ProductOverviewSection />
 
-      {/* 5. Inside the Platform: Editorial Screen Spotlights */}
-      <ProductScreensSection />
+      {/* 6. Problem and Solution */}
+      <ProblemSection />
 
-      {/* 6. Why Your Travel Desk (High-Contrast Navy Section) */}
-      <WhyTripDeskSection />
-
-      {/* 7. How It Works (6-Stage Lifecycle) */}
+      {/* 7. Complete Workflow */}
       <HowItWorksSection />
 
-      {/* 8. Free Access */}
+      {/* 8-9. Who Uses Your Travel Desk & Team Benefits */}
+      <WhyTripDeskSection />
+
+      {/* 10-11. Security, Support & Product-Focused Trust */}
+      <SecurityAndTrustSection />
+
+      {/* 12. Free Access CTA */}
       <FreeAccessSection />
 
-      {/* 9. Book a Demo */}
-      <BookDemoSection />
-
-      {/* 10. FAQ Preview */}
+      {/* 13. FAQ Preview & Final CTA */}
       <FaqPreviewSection />
-
-      {/* 11. Final Closing CTA */}
       <FinalCtaSection />
     </div>
   );

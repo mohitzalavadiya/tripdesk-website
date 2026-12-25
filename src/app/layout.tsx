@@ -26,14 +26,14 @@ export const metadata: Metadata = {
   },
   description: SEO_DESCRIPTION,
   keywords: [
-    'travel agency CRM software',
     'travel agency management software',
+    'travel agency CRM software',
     'travel enquiry management',
-    'travel agency customer management',
-    'travel agency follow-up management',
+    'travel itinerary management software',
+    'travel quotation software',
     'travel booking management software',
+    'travel agency invoicing software',
     'tour operator software India',
-    'travel quotation builder',
   ],
   authors: [{ name: 'Your Travel Desk' }],
   creator: 'Your Travel Desk',
@@ -106,7 +106,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+      <body className="min-h-full flex flex-col bg-white text-[#15283F] font-sans selection:bg-[#EEF2FF] selection:text-[#15283F]">
         <ScrollToTop />
         <Navbar />
         <main className="flex-1">{children}</main>

@@ -24,19 +24,19 @@ export function Button({
 
   const variantClasses = {
     primary:
-      'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm shadow-indigo-600/25 hover:shadow-md hover:shadow-indigo-600/30 hover:-translate-y-0.5 focus-visible:outline-indigo-600',
+      'bg-[#4F46E5] text-white hover:bg-[#4338CA] shadow-sm shadow-[#4F46E5]/20 hover:shadow-md hover:shadow-[#4F46E5]/25 hover:-translate-y-0.5 focus-visible:outline-[#4F46E5]',
     teal:
-      'bg-teal-600 text-white hover:bg-teal-700 shadow-sm shadow-teal-600/20 hover:shadow-md hover:shadow-teal-600/25 hover:-translate-y-0.5 focus-visible:outline-teal-600',
+      'bg-[#4F46E5] text-white hover:bg-[#4338CA] shadow-sm shadow-[#4F46E5]/20 hover:shadow-md hover:shadow-[#4F46E5]/25 hover:-translate-y-0.5 focus-visible:outline-[#4F46E5]',
     navy:
-      'bg-slate-900 text-white hover:bg-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 focus-visible:outline-slate-900',
+      'bg-[#15283F] text-white hover:bg-[#1E3756] shadow-sm hover:shadow-md hover:-translate-y-0.5 focus-visible:outline-[#15283F]',
     secondary:
-      'bg-slate-100 text-slate-900 hover:bg-slate-200/90 focus-visible:outline-slate-400',
+      'bg-[#F4F7FA] text-[#15283F] hover:bg-[#E7EEF5] focus-visible:outline-[#4F46E5]',
     outline:
-      'border border-slate-200/90 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900 focus-visible:outline-indigo-600 shadow-2xs hover:shadow-xs',
+      'border border-[#DCE4EE] bg-white text-[#15283F] hover:bg-[#F4F7FA] hover:border-[#B9C7D8] focus-visible:outline-[#4F46E5] shadow-2xs hover:shadow-xs',
     outlineDark:
-      'border border-slate-700 bg-slate-800/60 text-white hover:bg-slate-800 hover:border-slate-600 hover:text-white focus-visible:outline-white shadow-xs',
+      'border border-white/25 bg-white/10 text-white hover:bg-white/15 hover:border-white/40 focus-visible:outline-white shadow-xs',
     ghost:
-      'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 focus-visible:outline-indigo-600',
+      'text-slate-600 hover:text-[#15283F] hover:bg-[#F4F7FA] focus-visible:outline-[#4F46E5]',
   }[variant];
 
   const sizeClasses = {

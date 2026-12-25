@@ -8,16 +8,95 @@ export const APP_LOGIN_URL = `${APP_URL}/login`;
 export const BRAND = {
   name: 'Your Travel Desk',
   shortName: 'Your Travel Desk',
-  tagline: 'Run Your Entire Travel Agency in One Unified Platform',
-  eyebrow: 'Travel Agency Operating System',
+  tagline: 'Travel Agency Operating Software',
+  eyebrow: 'Travel Agency Management Software with Built-in CRM',
   description:
-    'Manage customer enquiries, CRM follow-ups, multi-day itineraries, quotation proposals, confirmed bookings, supplier vouchers, invoices, and payments in one place.',
+    'Manage customer enquiries, CRM follow-ups, trips, quotations, confirmed bookings, supplier rate sheets, invoices, and payments in one travel agency workspace. Currently free to use.',
   primaryCta: 'Get Started Free',
   secondaryCta: 'Book a Demo',
   supportingText: 'Your Travel Desk is currently free to use. No subscription fee.',
   contactEmail: 'supportyourtraveldesk@gmail.com',
   supportEmail: 'supportyourtraveldesk@gmail.com',
 } as const;
+
+export const PRODUCT_NAV_ITEMS = [
+  {
+    label: 'Platform Overview',
+    description: 'Explore all CRM and travel operations modules',
+    href: '/features',
+  },
+  {
+    label: 'CRM & Enquiries',
+    description: 'Enquiry pipeline, follow-ups, and interaction history',
+    href: '/features/crm',
+  },
+  {
+    label: 'Trip & Itinerary Management',
+    description: 'Day-wise itineraries, travelers, stays, and activities',
+    href: '/features/trips',
+  },
+  {
+    label: 'Quotations & Proposals',
+    description: 'Trip-linked quotes with markups, taxes, and share links',
+    href: '/features/quotations',
+  },
+  {
+    label: 'Bookings & Vouchers',
+    description: 'Confirmed bookings, hotel/vehicle dispatches, and vouchers',
+    href: '/features/bookings',
+  },
+  {
+    label: 'Suppliers & Rate Sheets',
+    description: 'Centralized hotels, vehicles, activities, and contracted tariffs',
+    href: '/features/suppliers',
+  },
+  {
+    label: 'Invoices & Payments',
+    description: 'Tax/GST invoices, customer payments, and supplier payables',
+    href: '/features/finance',
+  },
+  {
+    label: 'Reports & Analytics',
+    description: 'Sales, receivables, margins, and CSV/PDF report exports',
+    href: '/features/reports',
+  },
+] as const;
+
+export const SOLUTIONS_NAV_ITEMS = [
+  {
+    label: 'Who Uses Your Travel Desk',
+    description: 'Travel agencies, holiday planners, tour operators, and DMCs',
+    href: '/#audiences',
+  },
+  {
+    label: 'Owner & Team Benefits',
+    description: 'Role-based permissions for agency owners and staff',
+    href: '/#team-benefits',
+  },
+  {
+    label: 'Enquiry-to-Booking Workflow',
+    description: 'Step-by-step connected travel agency lifecycle',
+    href: '/how-it-works',
+  },
+] as const;
+
+export const RESOURCES_NAV_ITEMS = [
+  {
+    label: 'How It Works',
+    description: 'See how CRM connects with trips, quotes, and bookings',
+    href: '/how-it-works',
+  },
+  {
+    label: 'Frequently Asked Questions',
+    description: 'Answers on CRM, workflows, data, and free access',
+    href: '/faq',
+  },
+  {
+    label: 'Request a Demo',
+    description: 'Schedule a guided walkthrough for your agency',
+    href: '/request-demo',
+  },
+] as const;
 
 export const NAV_LINKS = [
   { label: 'Features', href: '/features' },
@@ -28,20 +107,27 @@ export const NAV_LINKS = [
 ] as const;
 
 export const FOOTER_PRODUCT_LINKS = [
-  { label: 'Core Features', href: '/features' },
-  { label: 'Workflow & How It Works', href: '/how-it-works' },
+  { label: 'Platform Overview', href: '/features' },
+  { label: 'CRM & Enquiries', href: '/features/crm' },
+  { label: 'Trip & Itinerary Management', href: '/features/trips' },
+  { label: 'Quotations & Proposals', href: '/features/quotations' },
+  { label: 'Bookings & Vouchers', href: '/features/bookings' },
+  { label: 'Suppliers & Rate Sheets', href: '/features/suppliers' },
+  { label: 'Invoices & Payments', href: '/features/finance' },
+  { label: 'Reports & Analytics', href: '/features/reports' },
+] as const;
+
+export const FOOTER_RESOURCE_LINKS = [
+  { label: 'How It Works', href: '/how-it-works' },
+  { label: 'Frequently Asked Questions', href: '/faq' },
   { label: 'Request a Demo', href: '/request-demo' },
+  { label: 'Get Started Free', href: APP_SIGNUP_URL, isExternal: true },
 ] as const;
 
 export const FOOTER_COMPANY_LINKS = [
   { label: 'About Us', href: '/about' },
   { label: 'Contact Support', href: '/contact' },
   { label: 'Agency Login', href: APP_LOGIN_URL, isExternal: true },
-] as const;
-
-export const FOOTER_RESOURCE_LINKS = [
-  { label: 'Frequently Asked Questions', href: '/faq' },
-  { label: 'Get Started Free', href: APP_SIGNUP_URL, isExternal: true },
 ] as const;
 
 export const FOOTER_LEGAL_LINKS = [
@@ -81,7 +167,7 @@ export const CRM_FEATURES = [
     badge: 'Follow-up Management',
     title: 'Never Lose Track of Customer Follow-ups',
     description:
-      'Organize upcoming and pending follow-ups, filter overdue or today’s activities, record outcomes, and keep customer communication moving.',
+      'Organize upcoming and pending follow-ups, filter overdue or today’s activities, record structured outcomes, and keep customer communication moving.',
     icon: 'CalendarClock',
   },
   {
@@ -110,112 +196,127 @@ export const CRM_FEATURES = [
   },
 ] as const;
 
-// Verified Core Product Modules from Staging
 export const PRODUCT_MODULES = [
   {
+    id: 'crm',
+    slug: 'crm',
+    title: 'CRM, Enquiries & Customers',
+    shortDesc: 'Track travel enquiries, follow-up schedules, interaction history, and customer profiles in one connected pipeline.',
+    longDesc: 'Capture enquiry requirements, organize pending and overdue follow-ups, record interactions on a unified timeline, and convert qualified enquiries directly into trip workspaces.',
+    badge: 'Built-in CRM',
+    icon: 'Users',
+    screenshot: '/screenshots/dashboard.png',
+    href: '/features/crm',
+  },
+  {
     id: 'trips',
+    slug: 'trips',
     title: 'Trip Workspaces & Itineraries',
-    shortDesc: 'Build multi-day travel itineraries with destinations, schedules, passenger details, and costing in one central view.',
-    longDesc: 'Stop juggling Word docs and messy folders. Create structured day-by-day itineraries with flight details, hotel check-ins, transfers, and activities. Every itinerary is linked directly to your customer profile and costing ledger.',
-    badge: 'Operations & Itineraries',
+    shortDesc: 'Plan multi-day travel itineraries with destinations, travel dates, passenger lists, stays, and activities.',
+    longDesc: 'Replace scattered Word documents with structured trip workspaces. Organize destinations, day-wise itinerary items, traveler rosters, hotel stays, and vehicle transfers in one central view.',
+    badge: 'Trip Planning',
     icon: 'Compass',
     screenshot: '/screenshots/trips.png',
+    href: '/features/trips',
   },
   {
     id: 'quotations',
-    title: 'Fast Quotations & Proposals',
-    shortDesc: 'Generate client-ready commercial proposals directly from trip workspaces with automated costing and markup.',
-    longDesc: 'Speed up proposal turnaround times. Build multi-option quotations with real-time hotel and vehicle rates, custom agency margins, and clean presentation that clients understand and accept faster.',
-    badge: 'Commercial Proposals',
+    slug: 'quotations',
+    title: 'Quotations & Commercial Proposals',
+    shortDesc: 'Generate client-ready quotations from trips with markups, discounts, taxes, and shareable links.',
+    longDesc: 'Assemble quotations directly from your trip workspace. Configure agency markups, discounts, and tax percentages, track Draft, Sent, Viewed, and Accepted statuses, and share client-facing proposal links.',
+    badge: 'Quotations',
     icon: 'FileText',
     screenshot: '/screenshots/quotations.png',
+    href: '/features/quotations',
   },
   {
     id: 'bookings',
+    slug: 'bookings',
     title: 'Confirmed Bookings & Vouchers',
-    shortDesc: 'Lock in confirmed services, generate supplier rooming vouchers, and track travel statuses in real time.',
-    longDesc: 'Transform accepted quotations into confirmed operational bookings with a single click. Maintain booking reference codes, supplier vouchers, room allocations, and track whether a trip is Planning, Confirmed, On Trip, or Completed.',
-    badge: 'Active Operations',
+    shortDesc: 'Convert accepted quotations into confirmed bookings, manage confirmations, and generate travel vouchers.',
+    longDesc: 'Create confirmed bookings with dedicated reference numbers, coordinate hotel confirmations and vehicle dispatches, and generate hotel, vehicle, activity, and booking documents.',
+    badge: 'Booking Operations',
     icon: 'CalendarCheck',
     screenshot: '/screenshots/bookings.png',
+    href: '/features/bookings',
   },
   {
-    id: 'customers',
-    title: 'Customer Directory & Travel History',
-    shortDesc: 'Centralize traveler profiles, passport notes, dietary preferences, and multi-trip history in a unified CRM.',
-    longDesc: 'Keep every client relationship intact. View all past, present, and upcoming trips for each customer, along with total lifetime spend, contact records, and quick quotation re-engagement.',
-    badge: 'Agency CRM',
-    icon: 'Users',
-    screenshot: '/screenshots/dashboard.png',
-  },
-  {
-    id: 'rates',
-    title: 'Hotels, Vehicles & Rate Sheets',
-    shortDesc: 'Maintain master supplier contracts, seasonal room rates, vehicle tariffs, and activity prices.',
-    longDesc: 'No more searching through supplier emails or PDF price sheets. Store contracted room tariffs, extra bed charges, meal plans, and taxi rates in a reusable database ready to inject into any quotation.',
-    badge: 'Resource Master',
+    id: 'suppliers',
+    slug: 'suppliers',
+    title: 'Suppliers, Hotels, Vehicles & Rate Sheets',
+    shortDesc: 'Maintain destinations, hotels, room types, meal plans, vehicle records, activities, and supplier rate sheets.',
+    longDesc: 'Store contracted hotel tariffs, seasonal rate sheets, transport options, sightseeing activities, and supplier contacts in one searchable resource library ready to apply to trips.',
+    badge: 'Supplier Management',
     icon: 'Building2',
     screenshot: '/screenshots/dashboard.png',
+    href: '/features/suppliers',
   },
   {
     id: 'finance',
-    title: 'Invoicing & Payment Collections',
-    shortDesc: 'Issue professional tax invoices, record partial milestone installments, and track receivables automatically.',
-    longDesc: 'Maintain complete financial clarity. Generate branded invoices directly from confirmed bookings, log bank and UPI installment collections, monitor supplier payables, and see gross profit margins per trip.',
+    slug: 'finance',
+    title: 'Invoices, Payments & Supplier Payables',
+    shortDesc: 'Issue invoices with tax/GST support, record partial customer payments, and track receivables and payables.',
+    longDesc: 'Generate invoices from confirmed bookings with tax and GST breakdowns, log customer payments and installments, monitor pending receivables, and track supplier payables and payouts.',
     badge: 'Finance & Ledgers',
     icon: 'CreditCard',
     screenshot: '/screenshots/dashboard.png',
+    href: '/features/finance',
   },
   {
-    id: 'analytics',
-    title: 'Executive Dashboards & Conversion Funnel',
-    shortDesc: 'Monitor total bookings, quotation win rates, receivables, and top destination trends at a glance.',
-    longDesc: 'Make data-backed decisions. Track inquiries received, quotes sent, quotes viewed, quotes accepted, and net revenue. Identify your highest-grossing destinations and top repeat clients.',
-    badge: 'Executive Suite',
+    id: 'reports',
+    slug: 'reports',
+    title: 'Executive Dashboard & Reports',
+    shortDesc: 'Track bookings, collections, gross profit, receivables, and enquiry conversion with CSV and PDF exports.',
+    longDesc: 'Monitor sales totals, customer collections, gross margins, top destinations, and enquiry-to-booking conversion trends, and export reports to CSV or PDF when needed.',
+    badge: 'Reports & Analytics',
     icon: 'TrendingUp',
     screenshot: '/screenshots/dashboard.png',
+    href: '/features/reports',
   },
   {
     id: 'branding',
-    title: 'White-Label Agency Branding',
-    shortDesc: 'Present your own agency identity with custom logos on vouchers, quotations, and client-facing documents.',
-    longDesc: 'Maintain high trust with travelers. Your clients see your travel agency name and logo on every generated document, reinforcing your professional brand credibility.',
-    badge: 'Brand Presence',
+    slug: 'quotations',
+    title: 'Agency Logo & Branded Documents',
+    shortDesc: 'Present your travel agency name and logo on supported client-facing quotations, vouchers, and documents.',
+    longDesc: 'Configure your agency profile and logo so supported quotations, booking confirmations, itineraries, and vouchers carry your agency identity consistently.',
+    badge: 'Agency Branding',
     icon: 'ShieldCheck',
     screenshot: '/screenshots/quotations.png',
+    href: '/features/quotations',
   },
 ] as const;
 
 export const WORKFLOW_LIFECYCLE = [
   {
     step: '01',
-    title: 'Inquiry & Client Profile',
-    desc: 'Capture customer details, travel dates, passenger count, and specific destination preferences.',
+    title: 'Receive Enquiry',
+    desc: 'Log customer travel requirements, destination, dates, travelers, and budget in the CRM.',
   },
   {
     step: '02',
-    title: 'Trip Workspace Setup',
-    desc: 'Map out the day-by-day travel schedule, destinations, sightseeing activities, and transport needs.',
+    title: 'Manage Follow-ups',
+    desc: 'Schedule follow-up tasks, track pending or overdue actions, and record interaction history.',
   },
   {
     step: '03',
-    title: 'Instant Quotation',
-    desc: 'Pull rates from your hotel and vehicle master sheets, apply agency markup, and send a proposal.',
+    title: 'Create Trip Workspace',
+    desc: 'Convert qualified enquiries into a trip workspace and build the day-wise itinerary.',
   },
   {
     step: '04',
-    title: 'Booking Confirmation',
-    desc: 'Client accepts the proposal. Convert the quotation into an active booking and issue supplier vouchers.',
+    title: 'Prepare Quotation',
+    desc: 'Add rates, markups, discounts, and taxes to prepare and share a client proposal.',
   },
   {
     step: '05',
-    title: 'Invoice Generation',
-    desc: 'Create an invoice reflecting total package cost, applicable taxes, and milestone payment schedules.',
+    title: 'Confirm Booking',
+    desc: 'Create a confirmed booking from the accepted quotation and generate travel documents.',
   },
   {
     step: '06',
-    title: 'Payment Reconciliation',
-    desc: 'Record advance deposits and balance payments. Monitor supplier payables and realize gross profit.',
+    title: 'Generate Invoice & Payments',
+    desc: 'Create booking invoices, record customer payments, and track supplier payables.',
   },
 ] as const;
 
@@ -224,13 +325,7 @@ export const FAQ_ITEMS = [
     category: 'General',
     question: 'What is Your Travel Desk?',
     answer:
-      'Your Travel Desk is a specialized B2B SaaS operating system built for small travel agencies, independent tour operators, and DMCs in India and worldwide. It consolidates trip planning, quotations, booking management, supplier rates, invoicing, and payment collections into one clean, connected platform.',
-  },
-  {
-    category: 'General',
-    question: 'Who is Your Travel Desk designed for?',
-    answer:
-      'It is designed for boutique travel agencies, customized holiday planners, outbound & inbound tour operators, and destination management companies looking to replace fragmented spreadsheets, disorganized WhatsApp chats, and disconnected invoicing tools.',
+      'Your Travel Desk is travel agency management software with built-in CRM. It connects customer enquiries, follow-ups, trip planning, quotations, confirmed bookings, supplier rate sheets, invoices, and payment records in one workspace.',
   },
   {
     category: 'General',
@@ -239,57 +334,69 @@ export const FAQ_ITEMS = [
       'Yes. Your Travel Desk is currently available free of charge. You can access the platform and manage your travel agency operations without a subscription fee.',
   },
   {
+    category: 'General',
+    question: 'Who is Your Travel Desk designed for?',
+    answer:
+      'It is designed for travel agencies, customized holiday planners, independent tour operators, and destination management companies looking to move away from scattered spreadsheets and messaging threads.',
+  },
+  {
     category: 'CRM & Enquiries',
     question: 'Does Your Travel Desk include CRM?',
     answer:
-      'Yes. Your Travel Desk includes CRM functionality to help travel agencies organize customer enquiries, manage follow-ups, and track their enquiry pipeline.',
+      'Yes. Your Travel Desk includes CRM functionality to help travel agencies organize customer enquiries, manage follow-ups, record interaction history, and track their enquiry pipeline.',
   },
   {
     category: 'CRM & Enquiries',
     question: 'Can I manage customer follow-ups?',
     answer:
-      'Yes. You can organize, schedule, reschedule, and track pending or overdue customer follow-up activities within the CRM workflow.',
+      'Yes. You can schedule, reschedule, and complete follow-up tasks, filter overdue or upcoming activities, and record structured outcomes directly inside the CRM.',
   },
   {
     category: 'CRM & Enquiries',
     question: 'Can I track enquiries through the booking process?',
     answer:
-      'Yes. You can track enquiries through supported CRM stages (New, Contacted, Qualified, Follow-Up, Quotation Sent, Negotiation, Converted, Lost, or Cancelled) and convert qualified enquiries into trip, quotation, and booking workflows.',
+      'Yes. You can track enquiries across supported CRM stages (New, Contacted, Qualified, Follow-Up, Quotation Sent, Negotiation, Converted, Lost, and Cancelled). Qualified enquiries can be converted into a trip workspace, and an enquiry reaches Converted when a booking is confirmed.',
   },
   {
     category: 'CRM & Enquiries',
     question: 'Is the CRM included in the free application?',
     answer:
-      'Yes. Your Travel Desk is currently free to use, and its CRM functionality is part of the application.',
+      'Yes. Your Travel Desk is currently free to use, and its CRM functionality is included as part of the application.',
   },
   {
-    category: 'Features & Workflow',
+    category: 'Trips & Itineraries',
+    question: 'How does trip and itinerary planning work?',
+    answer:
+      'Each trip workspace holds travel dates, destinations, passenger lists, day-wise itinerary items, hotel stays, vehicles, and activities, keeping all operational details connected to the customer.',
+  },
+  {
+    category: 'Quotations',
     question: 'Can I generate quotations directly from trips?',
     answer:
-      'Yes. Once you define a trip itinerary and select hotels and vehicles, you can generate a professional quotation with automated pricing calculations and markups in seconds.',
+      'Yes. Once you set up a trip and add hotels, vehicles, or activities, you can prepare a quotation with configurable markup, discounts, and taxes, and share a link with your client.',
   },
   {
-    category: 'Features & Workflow',
-    question: 'Can I track partial payments and installments?',
+    category: 'Bookings',
+    question: 'Does creating a trip or quotation automatically confirm a booking?',
     answer:
-      'Yes. Your Travel Desk includes a dedicated payment ledger. You can record advance deposits, schedule remaining installment due dates, and monitor outstanding receivables in real time.',
+      'No. Converting an enquiry creates a trip workspace, and preparing a quotation lets you share pricing with the traveler. A booking is confirmed separately when you create and confirm a booking from the accepted quotation or trip.',
   },
   {
-    category: 'Features & Workflow',
-    question: 'Can I store contracted hotel and taxi rates?',
+    category: 'Suppliers',
+    question: 'Can I store hotel, vehicle, and supplier rate information?',
     answer:
-      'Yes. You can build your own library of hotels, room categories, seasonal rates, vehicle tariffs, and sightseeing activities, making quotation assembly fast and accurate.',
+      'Yes. You can maintain your own directory of destinations, hotels, room categories, meal plans, vehicles, activities, suppliers, and rate sheets to reuse when planning trips.',
   },
   {
-    category: 'Onboarding & Support',
-    question: 'How quickly can our agency get started?',
+    category: 'Invoices & Payments',
+    question: 'Can I track partial payments, invoices, and supplier payables?',
     answer:
-      'You can be up and running in under 5 minutes. No complicated installations, server setup, or technical training required. Simply create your account, configure your agency workspace, and start creating trips.',
+      'Yes. You can create invoices from bookings with applicable tax/GST fields, record partial customer installments, monitor outstanding receivables, and track supplier payables and payments.',
   },
   {
     category: 'Onboarding & Support',
     question: 'Can I schedule a live product demonstration?',
     answer:
-      'Yes! You can click "Book a Demo" or visit our Request Demo page to submit your details. Our team will arrange a guided walkthrough tailored to your agency’s specific operational workflow.',
+      'Yes. You can click "Book a Demo" or visit the Request Demo page to submit your details, and our team will coordinate a walkthrough for your agency.',
   },
 ] as const;

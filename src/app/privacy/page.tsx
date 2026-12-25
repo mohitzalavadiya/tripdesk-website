@@ -20,6 +20,7 @@ export default function PrivacyPage() {
           eyebrow="Compliance & Data Protection"
           title="Privacy Policy"
           description="How we collect, use, and protect your information when you use our marketing website."
+          titleAs="h1"
         />
 
         <div className="mt-6 mb-6 pb-3 border-b border-slate-200 text-xs sm:text-sm text-slate-500">

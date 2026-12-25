@@ -43,13 +43,13 @@ export function FaqAccordion({
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => toggleIndex(index)}
-              className="flex w-full items-center justify-between gap-3 sm:gap-4 text-left font-semibold text-slate-900 hover:text-indigo-600 transition-colors focus-visible:outline-2 focus-visible:outline-indigo-600 focus-visible:outline-offset-2 rounded-sm"
+              className="flex w-full items-center justify-between gap-3 sm:gap-4 text-left font-semibold text-[#15283F] hover:text-[#4F46E5] transition-colors focus-visible:outline-2 focus-visible:outline-[#4F46E5] focus-visible:outline-offset-2 rounded-sm cursor-pointer"
             >
               <span className="text-sm sm:text-lg">{item.question}</span>
               <ChevronDown
                 className={cn(
                   'h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-slate-400 transition-transform duration-200',
-                  isOpen && 'rotate-180 text-indigo-600'
+                  isOpen && 'rotate-180 text-[#4F46E5]'
                 )}
                 aria-hidden="true"
               />
