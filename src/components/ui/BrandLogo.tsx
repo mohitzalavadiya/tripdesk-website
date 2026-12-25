@@ -42,7 +42,7 @@ export function BrandLogo({
             className="h-9 w-9 shrink-0 rounded-lg shadow-sm"
           />
           <div className="flex flex-col leading-none">
-            <span className="text-base sm:text-lg font-black tracking-tight text-white">
+            <span className="text-base sm:text-lg font-bold tracking-tight text-white">
               Your Travel <span className="text-[#A5B4FC]">Desk</span>
             </span>
             {showSubtitle && (
@@ -59,7 +59,7 @@ export function BrandLogo({
             alt="Your Travel Desk"
             width={160}
             height={40}
-            className="h-12 sm:h-16 w-auto shrink-0 max-w-40 sm:max-w-none"
+            className="h-10 sm:h-12 w-auto shrink-0 max-w-44 sm:max-w-none"
             priority
           />
         </div>
