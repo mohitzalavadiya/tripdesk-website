@@ -84,11 +84,11 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
       {/* Slide-over menu */}
       <div
-        className="fixed inset-y-0 right-0 z-50 w-full max-w-[300px] sm:max-w-xs bg-white p-4 sm:p-6 shadow-2xl flex flex-col justify-between overflow-y-auto overscroll-contain select-auto"
+        className="fixed inset-y-0 right-0 z-50 w-full max-w-[300px] sm:max-w-xs bg-[#F7F5F0] p-4 sm:p-6 shadow-2xl flex flex-col justify-between overflow-y-auto overscroll-contain select-auto border-l border-[#E6E1D6]"
         style={{ touchAction: 'pan-y' }}
       >
         <div>
-          <div className="flex items-center justify-between pb-4 border-b border-[#DCE4EE]">
+          <div className="flex items-center justify-between pb-4 border-b border-[#E6E1D6]">
             <div onClick={onClose}>
               <BrandLogo />
             </div>
@@ -104,7 +104,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
           <nav className="mt-4 space-y-5" aria-label="Mobile Navigation Links">
             <div>
-              <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+              <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                 Product
               </p>
               <div className="space-y-0.5">
@@ -129,7 +129,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
             </div>
 
             <div>
-              <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+              <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                 Resources &amp; Company
               </p>
               <div className="space-y-0.5">
@@ -177,7 +177,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </nav>
         </div>
 
-        <div className="pt-5 mt-5 border-t border-[#DCE4EE] flex flex-col gap-2.5">
+        <div className="pt-5 mt-5 border-t border-[#E6E1D6] flex flex-col gap-2.5">
           <Button
             href={APP_LOGIN_URL}
             variant="outline"

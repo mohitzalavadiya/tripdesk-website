@@ -11,7 +11,7 @@ export function HeroSection() {
     <section className="relative overflow-hidden bg-[#15283F] text-white">
       {/* Cinematic Background Photography */}
       <div className="absolute inset-0 overflow-hidden">
-        <ParallaxLayer speed={0.12} className="absolute -inset-6">
+        <ParallaxLayer speed={0.12} className="absolute -inset-12">
           <Image
             src="/images/hero-horizon.jpg"
             alt="Misty mountain valley and tranquil lake at golden dawn"
@@ -32,7 +32,7 @@ export function HeroSection() {
       </div>
 
       {/* Balanced top spacing right beneath sticky header */}
-      <Container size="default" className="relative z-10 pt-8 sm:pt-11 lg:pt-14 pb-0">
+      <Container size="default" className="relative z-10 pt-7 sm:pt-10 lg:pt-12 pb-0">
         {/* Centered Editorial Display Header */}
         <div className="max-w-4xl mx-auto text-center">
           <div className="animate-hero-stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#A5B4FC] mb-4 sm:mb-5">
