@@ -1,130 +1,194 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Terms of Service — Your Travel Desk',
   description:
-    'Terms of Service for Your Travel Desk. Outlines acceptable use, platform access, data responsibilities, and service availability.',
+    'Terms of Service governing access to Your Travel Desk travel agency management software and public marketing website.',
   alternates: {
     canonical: '/terms',
   },
 };
 
+const TOC = [
+  { id: 'service', label: '1. Service Scope & Current Free Access' },
+  { id: 'accounts', label: '2. Accounts, Eligibility & Security' },
+  { id: 'data', label: '3. Agency Data & Processing Permission' },
+  { id: 'acceptable-use', label: '4. Acceptable Use' },
+  { id: 'third-parties', label: '5. Third-Party Services & External Suppliers' },
+  { id: 'availability', label: '6. Availability, Updates & Termination' },
+  { id: 'ip', label: '7. Intellectual Property' },
+  { id: 'disclaimers', label: '8. Disclaimers & Liability' },
+  { id: 'governing-law', label: '9. Governing Law, Changes & Contact' },
+];
+
 export default function TermsPage() {
   return (
-    <div className="py-10 sm:py-20 lg:py-32 bg-white">
+    <div className="py-12 sm:py-20 lg:py-24 bg-[#F7F5F0]">
       <Container size="narrow">
         <SectionHeading
           eyebrow="Terms & Conditions"
           title="Terms of Service"
-          description="Guidelines and terms governing your use of Your Travel Desk."
+          description={`Terms governing your use of the ${BRAND.name} public marketing website and travel agency management software platform.`}
           titleAs="h1"
         />
 
-        <div className="mt-6 mb-6 pb-3 border-b border-slate-200 text-xs sm:text-sm text-slate-500">
-          Last updated: 13 October 2026
+        <div className="mb-8 pb-4 border-b border-[#E6E1D6] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+          <span>Last updated: 25 December 2026</span>
+          <Link href="/privacy" className="text-[#4F46E5] font-semibold hover:underline">
+            View Privacy Policy →
+          </Link>
         </div>
 
-        <div className="space-y-6 sm:space-y-8 text-xs sm:text-base text-slate-600 leading-relaxed">
-          <p className="font-medium text-slate-700">
-            Your Travel Desk provides travel agency management software to help travel businesses manage trips, quotations, bookings, and related operations.
+        {/* Table of Contents */}
+        <nav
+          aria-label="Terms of service sections"
+          className="mb-10 rounded-2xl border border-[#E6E1D6] bg-white p-5 sm:p-6"
+        >
+          <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3">
+            Contents
           </p>
-          <p>
-            By using the service, you agree to these Terms of Service.
-          </p>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">1. Using the Service</h2>
-            <p>
-              You may use Your Travel Desk for legitimate business purposes. You are responsible for providing accurate account information, protecting your login credentials, and ensuring that you have the necessary permissions to use the information you enter into the service.
-            </p>
-            <p className="mt-2">
-              You must not misuse the service, attempt unauthorized access, interfere with its operation, or use it for unlawful purposes.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">2. Platform Access</h2>
-            <p>
-              Your Travel Desk is currently available free of charge. You can access the platform and manage your travel agency operations without a subscription fee.
-            </p>
-            <p className="mt-2">
-              Service availability, features, and access terms may be updated as the platform evolves, with appropriate notice provided where required.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">3. Your Business Data</h2>
-            <p>
-              You remain responsible for the information you enter into Your Travel Desk, including customer details, travel arrangements, quotations, supplier information, and business records.
-            </p>
-            <p className="mt-2">
-              You should ensure that you have the necessary rights and permissions to use this information.
-            </p>
-            <p className="mt-2">
-              Please check the accuracy of quotations, invoices, booking details, and other generated documents before sharing them with customers or suppliers.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">4. Data Retention and Account Support</h2>
-            <p>
-              The service does not currently offer a self-service account-deletion feature or a one-click export of all workspace data.
-            </p>
-            <p className="mt-2">
-              If you need help with your account or data, contact support to discuss the available options. Any deletion request is subject to review, applicable requirements, and the actual technical capabilities of the service.
-            </p>
-            <p className="mt-2">
-              You should maintain appropriate copies of important business records.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">5. Service Availability</h2>
-            <p>
-              We aim to provide a useful and reliable service, but uninterrupted or error-free operation cannot be guaranteed at all times. Maintenance, technical issues, or third-party service disruptions may affect availability.
-            </p>
-            <p className="mt-2">
-              Features may change as the service develops.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">6. Responsibility and Applicable Law</h2>
-            <p>
-              You are responsible for how you use the service and for verifying business information before relying on it.
-            </p>
-            <p className="mt-2">
-              Nothing in these terms excludes or limits liability where such exclusion or limitation is not permitted by applicable law.
-            </p>
-            <p className="mt-2">
-              These terms are subject to applicable law. Any more specific governing-law or dispute-resolution provisions will be added if appropriate.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">7. Changes to These Terms</h2>
-            <p>
-              We may update these terms as the service develops. The latest version will be published on this page with its revised date, with notice provided where required.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">8. Contact Us</h2>
-            <p>For questions about Your Travel Desk or these Terms of Service:</p>
-            <div className="mt-2 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm space-y-1">
-              <p className="font-bold text-slate-900">Your Travel Desk</p>
-              <p>
-                Email:{' '}
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+            {TOC.map((item) => (
+              <li key={item.id}>
                 <a
-                  href="mailto:supportyourtraveldesk@gmail.com"
-                  className="text-indigo-600 font-semibold underline hover:text-indigo-700"
+                  href={`#${item.id}`}
+                  className="text-[#15283F] hover:text-[#4F46E5] transition-colors"
                 >
-                  supportyourtraveldesk@gmail.com
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="space-y-10 text-sm sm:text-base text-slate-700 leading-relaxed">
+          <section id="service" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              1. Service Scope &amp; Current Free Access
+            </h2>
+            <p>
+              <strong>{BRAND.name}</strong> is operated by <strong>Mohit Zalavadiya</strong>, based in Surat, Gujarat, India. It provides cloud-based travel agency management software (<code>app.yourtraveldesk.in</code>) helping travel businesses organize enquiries, CRM follow-ups, customers, trips, itineraries, quotations, confirmed bookings, suppliers, rate sheets, invoices, payments, and operational reports.
+            </p>
+            <p className="mt-3">
+              {BRAND.name} is a software tool only. We are <strong>not</strong> a travel agency, tour operator, booking aggregator, payment gateway, or party to any travel contract between an agency, its travelers, or third-party suppliers.
+            </p>
+            <p className="mt-3">
+              <strong>Current free-access status:</strong> {BRAND.name} is currently available free of charge without a subscription fee. We do not guarantee that the service or every feature will remain free indefinitely; any future changes to access terms will be communicated with reasonable notice where required.
+            </p>
+          </section>
+
+          <section id="accounts" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              2. Accounts, Eligibility &amp; Security
+            </h2>
+            <p>
+              By creating or using an account, you confirm that you are using the platform for legitimate business purposes and are authorized to act on behalf of your agency. You are responsible for maintaining accurate account details, safeguarding login credentials, configuring appropriate staff roles and permissions, and promptly notifying us if you suspect unauthorized access.
+            </p>
+            <p className="mt-3">
+              Agency owners are responsible for managing staff accounts and reviewing permissions granted to team members within their workspace.
+            </p>
+          </section>
+
+          <section id="data" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              3. Agency Data &amp; Processing Permission
+            </h2>
+            <p>
+              You retain ownership of the business records, customer profiles, itineraries, quotations, supplier tariffs, invoices, and documents you enter into {BRAND.name}. You grant us a limited, non-exclusive permission to host, process, transmit, and display that data solely as needed to operate, maintain, secure, and support the platform for your agency.
+            </p>
+            <p className="mt-3">
+              You are responsible for ensuring you have the lawful rights and notices required to enter customer, traveler, or supplier personal information into the platform, and for checking the accuracy of quotations, taxes/GST, invoices, vouchers, and booking confirmations before sharing them with clients or vendors.
+            </p>
+          </section>
+
+          <section id="acceptable-use" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              4. Acceptable Use
+            </h2>
+            <p>You agree not to:</p>
+            <ul className="mt-3 list-disc pl-5 space-y-1.5">
+              <li>Use the platform for unlawful, fraudulent, or deceptive activities.</li>
+              <li>Attempt to bypass authentication, probe vulnerabilities, or access another agency&apos;s workspace or data.</li>
+              <li>Interfere with platform stability, upload malicious code, or submit automated spam through public forms.</li>
+              <li>Copy, reverse engineer, or resell the underlying software without written permission.</li>
+            </ul>
+          </section>
+
+          <section id="third-parties" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              5. Third-Party Services &amp; External Suppliers
+            </h2>
+            <p>
+              The platform relies on third-party infrastructure providers (such as cloud hosting, authentication, database, and email delivery services) described in our{' '}
+              <Link href="/privacy" className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]">
+                Privacy Policy
+              </Link>
+              . We are not responsible for the performance, cancellation policies, pricing, or service delivery of hotels, transport operators, airlines, activity providers, or other external travel suppliers managed inside your records.
+            </p>
+          </section>
+
+          <section id="availability" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              6. Availability, Changes &amp; Termination
+            </h2>
+            <p>
+              We work to keep {BRAND.name} useful and reliable, but we do not provide a guaranteed service-level agreement (SLA) or promise uninterrupted, error-free availability. Scheduled maintenance, updates, or third-party outages may occasionally affect access.
+            </p>
+            <p className="mt-3">
+              We may suspend or terminate access if an account violates these Terms, threatens platform security, or is used unlawfully. You may stop using the service at any time. Because the platform does not currently offer self-service account deletion or a one-click full-workspace export, please keep independent copies of critical business records and contact support to discuss export or deletion requests.
+            </p>
+          </section>
+
+          <section id="ip" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              7. Intellectual Property
+            </h2>
+            <p>
+              The {BRAND.name} name, logo, software code, visual design, and original marketing guides are owned by us or our licensors and are protected by applicable intellectual property laws. Nothing in these Terms transfers ownership of the platform to you.
+            </p>
+          </section>
+
+          <section id="disclaimers" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              8. Disclaimers &amp; Limitation of Liability
+            </h2>
+            <p>
+              To the extent permitted by applicable law, the website and software are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of uninterrupted operation or fitness for a specific commercial outcome. We are not liable for indirect or consequential losses, missed bookings, or inaccuracies in agency-entered pricing, tax/GST calculations, or supplier terms.
+            </p>
+            <p className="mt-3">
+              Nothing in these Terms excludes, restricts, or waives any statutory consumer, privacy, or other right that cannot legally be excluded or limited under applicable law.
+            </p>
+          </section>
+
+          <section id="governing-law" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              9. Governing Law, Changes &amp; Contact
+            </h2>
+            <p>
+              These Terms are governed by the laws of India. Subject to applicable law and any mandatory statutory jurisdiction requirements, disputes arising from these Terms may be submitted to the competent courts at Surat, Gujarat, India. Nothing in these Terms limits or waives statutory consumer or privacy rights available under applicable law.
+            </p>
+            <p className="mt-3">
+              We may revise these Terms as the platform develops. Updated versions will appear on this page with a revised date, and we will provide appropriate notice of material changes where required.
+            </p>
+            <div className="mt-4 rounded-2xl border border-[#E6E1D6] bg-white p-5 text-sm space-y-1.5">
+              <p className="font-bold text-[#15283F]">{BRAND.name}</p>
+              <p>Operator: Mohit Zalavadiya</p>
+              <p>Location: Surat, Gujarat, India</p>
+              <p>
+                Support &amp; Enquiries:{' '}
+                <a
+                  href={`mailto:${BRAND.contactEmail}`}
+                  className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]"
+                >
+                  {BRAND.contactEmail}
                 </a>
               </p>
+              <p className="text-slate-600">Website: {CANONICAL_SITE_URL}</p>
             </div>
           </section>
         </div>

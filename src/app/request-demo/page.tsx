@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RequestDemoPage() {
   return (
-    <div className="py-12 sm:py-20 lg:py-28 bg-white">
+    <div className="py-12 sm:py-20 lg:py-28 bg-[#F7F5F0]">
       <Container size="default">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
           {/* Left info column */}
@@ -26,7 +26,7 @@ export default function RequestDemoPage() {
               <span>Guided Product Demo</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-black text-[#15283F] tracking-tight leading-[1.15] break-words">
+            <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[#15283F] tracking-tight leading-[1.12] break-words">
               See How {BRAND.name} Fits Your Agency.
             </h1>
 

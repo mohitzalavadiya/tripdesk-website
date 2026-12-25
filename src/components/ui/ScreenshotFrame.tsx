@@ -47,30 +47,30 @@ export function ScreenshotFrame({
   return (
     <div
       className={cn(
-        'group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900/5 p-2 sm:p-2.5 shadow-xl shadow-slate-900/5 ring-1 ring-slate-900/5 transition-all duration-300 hover:shadow-2xl hover:shadow-slate-900/10',
+        'group relative overflow-hidden rounded-2xl border border-[#DCE4EE] bg-white shadow-xl shadow-[#15283F]/10 transition-all duration-300 hover:shadow-2xl hover:shadow-[#15283F]/15',
         className
       )}
     >
-      {/* Window Top Bar / Browser Shell */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="flex h-10 items-center justify-between border-b border-slate-200/80 bg-slate-50/90 px-2.5 sm:px-4 gap-2">
+      {/* Window Top Bar / Unified Navy Shell */}
+      <div className="overflow-hidden bg-white">
+        <div className="flex h-10 items-center justify-between bg-[#15283F] px-3 sm:px-4 gap-2">
           <div className="flex items-center gap-1.5 shrink-0">
-            <div className="h-2.5 w-2.5 rounded-full bg-slate-300 group-hover:bg-rose-400 transition-colors shrink-0" />
-            <div className="h-2.5 w-2.5 rounded-full bg-slate-300 group-hover:bg-amber-400 transition-colors shrink-0" />
-            <div className="h-2.5 w-2.5 rounded-full bg-slate-300 group-hover:bg-emerald-400 transition-colors shrink-0" />
+            <div className="h-2.5 w-2.5 rounded-full bg-rose-400/90 shrink-0" />
+            <div className="h-2.5 w-2.5 rounded-full bg-amber-400/90 shrink-0" />
+            <div className="h-2.5 w-2.5 rounded-full bg-emerald-400/90 shrink-0" />
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 rounded-md bg-white px-2 sm:px-3.5 py-1 text-[10px] sm:text-[11px] font-medium text-slate-600 border border-slate-200 shadow-2xs min-w-0 max-w-[160px] sm:max-w-none">
+          <div className="flex items-center gap-1.5 sm:gap-2 rounded-md bg-white/10 px-2.5 sm:px-3.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-200 min-w-0 max-w-[190px] sm:max-w-none">
             {Icon ? (
-              <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#4F46E5] shrink-0" />
+              <Icon className="h-3 w-3 text-[#A5B4FC] shrink-0" />
             ) : (
-              <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#4F46E5] shrink-0" />
+              <div className="h-1.5 w-1.5 rounded-full bg-[#A5B4FC] shrink-0" />
             )}
-            <span className="font-mono text-slate-500 truncate">app.yourtraveldesk.in/{pathSlug}</span>
+            <span className="text-slate-200 font-medium truncate">app.yourtraveldesk.in/{pathSlug}</span>
           </div>
 
           {badge ? (
-            <span className="hidden sm:inline-flex text-[10px] font-bold text-[#4F46E5] bg-[#EEF2FF] border border-[#4F46E5]/20 px-2.5 py-0.5 rounded-full shrink-0">
+            <span className="hidden sm:inline-flex text-[10px] font-bold text-[#A5B4FC] bg-[#4F46E5]/30 border border-[#A5B4FC]/25 px-2.5 py-0.5 rounded-full shrink-0">
               {badge}
             </span>
           ) : (

@@ -1,163 +1,292 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { CookiePreferencesButton } from '@/components/analytics/CookiePreferencesButton';
+import { BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Your Travel Desk',
   description:
-    'Privacy Policy for Your Travel Desk. Explains what information we collect, how we use it, and how we handle inquiries.',
+    'Privacy Policy for Your Travel Desk marketing website and SaaS platform. Explains data categories, providers, GA4 consent, user rights, India DPDP context, and future advertising disclosures.',
   alternates: {
     canonical: '/privacy',
   },
 };
 
+const TOC = [
+  { id: 'overview', label: '1. Scope & Overview' },
+  { id: 'marketing-site', label: '2. Marketing Website Data' },
+  { id: 'saas-app', label: '3. TripDesk SaaS Application Data' },
+  { id: 'providers', label: '4. Infrastructure & Service Providers' },
+  { id: 'analytics', label: '5. Cookies & Google Analytics 4' },
+  { id: 'future-ads', label: '6. Advertising & Future Google AdSense' },
+  { id: 'retention', label: '7. Security, Retention & Transfers' },
+  { id: 'rights', label: '8. Privacy Rights & India DPDP Context' },
+  { id: 'changes', label: '9. Changes & Contact' },
+];
+
 export default function PrivacyPage() {
   return (
-    <div className="py-10 sm:py-20 lg:py-32 bg-white">
+    <div className="py-12 sm:py-20 lg:py-24 bg-[#F7F5F0]">
       <Container size="narrow">
         <SectionHeading
-          eyebrow="Compliance & Data Protection"
+          eyebrow="Privacy & Data Protection"
           title="Privacy Policy"
-          description="How we collect, use, and protect your information when you use our marketing website."
+          description={`How ${BRAND.name} handles information across our public marketing website (${CANONICAL_SITE_URL.replace('https://', '')}) and our travel agency software platform (app.yourtraveldesk.in).`}
           titleAs="h1"
         />
 
-        <div className="mt-6 mb-6 pb-3 border-b border-slate-200 text-xs sm:text-sm text-slate-500">
-          Last updated: 13 October 2026
+        <div className="mb-8 pb-4 border-b border-[#E6E1D6] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+          <span>Last updated: 25 December 2026</span>
+          <Link href="/cookies" className="text-[#4F46E5] font-semibold hover:underline">
+            View Cookie Policy →
+          </Link>
         </div>
 
-        <div className="space-y-6 sm:space-y-8 text-xs sm:text-base text-slate-600 leading-relaxed">
-          <p className="font-medium text-slate-700">
-            Your Travel Desk provides travel agency management software for managing trips, quotations, bookings, and related business operations.
+        {/* Table of Contents */}
+        <nav
+          aria-label="Privacy policy sections"
+          className="mb-10 rounded-2xl border border-[#E6E1D6] bg-white p-5 sm:p-6"
+        >
+          <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3">
+            Contents
           </p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+            {TOC.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className="text-[#15283F] hover:text-[#4F46E5] transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">1. Information We Collect</h2>
+        <div className="space-y-10 text-sm sm:text-base text-slate-700 leading-relaxed">
+          <section id="overview" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              1. Scope &amp; Overview
+            </h2>
             <p>
-              When you submit a demo request or contact form, we may collect your name, email address, agency name, optional phone number, inquiry details, and information about your business needs.
+              This Privacy Policy describes how <strong>{BRAND.name}</strong>, operated by <strong>Mohit Zalavadiya</strong> (based in Surat, Gujarat, India), handles personal information across two distinct surfaces: (A) our public marketing website at{' '}
+              <span className="font-medium text-[#15283F]">yourtraveldesk.in</span>, and (B) our cloud travel agency management software at{' '}
+              <span className="font-medium text-[#15283F]">app.yourtraveldesk.in</span>.
             </p>
-            <p className="mt-2">
-              If you choose to receive product updates, we may also use your stated preference to send occasional updates.
-            </p>
-            <p className="mt-2 text-slate-700 font-medium">
-              Please do not submit passwords, payment details, or sensitive personal information through our marketing forms.
+            <p className="mt-3">
+              {BRAND.name} provides software tools for travel agencies to manage enquiries, customers, trips, itineraries, quotations, bookings, suppliers, invoices, and payments. We do not sell personal information.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">2. How We Use Your Information</h2>
-            <p>
-              We use the information you submit to respond to inquiries, arrange demonstrations, explain our services, follow up on requests, send optional product updates where you have opted in, and protect our forms against spam.
-            </p>
-            <p className="mt-2">
-              You may ask us to stop sending optional marketing updates at any time.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">3. Email Processing</h2>
-            <p>
-              Our marketing forms use an email delivery provider, Resend, to route submissions to our current support inbox:{' '}
-              <a
-                href="mailto:supportyourtraveldesk@gmail.com"
-                className="text-indigo-600 font-semibold underline hover:text-indigo-700"
-              >
-                supportyourtraveldesk@gmail.com
-              </a>
-            </p>
-            <p className="mt-2">
-              The marketing website does not maintain a separate database of these form submissions. Copies may remain in email inboxes and third-party service systems under their applicable retention practices.
-            </p>
-            <p className="mt-2">
-              We do not sell personal information.
+          <section id="marketing-site" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              2. Public Marketing Website Data
+            </h2>
+            <p>When you visit or interact with our public marketing website, the following information may be processed:</p>
+            <ul className="mt-3 list-disc pl-5 space-y-2">
+              <li>
+                <strong>Contact &amp; demo submissions:</strong> Name, email address, agency name, optional phone number, inquiry text, business needs, and optional product-update preferences submitted via our contact or demo forms. Please do not submit passwords, payment card details, passport numbers, or sensitive personal data through marketing forms.
+              </li>
+              <li>
+                <strong>Email delivery &amp; correspondence:</strong> Form submissions are transmitted via our email delivery provider (Resend) to our support inbox (<code>supportyourtraveldesk@gmail.com</code>). The marketing website itself does not maintain a separate database of form submissions, though email correspondence remains in our support inbox and provider logs under applicable retention practices.
+              </li>
+              <li>
+                <strong>Technical &amp; hosting logs:</strong> Standard server and hosting request logs (such as IP address, browser user agent, requested URL, timestamp, and HTTP status) generated automatically by hosting infrastructure to serve pages, maintain security, and mitigate abuse.
+              </li>
+              <li>
+                <strong>Consent preference storage:</strong> Your optional analytics preference is saved locally in your browser (<code>localStorage</code> key <code>ytd_analytics_consent_v1</code>) so the site remembers whether you accepted or rejected optional analytics.
+              </li>
+            </ul>
+            <p className="mt-3">
+              We use marketing website data to respond to inquiries, schedule product demonstrations, send optional updates where you have opted in, defend forms against spam (including honeypot checks), and improve site content.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">4. Cookies and Analytics</h2>
+          <section id="saas-app" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              3. TripDesk SaaS Application Data
+            </h2>
             <p>
-              We distinguish between essential website functionality and optional analytics. Essential features (such as page rendering, navigation, and contact form delivery) operate without optional tracking cookies.
+              Within the authenticated travel agency application (<code>app.yourtraveldesk.in</code>), agencies and their authorized staff may enter, store, and manage operational business data, including:
             </p>
-            <p className="mt-2">
-              With your explicit permission, we use Google Analytics (Google Analytics 4) to evaluate aggregate website traffic, understand visitor engagement, and improve our content. Google Analytics is <strong>never loaded or initialized</strong> on your first visit unless you explicitly choose to accept optional analytics via our choices banner.
+            <ul className="mt-3 list-disc pl-5 space-y-2">
+              <li><strong>Agency &amp; staff accounts:</strong> Agency profile information, staff names, email addresses, role assignments, permissions, and authentication credentials managed via our authentication provider.</li>
+              <li><strong>Customer &amp; traveler information:</strong> Contact details, passenger lists, travel preferences, and enquiry histories entered by the agency.</li>
+              <li><strong>Enquiries, follow-ups &amp; communications:</strong> Lead requirements, scheduled follow-ups, call/outreach outcomes, and interaction timeline notes.</li>
+              <li><strong>Trips, itineraries &amp; resources:</strong> Destinations, day-wise itinerary plans, hotels, room categories, vehicles, sightseeing activities, supplier records, and rate sheets.</li>
+              <li><strong>Quotations, bookings &amp; travel documents:</strong> Proposal snapshots, markups, taxes, confirmed booking references, vouchers, confirmations, and generated PDF documents.</li>
+              <li><strong>Payments &amp; financial records:</strong> Invoice numbers, GST/tax fields, recorded customer installments, payment methods/references, receivables, and supplier payables. (The application records payment entries; it does not act as a payment gateway.)</li>
+              <li><strong>Uploaded files &amp; agency branding:</strong> Agency logos or documents uploaded by authorized users.</li>
+              <li><strong>Security &amp; audit logs:</strong> Authentication events, session metadata, and agency activity audit logs used for operational accountability and security.</li>
+              <li><strong>Shared client &amp; traveler portals:</strong> Read-only quotation links and trip document portals accessed via tokenized URLs shared directly by the agency with its customers.</li>
+            </ul>
+            <p className="mt-3">
+              <strong>Division of responsibility:</strong> Each travel agency determines what customer, traveler, and supplier data it enters into its workspace, ensures it has the necessary permissions and notices to share that data with us, and verifies the accuracy of quotations, invoices, and travel documents before issuing them. {BRAND.name} processes that information to operate, maintain, and secure the software service on the agency&apos;s behalf.
             </p>
-            <p className="mt-2">
-              If you reject analytics, no Google Analytics scripts are loaded, no analytics cookies are set, and all normal website features and inquiry forms remain fully usable.
+          </section>
+
+          <section id="providers" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              4. Infrastructure &amp; Third-Party Service Providers
+            </h2>
+            <p>
+              To operate the marketing website and software application, we rely on third-party service providers who process information under their own terms and privacy practices:
             </p>
-            <p className="mt-2">
-              When accepted, Google Analytics may use first-party cookies or device identifiers to collect technical usage data, such as your browser type, device characteristics, pages viewed, approximate geographic region, referral sources, and session duration.
+            <ul className="mt-3 list-disc pl-5 space-y-2">
+              <li><strong>Resend:</strong> Outbound email delivery for marketing contact and demo request notifications.</li>
+              <li><strong>Supabase:</strong> Authentication, session management, and supporting backend infrastructure for the TripDesk SaaS application.</li>
+              <li><strong>PostgreSQL database &amp; cloud hosting:</strong> Application hosting, edge delivery, and relational database storage for SaaS workspaces.</li>
+              <li><strong>Google Analytics 4 (optional, consent-gated):</strong> Aggregate website traffic measurement on the marketing site only after explicit opt-in consent.</li>
+            </ul>
+            <p className="mt-3">
+              We do not publish unverified guarantees about specific server regions, third-party internal backup schedules, or certifications. Where providers operate servers outside India, information may be processed internationally in accordance with those providers&apos; safeguards and applicable law.
             </p>
-            <p className="mt-2">
-              Our website code strictly enforces data boundaries: direct identifying details entered into demo request or contact forms—including your name, email address, phone number, agency name, and message text—are never sent as analytics event parameters.
+          </section>
+
+          <section id="analytics" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              5. Cookies &amp; Google Analytics 4
+            </h2>
+            <p>
+              We distinguish between essential website functionality and optional analytics. Our marketing website has Google Analytics 4 (GA4) configured, but GA4 is <strong>never loaded or initialized</strong> on your first visit unless you explicitly click <strong>Accept analytics</strong> on the privacy banner.
             </p>
-            <p className="mt-2">
-              You can change or revoke your analytics choice at any time by clicking the <strong>Cookie Preferences</strong> link in the footer of any page. When consent is revoked, further event dispatch and page tracking are blocked immediately, and first-party Google Analytics cookies are deleted where technically possible.
+            <p className="mt-3">
+              If you reject analytics, no Google Analytics scripts are loaded, no analytics cookies are set, and all website content and inquiry forms remain fully usable. If you accept, GA4 may set first-party cookies (such as <code>_ga</code>) to measure aggregate usage such as pages visited, browser/device type, approximate region, referral source, and session duration. Our code strips direct form identifiers—name, email, phone, agency name, and message text—so they are never transmitted as analytics parameters.
             </p>
-            <p className="mt-2">
-              Google Analytics is provided by Google LLC, and its processing is subject to Google&apos;s privacy practices. You can learn more at{' '}
+            <p className="mt-3">
+              You may revoke or change your consent at any time using the <strong>Cookie Preferences</strong> link in the footer of every page (or the button below). When consent is revoked, event dispatch stops immediately via <code>ga-disable</code> and first-party GA cookies are cleared where technically supported by the browser.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <CookiePreferencesButton className="inline-flex items-center rounded-xl bg-[#15283F] hover:bg-[#1E3756] text-white px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition-colors">
+                Manage Cookie Preferences
+              </CookiePreferencesButton>
               <a
                 href="https://policies.google.com/technologies/partner-sites"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-indigo-600 font-semibold underline hover:text-indigo-700"
+                className="text-xs sm:text-sm font-semibold text-[#4F46E5] underline hover:text-[#4338CA]"
               >
-                Google&apos;s Partner Privacy Policy
+                How Google uses data from partner sites
               </a>
-              . You may also manage cookies through your web browser settings or install the{' '}
               <a
                 href="https://tools.google.com/dlpage/gaoptout"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-indigo-600 font-semibold underline hover:text-indigo-700"
+                className="text-xs sm:text-sm font-semibold text-[#4F46E5] underline hover:text-[#4338CA]"
               >
-                Google Analytics Opt-out Browser Add-on
+                GA4 Opt-out Add-on
               </a>
-              .
-            </p>
+            </div>
           </section>
 
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">5. Retention and Requests</h2>
-            <p>
-              We retain inquiry information for as long as reasonably necessary to respond to requests, manage follow-up communications, and maintain relevant business records.
+          <section id="future-ads" className="scroll-mt-24 rounded-2xl border border-[#E6E1D6] bg-white p-5 sm:p-6">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              6. Advertising &amp; Conditional Future Google AdSense Disclosure
+            </h2>
+            <p className="font-semibold text-[#15283F]">
+              Current status: Third-party advertising (including Google AdSense) is not currently active on this website. No advertising scripts or advertising cookies are currently placed.
             </p>
-            <p className="mt-2">
-              You may contact us to request access to, correction of, or deletion of information you submitted. We will review reasonable requests and take appropriate action, subject to applicable law and legitimate recordkeeping requirements.
+            <p className="mt-3">
+              Authenticated SaaS workspaces (<code>app.yourtraveldesk.in</code>), login screens, and private customer or traveler portals are kept free from advertising. If Google AdSense is enabled in the future strictly on public informational pages of the marketing website, the following will apply:
             </p>
-            <p className="mt-2">
-              Deletion from our own systems does not necessarily remove copies held by third-party service providers or in their backups.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">6. Third-Party Services</h2>
-            <p>
-              We use third-party services to operate the website and deliver form submissions. These providers may process information as necessary to provide their services under their applicable terms and privacy practices.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">7. Changes to This Policy</h2>
-            <p>
-              We may update this policy as our website and services develop. The latest version will be published on this page with its revised date.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base sm:text-xl font-black text-slate-900 mb-2 sm:mb-3">8. Contact Us</h2>
-            <p>For privacy questions or requests:</p>
-            <div className="mt-2 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm space-y-1">
-              <p className="font-bold text-slate-900">Your Travel Desk</p>
-              <p>
-                Email:{' '}
+            <ul className="mt-3 list-disc pl-5 space-y-2">
+              <li>Third-party vendors, including Google, may use cookies or similar technologies to serve ads based on a visitor&apos;s prior visits to this website or other websites.</li>
+              <li>Google&apos;s use of advertising cookies enables it and its partners to serve personalized or non-personalized ads, perform ad measurement, cap ad frequency, and generate aggregate reporting using identifiers such as cookies and IP addresses where applicable.</li>
+              <li>Third-party ad vendors may place or read cookies in a visitor&apos;s browser or use web beacons to collect information as a result of ad serving.</li>
+              <li>Visitors may opt out of personalized advertising via{' '}
                 <a
-                  href="mailto:supportyourtraveldesk@gmail.com"
-                  className="text-indigo-600 font-semibold underline hover:text-indigo-700"
+                  href="https://myadcenter.google.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]"
                 >
-                  supportyourtraveldesk@gmail.com
+                  Google Ads Settings
+                </a>{' '}
+                or opt out of some third-party vendors&apos; uses of cookies for personalized advertising via{' '}
+                <a
+                  href="https://www.aboutads.info/choices/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]"
+                >
+                  aboutads.info
+                </a>
+                .
+              </li>
+              <li>
+                Further details on Google&apos;s partner data practices are available at{' '}
+                <a
+                  href="https://policies.google.com/technologies/partner-sites"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]"
+                >
+                  policies.google.com/technologies/partner-sites
+                </a>
+                . Where personalized ads are shown to visitors in the EEA, UK, or Switzerland, a Google-certified Consent Management Platform integrated with the IAB Transparency and Consent Framework (TCF) will be deployed before enabling those ads.
+              </li>
+            </ul>
+          </section>
+
+          <section id="retention" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              7. Security, Retention &amp; International Transfers
+            </h2>
+            <p>
+              We apply reasonable application-level safeguards including authenticated access controls, role-based staff permissions, agency-scoped data boundaries, server-side input validation, and audit logging for key workspace events. However, no internet transmission or storage system can be guaranteed to be completely secure.
+            </p>
+            <p className="mt-3">
+              We retain marketing inquiries and SaaS workspace data for as long as reasonably necessary to operate the service, respond to requests, and comply with applicable recordkeeping obligations. Note that deletion from active application views may not immediately purge historical email copies or third-party provider backups. If a security incident affecting personal data is identified, we will evaluate it and take appropriate steps, including any notifications required by applicable law.
+            </p>
+          </section>
+
+          <section id="rights" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              8. Privacy Rights &amp; India DPDP Framework
+            </h2>
+            <p>
+              Depending on your relationship with us and applicable law—including India&apos;s <strong>Digital Personal Data Protection Act, 2023</strong> and the <strong>Digital Personal Data Protection Rules, 2025</strong> (which take effect on a phased commencement timeline)—you may request access to, correction of, or erasure of personal information we hold about you, withdraw consent where processing relies on consent, or raise a privacy grievance.
+            </p>
+            <p className="mt-3">
+              If your information was entered into an agency&apos;s TripDesk workspace, we recommend contacting that travel agency directly first, as the agency manages its own customer records. For marketing website submissions or direct platform enquiries, please contact{' '}
+              <a
+                href={`mailto:${BRAND.contactEmail}`}
+                className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]"
+              >
+                {BRAND.contactEmail}
+              </a>{' '}
+              and clearly indicate whether your request relates to: (a) a general privacy enquiry, (b) data access, correction, or deletion, (c) consent withdrawal, or (d) a complaint or grievance. We review reasonable requests in line with applicable law and technical capabilities.
+            </p>
+            <p className="mt-3 text-slate-600">
+              <strong>Grievance contact notice:</strong> The general support inbox above handles ordinary privacy and support enquiries. A formally designated Grievance Officer contact has not yet been appointed or confirmed; where applicable law requires a named grievance officer, this policy will be updated once that appointment is finalized.
+            </p>
+          </section>
+
+          <section id="changes" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              9. Changes to This Policy &amp; Contact
+            </h2>
+            <p>
+              We may update this Privacy Policy as our platform, providers, or legal obligations evolve. Material changes will be reflected on this page with an updated revision date.
+            </p>
+            <div className="mt-4 rounded-2xl border border-[#E6E1D6] bg-white p-5 text-sm space-y-1.5">
+              <p className="font-bold text-[#15283F]">{BRAND.name}</p>
+              <p>Operator: Mohit Zalavadiya</p>
+              <p>Location: Surat, Gujarat, India</p>
+              <p>
+                Privacy &amp; Support Enquiries:{' '}
+                <a
+                  href={`mailto:${BRAND.contactEmail}`}
+                  className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]"
+                >
+                  {BRAND.contactEmail}
                 </a>
               </p>
+              <p className="text-slate-600">Website: {CANONICAL_SITE_URL}</p>
             </div>
           </section>
         </div>

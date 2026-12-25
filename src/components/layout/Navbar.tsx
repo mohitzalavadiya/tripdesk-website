@@ -93,8 +93,8 @@ export function Navbar() {
                   </button>
 
                   {openDropdown === 'product' && (
-                    <div className="absolute left-0 top-full pt-2 w-[540px] z-50">
-                      <div className="rounded-2xl border border-[#DCE4EE] bg-white p-4 shadow-xl shadow-[#15283F]/10 grid grid-cols-2 gap-1.5">
+                    <div className="absolute left-0 top-full pt-2 w-[620px] z-50">
+                      <div className="rounded-2xl border border-[#DCE4EE] bg-white p-4 shadow-xl shadow-[#15283F]/10 grid grid-cols-3 gap-1.5">
                         {PRODUCT_NAV_ITEMS.map((item) => (
                           <Link
                             key={item.href}

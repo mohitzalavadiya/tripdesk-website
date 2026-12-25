@@ -22,7 +22,12 @@ export const BRAND = {
 export const PRODUCT_NAV_ITEMS = [
   {
     label: 'Platform Overview',
-    description: 'Explore all CRM and travel operations modules',
+    description: 'See how CRM, planning, and operations connect',
+    href: '/product',
+  },
+  {
+    label: 'All Features',
+    description: 'Visual catalogue of verified agency modules',
     href: '/features',
   },
   {
@@ -32,7 +37,7 @@ export const PRODUCT_NAV_ITEMS = [
   },
   {
     label: 'Trip & Itinerary Management',
-    description: 'Day-wise itineraries, travelers, stays, and activities',
+    description: 'Day-wise itineraries, travelers, stays, and routes',
     href: '/features/trips',
   },
   {
@@ -41,32 +46,32 @@ export const PRODUCT_NAV_ITEMS = [
     href: '/features/quotations',
   },
   {
-    label: 'Bookings & Vouchers',
-    description: 'Confirmed bookings, hotel/vehicle dispatches, and vouchers',
+    label: 'Bookings & Operations',
+    description: 'Confirmed bookings, dispatches, and travel documents',
     href: '/features/bookings',
   },
   {
-    label: 'Suppliers & Rate Sheets',
-    description: 'Centralized hotels, vehicles, activities, and contracted tariffs',
+    label: 'Rate Sheets & Resources',
+    description: 'Destinations, hotels, vehicles, and rate sheets',
     href: '/features/suppliers',
   },
   {
-    label: 'Invoices & Payments',
-    description: 'Tax/GST invoices, customer payments, and supplier payables',
+    label: 'Finance & Payments',
+    description: 'Payment tracking, receivables, and supplier payables',
     href: '/features/finance',
   },
   {
     label: 'Reports & Analytics',
-    description: 'Sales, receivables, margins, and CSV/PDF report exports',
+    description: 'Dashboard metrics and CSV/PDF report exports',
     href: '/features/reports',
   },
 ] as const;
 
 export const SOLUTIONS_NAV_ITEMS = [
   {
-    label: 'Who Uses Your Travel Desk',
-    description: 'Travel agencies, holiday planners, tour operators, and DMCs',
-    href: '/#audiences',
+    label: 'Solutions by Agency Type',
+    description: 'Travel agencies, holiday planners, operators, and DMCs',
+    href: '/solutions',
   },
   {
     label: 'Owner & Team Benefits',
@@ -82,6 +87,16 @@ export const SOLUTIONS_NAV_ITEMS = [
 
 export const RESOURCES_NAV_ITEMS = [
   {
+    label: 'Travel Agency Guides',
+    description: 'Playbooks and operational checklists for agencies',
+    href: '/resources',
+  },
+  {
+    label: 'Editorial Blog',
+    description: 'Practical articles on CRM, itineraries, and finance',
+    href: '/blog',
+  },
+  {
     label: 'How It Works',
     description: 'See how CRM connects with trips, quotes, and bookings',
     href: '/how-it-works',
@@ -91,48 +106,48 @@ export const RESOURCES_NAV_ITEMS = [
     description: 'Answers on CRM, workflows, data, and free access',
     href: '/faq',
   },
-  {
-    label: 'Request a Demo',
-    description: 'Schedule a guided walkthrough for your agency',
-    href: '/request-demo',
-  },
 ] as const;
 
 export const NAV_LINKS = [
   { label: 'Features', href: '/features' },
   { label: 'How It Works', href: '/how-it-works' },
-  { label: 'FAQ', href: '/faq' },
+  { label: 'Resources', href: '/resources' },
+  { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ] as const;
 
 export const FOOTER_PRODUCT_LINKS = [
-  { label: 'Platform Overview', href: '/features' },
+  { label: 'Platform Overview', href: '/product' },
+  { label: 'All Features', href: '/features' },
   { label: 'CRM & Enquiries', href: '/features/crm' },
   { label: 'Trip & Itinerary Management', href: '/features/trips' },
   { label: 'Quotations & Proposals', href: '/features/quotations' },
-  { label: 'Bookings & Vouchers', href: '/features/bookings' },
-  { label: 'Suppliers & Rate Sheets', href: '/features/suppliers' },
-  { label: 'Invoices & Payments', href: '/features/finance' },
+  { label: 'Bookings & Operations', href: '/features/bookings' },
+  { label: 'Finance & Payments', href: '/features/finance' },
   { label: 'Reports & Analytics', href: '/features/reports' },
 ] as const;
 
 export const FOOTER_RESOURCE_LINKS = [
+  { label: 'Travel Agency Guides', href: '/resources' },
+  { label: 'Editorial Blog', href: '/blog' },
   { label: 'How It Works', href: '/how-it-works' },
+  { label: 'Solutions', href: '/solutions' },
   { label: 'Frequently Asked Questions', href: '/faq' },
-  { label: 'Request a Demo', href: '/request-demo' },
   { label: 'Get Started Free', href: APP_SIGNUP_URL, isExternal: true },
 ] as const;
 
 export const FOOTER_COMPANY_LINKS = [
   { label: 'About Us', href: '/about' },
   { label: 'Contact Support', href: '/contact' },
+  { label: 'Request a Demo', href: '/request-demo' },
   { label: 'Agency Login', href: APP_LOGIN_URL, isExternal: true },
 ] as const;
 
 export const FOOTER_LEGAL_LINKS = [
   { label: 'Privacy Policy', href: '/privacy' },
   { label: 'Terms of Service', href: '/terms' },
+  { label: 'Cookie Policy', href: '/cookies' },
 ] as const;
 
 export const CRM_PIPELINE_STAGES = [
@@ -205,7 +220,7 @@ export const PRODUCT_MODULES = [
     longDesc: 'Capture enquiry requirements, organize pending and overdue follow-ups, record interactions on a unified timeline, and convert qualified enquiries directly into trip workspaces.',
     badge: 'Built-in CRM',
     icon: 'Users',
-    screenshot: '/screenshots/dashboard.png',
+    screenshot: '/images/product/product-enquiries-showcase.webp',
     href: '/features/crm',
   },
   {
@@ -216,7 +231,7 @@ export const PRODUCT_MODULES = [
     longDesc: 'Replace scattered Word documents with structured trip workspaces. Organize destinations, day-wise itinerary items, traveler rosters, hotel stays, and vehicle transfers in one central view.',
     badge: 'Trip Planning',
     icon: 'Compass',
-    screenshot: '/screenshots/trips.png',
+    screenshot: '/images/product/product-trips-showcase.webp',
     href: '/features/trips',
   },
   {
@@ -227,7 +242,7 @@ export const PRODUCT_MODULES = [
     longDesc: 'Assemble quotations directly from your trip workspace. Configure agency markups, discounts, and tax percentages, track Draft, Sent, Viewed, and Accepted statuses, and share client-facing proposal links.',
     badge: 'Quotations',
     icon: 'FileText',
-    screenshot: '/screenshots/quotations.png',
+    screenshot: '/images/product/product-quotations-showcase.webp',
     href: '/features/quotations',
   },
   {
@@ -238,7 +253,7 @@ export const PRODUCT_MODULES = [
     longDesc: 'Create confirmed bookings with dedicated reference numbers, coordinate hotel confirmations and vehicle dispatches, and generate hotel, vehicle, activity, and booking documents.',
     badge: 'Booking Operations',
     icon: 'CalendarCheck',
-    screenshot: '/screenshots/bookings.png',
+    screenshot: '/images/product/product-bookings-showcase.webp',
     href: '/features/bookings',
   },
   {
@@ -249,7 +264,7 @@ export const PRODUCT_MODULES = [
     longDesc: 'Store contracted hotel tariffs, seasonal rate sheets, transport options, sightseeing activities, and supplier contacts in one searchable resource library ready to apply to trips.',
     badge: 'Supplier Management',
     icon: 'Building2',
-    screenshot: '/screenshots/dashboard.png',
+    screenshot: '/images/product/product-hotels-showcase.webp',
     href: '/features/suppliers',
   },
   {
@@ -260,7 +275,7 @@ export const PRODUCT_MODULES = [
     longDesc: 'Generate invoices from confirmed bookings with tax and GST breakdowns, log customer payments and installments, monitor pending receivables, and track supplier payables and payouts.',
     badge: 'Finance & Ledgers',
     icon: 'CreditCard',
-    screenshot: '/screenshots/dashboard.png',
+    screenshot: '/images/product/product-finance-showcase.webp',
     href: '/features/finance',
   },
   {
@@ -271,7 +286,7 @@ export const PRODUCT_MODULES = [
     longDesc: 'Monitor sales totals, customer collections, gross margins, top destinations, and enquiry-to-booking conversion trends, and export reports to CSV or PDF when needed.',
     badge: 'Reports & Analytics',
     icon: 'TrendingUp',
-    screenshot: '/screenshots/dashboard.png',
+    screenshot: '/images/product/product-reports-showcase.webp',
     href: '/features/reports',
   },
   {
@@ -282,7 +297,7 @@ export const PRODUCT_MODULES = [
     longDesc: 'Configure your agency profile and logo so supported quotations, booking confirmations, itineraries, and vouchers carry your agency identity consistently.',
     badge: 'Agency Branding',
     icon: 'ShieldCheck',
-    screenshot: '/screenshots/quotations.png',
+    screenshot: '/images/product/product-quotations-showcase.webp',
     href: '/features/quotations',
   },
 ] as const;

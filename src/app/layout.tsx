@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans, Fraunces } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -12,6 +12,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-sans',
   display: 'swap',
   weight: ['400', '500', '600', '700', '800'],
+});
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
 });
 
 const SEO_TITLE = `${BRAND.name} — Travel Agency Management Software with CRM`;
@@ -60,9 +67,9 @@ export const metadata: Metadata = {
     siteName: BRAND.name,
     images: [
       {
-        url: `${CANONICAL_SITE_URL}/screenshots/dashboard.png`,
-        width: 1920,
-        height: 953,
+        url: `${CANONICAL_SITE_URL}/images/product/product-dashboard-showcase.webp`,
+        width: 1600,
+        height: 920,
         alt: 'Your Travel Desk Executive Dashboard Overview',
       },
     ],
@@ -71,7 +78,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
-    images: [`${CANONICAL_SITE_URL}/screenshots/dashboard.png`],
+    images: [`${CANONICAL_SITE_URL}/images/product/product-dashboard-showcase.webp`],
   },
   alternates: {
     canonical: '/',
@@ -80,17 +87,38 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: BRAND.name,
-  url: CANONICAL_SITE_URL,
-  operatingSystem: 'Web Browser (Cloud SaaS)',
-  applicationCategory: 'BusinessApplication',
-  description: SEO_DESCRIPTION,
-  author: {
-    '@type': 'Organization',
-    name: BRAND.name,
-    url: CANONICAL_SITE_URL,
-  },
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${CANONICAL_SITE_URL}/#organization`,
+      name: BRAND.name,
+      url: CANONICAL_SITE_URL,
+      email: BRAND.contactEmail,
+      logo: `${CANONICAL_SITE_URL}/logo-mark.png`,
+      founder: {
+        '@type': 'Person',
+        name: 'Mohit Zalavadiya',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${CANONICAL_SITE_URL}/#website`,
+      name: BRAND.name,
+      url: CANONICAL_SITE_URL,
+      publisher: { '@id': `${CANONICAL_SITE_URL}/#organization` },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${CANONICAL_SITE_URL}/#software`,
+      name: BRAND.name,
+      url: CANONICAL_SITE_URL,
+      operatingSystem: 'Web Browser (Cloud SaaS)',
+      applicationCategory: 'BusinessApplication',
+      description: SEO_DESCRIPTION,
+      provider: { '@id': `${CANONICAL_SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -99,17 +127,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${plusJakartaSans.variable} ${fraunces.variable} h-full antialiased`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-[#15283F] font-sans selection:bg-[#EEF2FF] selection:text-[#15283F]">
+      <body className="min-h-full flex flex-col bg-[#F7F5F0] text-[#15283F] font-sans selection:bg-[#EEF2FF] selection:text-[#15283F]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#15283F] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+        >
+          Skip to main content
+        </a>
         <ScrollToTop />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
         <Footer />
         <AnalyticsConsent />
       </body>

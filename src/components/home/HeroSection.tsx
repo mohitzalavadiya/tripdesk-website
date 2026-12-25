@@ -2,90 +2,112 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
-import { ChevronRight, CheckCircle2 } from 'lucide-react';
+import { ChevronRight, CheckCircle2, ArrowDownRight } from 'lucide-react';
 import { APP_SIGNUP_URL, BRAND } from '@/lib/constants';
+import { ParallaxLayer } from '@/components/ui/ParallaxLayer';
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden pt-10 sm:pt-14 lg:pt-16 pb-0 bg-gradient-to-b from-[#F4F7FA] to-white border-b border-[#DCE4EE]">
-      <Container size="default">
-        {/* Centered Editorial Header */}
+    <section className="relative overflow-hidden bg-[#15283F] text-white">
+      {/* Cinematic Background Photography */}
+      <div className="absolute inset-0 overflow-hidden">
+        <ParallaxLayer speed={0.12} className="absolute -inset-6">
+          <Image
+            src="/images/hero-horizon.jpg"
+            alt="Misty mountain valley and tranquil lake at golden dawn"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-55"
+          />
+        </ParallaxLayer>
+        <div
+          className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#4F46E5]/15 blur-3xl animate-ambient-drift"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#15283F]/78 via-[#15283F]/52 to-[#15283F]"
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* Balanced top spacing right beneath sticky header */}
+      <Container size="default" className="relative z-10 pt-8 sm:pt-11 lg:pt-14 pb-0">
+        {/* Centered Editorial Display Header */}
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#DCE4EE] text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#4F46E5] mb-5 shadow-2xs">
-            <span className="h-2 w-2 rounded-full bg-[#4F46E5]" aria-hidden="true" />
-            <span>Currently Free to Use</span>
+          <div className="animate-hero-stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#A5B4FC] mb-4 sm:mb-5">
+            <span className="h-2 w-2 rounded-full bg-[#A5B4FC]" aria-hidden="true" />
+            <span>Travel Agency Software • Currently Free to Use</span>
           </div>
 
-          <h1 className="text-[28px] sm:text-5xl lg:text-[56px] font-black tracking-tight text-[#15283F] leading-[1.12] break-words">
-            Run Your Travel Agency. Manage Every Customer. All in One Place.
+          <h1 className="animate-hero-stagger-2 font-editorial text-[34px] sm:text-6xl lg:text-[66px] font-semibold tracking-tight text-white leading-[1.08] break-words">
+            Travel is unforgettable.
+            <br className="hidden sm:inline" /> Your agency workspace should be calm.
           </h1>
 
-          <p className="mt-4 sm:mt-6 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            From customer enquiries and follow-ups to trip planning, quotations, confirmed bookings and payments — manage your travel business from one connected workspace.
+          <p className="animate-hero-stagger-3 mt-4 sm:mt-5 text-sm sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            From customer enquiries and follow-ups to day-wise itineraries, quotations, confirmed bookings, and payment ledgers — manage your travel business from one connected workspace.
           </p>
 
-          {/* Primary & Secondary Action Buttons */}
-          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="animate-hero-stagger-4 mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href={APP_SIGNUP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.98] text-white px-6 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-bold shadow-md shadow-[#4F46E5]/20 transition-all w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] active:scale-[0.98] text-white px-7 py-3.5 text-sm sm:text-base font-bold shadow-lg shadow-[#4F46E5]/30 transition-all w-full sm:w-auto"
             >
               <span>{BRAND.primaryCta}</span>
-              <ChevronRight className="h-4 w-4 stroke-[2.5]" />
+              <ChevronRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
             <Link
-              href="/request-demo"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-[#F4F7FA] active:scale-[0.98] text-[#15283F] border border-[#DCE4EE] px-6 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-bold shadow-xs transition-all w-full sm:w-auto"
+              href="/#product-walkthrough"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] text-white border border-white/25 backdrop-blur-xs px-7 py-3.5 text-sm sm:text-base font-bold transition-all w-full sm:w-auto"
             >
-              <span>{BRAND.secondaryCta}</span>
-              <ChevronRight className="h-4 w-4 stroke-[2.5] text-slate-500" />
+              <span>Explore the Platform</span>
+              <ArrowDownRight className="h-4 w-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </Link>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-600">
+          <div className="animate-hero-stagger-4 mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-200/90">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#4F46E5] shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#A5B4FC] shrink-0" />
               Built-in Travel CRM
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#4F46E5] shrink-0" />
-              Trips, Quotations &amp; Bookings
+              <CheckCircle2 className="h-4 w-4 text-[#A5B4FC] shrink-0" />
+              Shared Client Portals
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#4F46E5] shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#A5B4FC] shrink-0" />
               No Subscription Fee
             </span>
           </div>
         </div>
 
-        {/* Genuine SaaS Dashboard Preview */}
-        <div className="mt-10 sm:mt-14 max-w-[1160px] mx-auto">
-          <div className="relative mx-auto rounded-t-2xl sm:rounded-t-[28px] border-t-[6px] sm:border-t-[10px] border-x-[6px] sm:border-x-[10px] border-[#15283F] bg-[#15283F] shadow-2xl shadow-[#15283F]/15 overflow-hidden">
-            {/* Browser Bar */}
-            <div className="flex h-9 sm:h-11 items-center justify-between border-b border-white/10 bg-[#15283F] px-3 sm:px-5 text-xs">
+        {/* Elevated Genuine SaaS Dashboard Frame */}
+        <div className="animate-hero-frame mt-9 sm:mt-12 max-w-[1140px] mx-auto">
+          <div className="relative mx-auto rounded-t-2xl sm:rounded-t-[28px] border-t-[6px] sm:border-t-[10px] border-x-[6px] sm:border-x-[10px] border-white/15 bg-[#0E1C2E] shadow-2xl shadow-black/40 overflow-hidden">
+            <div className="flex h-9 sm:h-11 items-center justify-between border-b border-white/10 bg-[#0E1C2E] px-3 sm:px-5 text-xs">
               <div className="flex items-center gap-1.5 shrink-0">
                 <div className="h-2.5 w-2.5 rounded-full bg-rose-400/90" />
                 <div className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
                 <div className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
               </div>
-              <div className="rounded-md bg-white/10 px-3 py-1 font-mono text-[10px] sm:text-[11px] text-slate-200 truncate max-w-[200px] sm:max-w-none">
+              <div className="rounded-md bg-white/10 px-3 py-1 text-[10px] sm:text-[11px] font-medium text-slate-200 truncate max-w-[200px] sm:max-w-none">
                 app.yourtraveldesk.in/dashboard
               </div>
               <span className="hidden xs:inline-block text-[10px] font-bold text-[#A5B4FC] bg-[#4F46E5]/25 px-2.5 py-0.5 rounded-full border border-[#A5B4FC]/25 shrink-0">
-                Agency Workspace
+                Agency Suite
               </span>
             </div>
 
-            {/* Genuine Screenshot */}
-            <div className="relative aspect-[16/9.2] w-full bg-[#F4F7FA] overflow-hidden">
+            <div className="relative aspect-[16/9.2] w-full bg-[#F7F5F0] overflow-hidden">
               <Image
-                src="/screenshots/dashboard.png"
+                src="/images/product/product-dashboard-showcase.webp"
                 alt="Your Travel Desk Executive Dashboard Overview"
                 fill
                 priority
-                sizes="(max-width: 1200px) 100vw, 1160px"
+                sizes="(max-width: 1200px) 100vw, 1140px"
                 className="object-cover object-top"
               />
             </div>

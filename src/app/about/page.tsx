@@ -32,7 +32,7 @@ const PRINCIPLES = [
 
 export default function AboutPage() {
   return (
-    <div className="py-12 sm:py-20 lg:py-28 bg-white">
+    <div className="py-12 sm:py-20 lg:py-28 bg-[#F7F5F0]">
       <Container size="narrow">
         <SectionHeading
           eyebrow="Our Focus & Philosophy"
@@ -43,7 +43,7 @@ export default function AboutPage() {
 
         <div className="mt-8 sm:mt-14 space-y-8 sm:space-y-10 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
           <div className="rounded-2xl sm:rounded-3xl border border-[#DCE4EE] bg-[#F4F7FA] p-6 sm:p-10 shadow-xs">
-            <h2 className="text-lg sm:text-2xl font-black text-[#15283F] mb-3 sm:mb-4 tracking-tight">
+            <h2 className="font-editorial text-xl sm:text-3xl font-semibold text-[#15283F] mb-3 sm:mb-4 tracking-tight">
               Why We Built {BRAND.name}
             </h2>
             <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
@@ -55,7 +55,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <h2 className="text-lg sm:text-2xl font-black text-[#15283F] mb-4 sm:mb-6 tracking-tight">
+            <h2 className="font-editorial text-xl sm:text-3xl font-semibold text-[#15283F] mb-4 sm:mb-6 tracking-tight">
               Our Core Principles
             </h2>
             <div className="space-y-3 sm:space-y-4">
@@ -78,7 +78,7 @@ export default function AboutPage() {
 
           <div className="rounded-2xl sm:rounded-3xl border border-[#1E3756] bg-[#15283F] p-6 sm:p-10 text-center sm:text-left sm:flex sm:items-center sm:justify-between gap-8 shadow-sm text-white">
             <div>
-              <h3 className="text-lg sm:text-xl font-black text-white tracking-tight">
+              <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-white tracking-tight">
                 Experience {BRAND.name} Today
               </h3>
               <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-300 max-w-md">

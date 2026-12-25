@@ -6,7 +6,7 @@ import { Compass, Home, ArrowRight } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[75vh] items-center justify-center py-16 sm:py-24 bg-[#F4F7FA]">
+    <div className="flex min-h-[75vh] items-center justify-center py-16 sm:py-24 bg-[#F7F5F0]">
       <Container size="narrow">
         <div className="rounded-3xl border border-[#DCE4EE] bg-white p-8 sm:p-14 text-center shadow-lg shadow-[#15283F]/5">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#4F46E5] mb-6">
@@ -17,7 +17,7 @@ export default function NotFound() {
             404 — Page Not Found
           </span>
 
-          <h1 className="mt-3 text-3xl sm:text-4xl font-black text-[#15283F] tracking-tight">
+          <h1 className="mt-3 font-editorial text-3xl sm:text-4xl font-semibold text-[#15283F] tracking-tight">
             Off the Map
           </h1>
 

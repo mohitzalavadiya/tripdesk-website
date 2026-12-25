@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="py-12 sm:py-20 lg:py-28 bg-white">
+    <div className="py-12 sm:py-20 lg:py-28 bg-[#F7F5F0]">
       <Container size="narrow">
         <SectionHeading
           eyebrow="Direct Communication"

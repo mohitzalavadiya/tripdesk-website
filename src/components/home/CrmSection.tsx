@@ -1,6 +1,8 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
+import { Reveal } from '@/components/ui/Reveal';
 import { CRM_FEATURES, CRM_PIPELINE_STAGES } from '@/lib/constants';
 import {
   Inbox,
@@ -24,79 +26,92 @@ const CRM_ICONS: Record<string, LucideIcon> = {
 
 export function CrmSection() {
   return (
-    <section id="crm" className="scroll-mt-24 py-16 sm:py-24 lg:py-28 bg-[#F4F7FA] border-b border-[#DCE4EE]">
+    <section
+      id="crm"
+      className="scroll-mt-24 py-16 sm:py-24 lg:py-28 bg-[#F7F5F0] border-b border-[#E6E1D6]"
+    >
       <Container size="default">
-        <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#DCE4EE] text-[11px] font-bold uppercase tracking-wider text-[#4F46E5] mb-4 shadow-2xs">
-            <span>Built-in Travel Agency CRM</span>
-          </div>
+        {/* Asymmetric Editorial Top Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-14 sm:mb-20">
+          <Reveal className="lg:col-span-5">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#4F46E5]">
+              Built-in Travel Agency CRM
+            </span>
+            <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-[#15283F] leading-[1.12]">
+              Every travel enquiry deserves a structured follow-up.
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Stop losing promising trips inside personal chat threads and scattered spreadsheets. Manage inbound enquiries, follow-up queues, interaction history, and customer profiles in the same workspace where you build itineraries.
+            </p>
 
-          <h2 className="text-2xl sm:text-4xl lg:text-[46px] font-black tracking-tight text-[#15283F] leading-[1.14]">
-            Every Travel Enquiry Deserves a Follow-Up.
-          </h2>
-
-          <p className="mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Keep customer enquiries, follow-up schedules, interaction timelines, and customer profiles organized in the same platform where you build trips and confirm bookings.
-          </p>
-
-          {/* Supported Pipeline Stages Strip */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-            {CRM_PIPELINE_STAGES.map((stage, index) => (
-              <React.Fragment key={stage}>
-                <span className="inline-flex items-center rounded-full bg-white border border-[#DCE4EE] px-3 py-1 text-[11px] sm:text-xs font-semibold text-[#15283F] shadow-2xs">
-                  {stage}
-                </span>
-                {index < CRM_PIPELINE_STAGES.length - 1 && (
-                  <span className="text-slate-400 text-xs" aria-hidden="true">
-                    →
+            {/* Pipeline Stages Strip */}
+            <div className="mt-6 flex flex-wrap items-center gap-1.5">
+              {CRM_PIPELINE_STAGES.map((stage, index) => (
+                <React.Fragment key={stage}>
+                  <span className="inline-flex items-center rounded-full bg-white border border-[#E6E1D6] px-2.5 py-1 text-[11px] font-semibold text-[#15283F]">
+                    {stage}
                   </span>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-          <p className="mt-3 text-xs text-slate-500">
-            Enquiries transition to <span className="font-semibold text-[#15283F]">Converted</span> only when an authorized booking is confirmed, or can be marked <span className="font-semibold text-[#15283F]">Lost</span> or <span className="font-semibold text-[#15283F]">Cancelled</span>.
-          </p>
+                  {index < CRM_PIPELINE_STAGES.length - 1 && (
+                    <span className="text-slate-600 text-[11px]" aria-hidden="true">
+                      →
+                    </span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+            <p className="mt-2.5 text-xs text-slate-600 leading-relaxed">
+              Enquiries move to <strong className="text-[#15283F]">Converted</strong> only upon authorized booking confirmation, or can be marked <strong className="text-[#15283F]">Lost</strong> or <strong className="text-[#15283F]">Cancelled</strong>.
+            </p>
+
+            <div className="mt-7">
+              <Link
+                href="/features/crm"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#15283F] border-b-2 border-[#4F46E5] pb-0.5 hover:text-[#4F46E5] transition-colors"
+              >
+                <span>Explore CRM &amp; Enquiry Management</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal variant="clip" delayMs={100} className="lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl border border-[#E6E1D6] bg-white shadow-xl shadow-[#15283F]/10">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src="/images/product/product-followups-showcase.webp"
+                  alt="Your Travel Desk CRM Follow-ups and Callbacks screen"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+          </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {CRM_FEATURES.map((item) => {
+        {/* Refined Hairline Editorial Grid (no repetitive boxed cards) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-9 border-t border-[#DED8CB] pt-10 sm:pt-12">
+          {CRM_FEATURES.map((item, idx) => {
             const Icon = CRM_ICONS[item.icon] || Inbox;
             return (
-              <div
-                key={item.id}
-                className="group flex flex-col justify-between rounded-2xl border border-[#DCE4EE] bg-white p-6 sm:p-7 shadow-2xs transition-all duration-200 hover:border-[#4F46E5]/50 hover:shadow-md"
-              >
-                <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5] group-hover:bg-[#4F46E5] group-hover:text-white transition-colors">
-                    <Icon className="h-5 w-5" />
+              <Reveal key={item.id} delayMs={idx * 40}>
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-2.5 text-[#4F46E5] mb-3">
+                    <Icon className="h-4.5 w-4.5 shrink-0" />
+                    <span className="text-[11px] font-bold uppercase tracking-widest">
+                      {item.badge}
+                    </span>
                   </div>
-
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#4F46E5] mt-4 block">
-                    {item.badge}
-                  </span>
-
-                  <h3 className="text-lg sm:text-xl font-black text-[#15283F] mt-1.5 tracking-tight leading-snug">
+                  <h3 className="font-editorial text-xl font-semibold text-[#15283F] leading-snug">
                     {item.title}
                   </h3>
-
-                  <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/features/crm"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#DCE4EE] bg-white hover:bg-[#15283F] hover:text-white text-[#15283F] font-semibold text-xs sm:text-sm px-6 py-3 shadow-xs transition-all"
-          >
-            <span>Explore CRM &amp; Enquiry Management</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </Container>
     </section>

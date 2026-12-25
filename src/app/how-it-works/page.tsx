@@ -37,7 +37,7 @@ const STEP_DETAILS = [
     inputOutput: 'Input: Customer travel request → Output: Structured CRM enquiry in New stage',
     nextLabel: 'Next: Manage Follow-ups',
     moduleHref: '/features/crm',
-    image: null,
+    image: '/images/product/product-enquiries-showcase.webp',
   },
   {
     step: '02',
@@ -49,7 +49,7 @@ const STEP_DETAILS = [
     inputOutput: 'Input: Enquiry & outreach activity → Output: Qualified enquiry ready for trip planning',
     nextLabel: 'Next: Plan the Trip',
     moduleHref: '/features/crm',
-    image: null,
+    image: '/images/product/product-followups-showcase.webp',
   },
   {
     step: '03',
@@ -61,7 +61,7 @@ const STEP_DETAILS = [
     inputOutput: 'Input: Qualified enquiry → Output: Structured Trip Workspace & itinerary',
     nextLabel: 'Next: Prepare a Quotation',
     moduleHref: '/features/trips',
-    image: '/screenshots/trips.png',
+    image: '/images/product/product-trips-showcase.webp',
   },
   {
     step: '04',
@@ -73,7 +73,7 @@ const STEP_DETAILS = [
     inputOutput: 'Input: Trip costing & markup → Output: Client-ready quotation proposal',
     nextLabel: 'Next: Confirm the Booking',
     moduleHref: '/features/quotations',
-    image: '/screenshots/quotations.png',
+    image: '/images/product/product-quotations-showcase.webp',
   },
   {
     step: '05',
@@ -85,7 +85,7 @@ const STEP_DETAILS = [
     inputOutput: 'Input: Accepted quotation → Output: Confirmed booking, vouchers & Converted CRM status',
     nextLabel: 'Next: Invoice & Payments',
     moduleHref: '/features/bookings',
-    image: '/screenshots/bookings.png',
+    image: '/images/product/product-bookings-showcase.webp',
   },
   {
     step: '06',
@@ -97,13 +97,13 @@ const STEP_DETAILS = [
     inputOutput: 'Input: Confirmed booking → Output: Invoices, payment ledger & margin overview',
     nextLabel: 'Explore Reporting',
     moduleHref: '/features/finance',
-    image: '/screenshots/dashboard.png',
+    image: '/images/product/product-finance-showcase.webp',
   },
 ];
 
 export default function HowItWorksPage() {
   return (
-    <div className="py-12 sm:py-20 lg:py-28 bg-white">
+    <div className="py-12 sm:py-20 lg:py-28 bg-[#F7F5F0]">
       <Container size="default">
         <SectionHeading
           eyebrow="Connected Agency Lifecycle"
@@ -131,7 +131,7 @@ export default function HowItWorksPage() {
               >
                 <div className={`lg:col-span-5 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#15283F] text-xs font-mono font-black text-white">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#15283F] text-xs font-bold tabular-nums text-white">
                       {step.step}
                     </span>
                     <span className="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">
@@ -139,7 +139,7 @@ export default function HowItWorksPage() {
                     </span>
                   </div>
 
-                  <h2 className="text-xl sm:text-3xl font-black text-[#15283F] tracking-tight leading-tight">
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#15283F] tracking-tight leading-tight">
                     {step.title}
                   </h2>
 
@@ -208,7 +208,7 @@ export default function HowItWorksPage() {
 
         {/* Bottom CTA */}
         <div className="mt-16 sm:mt-24 rounded-3xl bg-[#15283F] p-6 sm:p-14 text-center text-white shadow-xl border border-[#1E3756]">
-          <h3 className="text-xl sm:text-3xl lg:text-4xl font-black tracking-tight">
+          <h3 className="font-editorial text-2xl sm:text-4xl font-semibold tracking-tight">
             Ready to organize your travel agency workflow?
           </h3>
           <p className="mt-3 sm:mt-4 text-xs sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">

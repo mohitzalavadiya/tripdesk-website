@@ -1,93 +1,62 @@
 import React from 'react';
 import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
+import { Reveal } from '@/components/ui/Reveal';
 import { WORKFLOW_LIFECYCLE, BRAND } from '@/lib/constants';
 import { ArrowRight, Info } from 'lucide-react';
 
 export function HowItWorksSection() {
   return (
-    <section className="bg-white py-16 sm:py-24 lg:py-28 border-b border-[#DCE4EE]">
+    <section className="bg-[#15283F] text-white py-16 sm:py-24 lg:py-28">
       <Container size="default">
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2FF] border border-[#4F46E5]/20 text-[11px] font-bold uppercase tracking-wider text-[#4F46E5] mb-3.5">
-            <span>Connected Workflow</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl lg:text-[46px] font-black tracking-tight text-[#15283F] leading-[1.14]">
-            From customer enquiry to confirmed booking and payment.
+        <Reveal className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#A5B4FC]">
+            Connected Workflow
+          </span>
+          <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.12]">
+            From first enquiry to confirmed booking and settlement.
           </h2>
-          <p className="mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            {BRAND.name} connects each operational stage so your team moves smoothly from enquiry qualification to trip planning, quotations, bookings, and invoicing.
+          <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            {BRAND.name} links every operational stage so your team moves cleanly from enquiry qualification to planning, quoting, bookings, and invoicing.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Desktop 6-Column Connected Grid */}
-        <div className="hidden lg:grid lg:grid-cols-6 gap-4">
+        {/* Horizontal Editorial Step Sequence */}
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-5">
+          <div
+            className="hidden lg:block absolute top-5 left-[8%] right-[8%] h-px bg-white/20"
+            aria-hidden="true"
+          />
+
           {WORKFLOW_LIFECYCLE.map((step, idx) => (
-            <div
-              key={step.step}
-              className="group flex flex-col justify-between rounded-2xl border border-[#DCE4EE] bg-[#F4F7FA] p-5 transition-all hover:bg-white hover:border-[#4F46E5]/50 hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#15283F] text-xs font-mono font-black text-white group-hover:bg-[#4F46E5] transition-colors">
-                    {step.step}
-                  </span>
-                  {idx < WORKFLOW_LIFECYCLE.length - 1 && (
-                    <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#4F46E5] transition-colors" />
-                  )}
-                </div>
-                <h3 className="text-sm font-bold text-[#15283F] leading-snug">
+            <Reveal key={step.step} delayMs={idx * 60} className="relative">
+              <div className="flex flex-col">
+                <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#4F46E5] text-xs font-bold tabular-nums text-white ring-4 ring-[#15283F]">
+                  {step.step}
+                </span>
+                <h3 className="mt-5 font-editorial text-lg font-semibold text-white leading-snug">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {step.desc}
                 </p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
-        {/* Mobile / Tablet Timeline */}
-        <div className="lg:hidden space-y-3 max-w-xl mx-auto">
-          {WORKFLOW_LIFECYCLE.map((step, idx) => (
-            <div
-              key={step.step}
-              className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4EE] bg-[#F4F7FA] p-4 sm:p-5"
-            >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#15283F] text-xs font-mono font-black text-white">
-                {step.step}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm sm:text-base font-bold text-[#15283F]">
-                    {step.title}
-                  </h3>
-                  {idx < WORKFLOW_LIFECYCLE.length - 1 && (
-                    <span className="text-[10px] font-bold text-[#4F46E5] uppercase tracking-wider shrink-0">
-                      Next →
-                    </span>
-                  )}
-                </div>
-                <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8 sm:mt-10 flex flex-col items-center gap-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-xl border border-[#DCE4EE] bg-[#F4F7FA] px-4 py-2.5 text-xs text-slate-600 max-w-2xl">
-            <Info className="h-4 w-4 text-[#4F46E5] shrink-0" />
+        <div className="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
+            <Info className="h-4 w-4 text-[#A5B4FC] shrink-0" />
             <span>
-              Each transition stays under your team&apos;s control—creating a trip or quotation does not automatically confirm a booking.
+              Each transition stays under your team&apos;s control—creating a trip or quotation never auto-confirms a booking.
             </span>
           </div>
           <Link
             href="/how-it-works"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#4F46E5] hover:text-[#4338CA]"
+            className="inline-flex items-center gap-2 text-sm font-bold text-white border-b-2 border-[#A5B4FC] pb-0.5 hover:text-[#A5B4FC] transition-colors shrink-0"
           >
-            <span>Walk through all 6 workflow steps</span>
+            <span>See all 6 steps with live screens</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

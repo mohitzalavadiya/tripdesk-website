@@ -22,7 +22,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetailConfig> = {
     title: 'Every Travel Enquiry Deserves a Structured Follow-Up.',
     subtitle:
       'Organize incoming travel enquiries, manage pending and overdue follow-ups, record interaction history, and connect qualified leads directly to trips and bookings.',
-    screenshot: null,
+    screenshot: '/images/product/product-enquiries-showcase.webp',
     screenshotAlt: 'Your Travel Desk CRM and Enquiry Management',
     problemTitle: 'Why agency enquiries slip through the cracks',
     problems: [
@@ -104,7 +104,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetailConfig> = {
     title: 'Structured Day-Wise Trip Workspaces for Every Tour.',
     subtitle:
       'Keep destinations, day-by-day schedules, traveler rosters, hotel stays, vehicles, and activities organized in one trip workspace.',
-    screenshot: '/screenshots/trips.png',
+    screenshot: '/images/product/product-trips-showcase.webp',
     screenshotAlt: 'Your Travel Desk Trip Workspaces screen',
     problemTitle: 'Common challenges with manual trip planning',
     problems: [
@@ -167,7 +167,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetailConfig> = {
     title: 'Prepare Clear Travel Quotations Directly From Trips.',
     subtitle:
       'Configure agency markups, discounts, and taxes from your trip costing, track quotation status, and share branded proposal links with clients.',
-    screenshot: '/screenshots/quotations.png',
+    screenshot: '/images/product/product-quotations-showcase.webp',
     screenshotAlt: 'Your Travel Desk Quotations and Proposals screen',
     problemTitle: 'Why spreadsheet quoting slows agencies down',
     problems: [
@@ -230,7 +230,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetailConfig> = {
     title: 'Coordinate Confirmed Bookings, Dispatches, and Vouchers.',
     subtitle:
       'Convert accepted quotations into confirmed bookings, track hotel and vehicle confirmations, and generate structured travel documents.',
-    screenshot: '/screenshots/bookings.png',
+    screenshot: '/images/product/product-bookings-showcase.webp',
     screenshotAlt: 'Your Travel Desk Bookings and Operations screen',
     problemTitle: 'Operational bottlenecks after a client says yes',
     problems: [
@@ -293,7 +293,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetailConfig> = {
     title: 'Keep Destinations, Hotels, Vehicles, and Rate Sheets Organized.',
     subtitle:
       'Maintain a reusable agency database of suppliers, hotels, room categories, meal plans, vehicle tariffs, and activities.',
-    screenshot: null,
+    screenshot: '/images/product/product-hotels-showcase.webp',
     screenshotAlt: 'Your Travel Desk Suppliers and Rate Sheets',
     problemTitle: 'Why scattered supplier rate files slow down quoting',
     problems: [
@@ -356,7 +356,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetailConfig> = {
     title: 'Track Customer Invoices, Partial Payments, and Supplier Payables.',
     subtitle:
       'Create booking invoices with tax/GST fields, record partial installments, monitor receivables, and track supplier payables in one ledger.',
-    screenshot: '/screenshots/dashboard.png',
+    screenshot: '/images/product/product-finance-showcase.webp',
     screenshotAlt: 'Your Travel Desk Finance and Payment Tracking overview',
     problemTitle: 'Where manual travel accounting breaks down',
     problems: [
@@ -419,7 +419,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetailConfig> = {
     title: 'Visibility Over Bookings, Margins, Receivables, and Conversions.',
     subtitle:
       'Monitor agency performance across sales, collections, gross profit, top destinations, and enquiry conversions—with CSV and PDF exports.',
-    screenshot: '/screenshots/dashboard.png',
+    screenshot: '/images/product/product-reports-showcase.webp',
     screenshotAlt: 'Your Travel Desk Executive Dashboard and Reports',
     problemTitle: 'Running an agency without clear operational numbers',
     problems: [
@@ -473,6 +473,70 @@ export const FEATURE_DETAILS: Record<string, FeatureDetailConfig> = {
         question: 'Can staff permissions restrict access to reports and exports?',
         answer:
           'Yes. Agency owners can configure role-based staff permissions, including report viewing and CSV export access.',
+      },
+    ],
+  },
+  portals: {
+    slug: 'portals',
+    eyebrow: 'Customer Quotation & Trip Portals',
+    title: 'Give Every Traveler a Clean, Branded Digital Experience.',
+    subtitle:
+      'Share secure read-only links for client quotations and confirmed trip itineraries—reducing messy PDF attachments and back-and-forth threads.',
+    screenshot: '/images/product/product-quotations-showcase.webp',
+    screenshotAlt: 'Your Travel Desk Quotations and Share Links',
+    problemTitle: 'Why attachment-heavy communication confuses travelers',
+    problems: [
+      'Clients open outdated PDF quote versions sent days earlier in chat threads.',
+      'Booking confirmations, itineraries, and vouchers get scattered across multiple emails.',
+      'Agencies lack a single clean place to present branded trip details to travelers.',
+    ],
+    howItWorksTitle: 'How shared portals work',
+    howItWorksSteps: [
+      {
+        title: 'Generate a Secure Share Link',
+        detail:
+          'Create a tokenized read-only link for a quotation (/q/[shareToken]) or confirmed trip (/trip/[secureToken]).',
+      },
+      {
+        title: 'Share With Your Traveler',
+        detail:
+          'Send the link directly via your preferred communication channel so the client views structured trip details on any device.',
+      },
+      {
+        title: 'Keep Documents Accessible',
+        detail:
+          'Travelers can view supported trip itineraries, booking confirmation details, and issued travel documents from one portal link.',
+      },
+    ],
+    capabilities: [
+      {
+        title: 'Quotation Share Portal',
+        description: 'Present trip breakdowns, inclusions, quoted pricing snapshots, and agency branding via a secure link.',
+      },
+      {
+        title: 'Traveler Trip Portal',
+        description: 'Provide confirmed travelers with itinerary views, booking references, and supported documents.',
+      },
+      {
+        title: 'Revocable Access Tokens',
+        description: 'Share links are tokenized per quotation or trip and can be revoked when no longer needed.',
+      },
+    ],
+    relatedWorkflowLinks: [
+      { label: 'Explore Quotations & Proposals', href: '/features/quotations' },
+      { label: 'Explore Bookings & Operations', href: '/features/bookings' },
+    ],
+    relatedSlugs: ['quotations', 'bookings', 'trips'],
+    faqs: [
+      {
+        question: 'Do travelers need to install an app to view shared links?',
+        answer:
+          'No. Shared quotation and trip portals open directly in a web browser on desktop or mobile.',
+      },
+      {
+        question: 'Are ads ever shown inside customer portals?',
+        answer:
+          'No. The SaaS application and all customer portals remain completely free of advertising.',
       },
     ],
   },

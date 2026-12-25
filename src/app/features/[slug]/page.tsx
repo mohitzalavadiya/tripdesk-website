@@ -6,7 +6,7 @@ import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/ui/Button';
 import { ScreenshotFrame } from '@/components/ui/ScreenshotFrame';
 import { FaqAccordion } from '@/components/ui/FaqAccordion';
-import { APP_SIGNUP_URL, BRAND } from '@/lib/constants';
+import { APP_SIGNUP_URL, BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
 import { FEATURE_DETAILS, FEATURE_SLUGS } from '@/lib/featuresData';
 import { ArrowRight, CheckCircle2, ChevronRight, AlertCircle } from 'lucide-react';
 
@@ -48,10 +48,24 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
     .map((s) => FEATURE_DETAILS[s])
     .filter(Boolean);
 
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: CANONICAL_SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Features', item: `${CANONICAL_SITE_URL}/features` },
+      { '@type': 'ListItem', position: 3, name: feature.eyebrow, item: `${CANONICAL_SITE_URL}/features/${feature.slug}` },
+    ],
+  };
+
   return (
-    <div className="bg-white">
+    <div className="bg-[#F7F5F0]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       {/* Breadcrumb & Feature Hero */}
-      <section className="bg-gradient-to-b from-[#F4F7FA] to-white py-10 sm:py-16 lg:py-20 border-b border-[#DCE4EE]">
+      <section className="bg-[#F7F5F0] py-12 sm:py-16 lg:py-20 border-b border-[#E6E1D6]">
         <Container size="default">
           {/* 1. Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
@@ -72,7 +86,7 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2FF] border border-[#4F46E5]/20 text-[11px] font-bold uppercase tracking-wider text-[#4F46E5] mb-4">
                 <span>{feature.eyebrow}</span>
               </div>
-              <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-black text-[#15283F] tracking-tight leading-[1.15]">
+              <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[46px] font-semibold text-[#15283F] tracking-tight leading-[1.12]">
                 {feature.title}
               </h1>
               <p className="mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">
@@ -109,13 +123,13 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
       </section>
 
       {/* 4. Problem the Feature Solves */}
-      <section className="py-12 sm:py-16 bg-white border-b border-[#DCE4EE]">
+      <section className="py-12 sm:py-16 bg-[#F7F5F0] border-b border-[#E6E1D6]">
         <Container size="default">
           <div className="max-w-3xl mb-8">
             <span className="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">
               Operational Challenge
             </span>
-            <h2 className="mt-1.5 text-xl sm:text-3xl font-black text-[#15283F] tracking-tight">
+            <h2 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-semibold text-[#15283F] tracking-tight">
               {feature.problemTitle}
             </h2>
           </div>
@@ -129,7 +143,7 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
             {feature.problems.map((problem) => (
               <div
                 key={problem}
-                className="flex items-start gap-3 rounded-2xl border border-[#DCE4EE] bg-[#F4F7FA] p-5"
+                className="flex items-start gap-3 rounded-2xl border border-[#E6E1D6] bg-white p-5"
               >
                 <AlertCircle className="h-5 w-5 text-[#15283F] shrink-0 mt-0.5" />
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
@@ -142,13 +156,13 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
       </section>
 
       {/* 5. How the Feature Works */}
-      <section className="py-12 sm:py-16 bg-[#F4F7FA] border-b border-[#DCE4EE]">
+      <section className="py-12 sm:py-16 bg-[#15283F] text-white">
         <Container size="default">
           <div className="max-w-3xl mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#A5B4FC]">
               Workflow
             </span>
-            <h2 className="mt-1.5 text-xl sm:text-3xl font-black text-[#15283F] tracking-tight">
+            <h2 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               {feature.howItWorksTitle}
             </h2>
           </div>
@@ -157,15 +171,15 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
             {feature.howItWorksSteps.map((step, i) => (
               <div
                 key={step.title}
-                className="rounded-2xl border border-[#DCE4EE] bg-white p-6 shadow-2xs"
+                className="rounded-2xl border border-white/15 bg-white/10 p-6"
               >
-                <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#15283F] text-xs font-mono font-black text-white mb-4">
+                <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#4F46E5] text-xs font-bold tabular-nums text-white mb-4">
                   0{i + 1}
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-[#15283F]">
+                <h3 className="text-base sm:text-lg font-bold text-white">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
                   {step.detail}
                 </p>
               </div>
@@ -175,13 +189,13 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
       </section>
 
       {/* 6. Important Capabilities */}
-      <section className="py-12 sm:py-16 bg-white border-b border-[#DCE4EE]">
+      <section className="py-12 sm:py-16 bg-[#F7F5F0] border-b border-[#E6E1D6]">
         <Container size="default">
           <div className="max-w-3xl mb-8">
             <span className="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">
               Verified Capabilities
             </span>
-            <h2 className="mt-1.5 text-xl sm:text-3xl font-black text-[#15283F] tracking-tight">
+            <h2 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-semibold text-[#15283F] tracking-tight">
               What is included in {feature.eyebrow}
             </h2>
           </div>
@@ -190,7 +204,7 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
             {feature.capabilities.map((cap) => (
               <div
                 key={cap.title}
-                className="rounded-2xl border border-[#DCE4EE] bg-[#F4F7FA] p-5 sm:p-6"
+                className="rounded-2xl border border-[#E6E1D6] bg-white p-5 sm:p-6"
               >
                 <div className="flex items-center gap-2 text-[#4F46E5] font-bold text-sm sm:text-base">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -220,11 +234,11 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
       </section>
 
       {/* 8. Related Modules & 9. Module FAQs */}
-      <section className="py-12 sm:py-16 bg-[#F4F7FA] border-b border-[#DCE4EE]">
+      <section className="py-12 sm:py-16 bg-[#F7F5F0] border-b border-[#E6E1D6]">
         <Container size="default">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
-              <h2 className="text-xl sm:text-2xl font-black text-[#15283F] mb-4">
+              <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-4">
                 Related Modules
               </h2>
               <div className="space-y-3">
@@ -247,7 +261,7 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
             </div>
 
             <div className="lg:col-span-7">
-              <h2 className="text-xl sm:text-2xl font-black text-[#15283F] mb-4">
+              <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-4">
                 Frequently Asked Questions
               </h2>
               <div className="rounded-2xl border border-[#DCE4EE] bg-white p-4 sm:p-6">
@@ -261,7 +275,7 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
       {/* 10. Get Started Free CTA */}
       <section className="py-14 sm:py-20 bg-[#15283F] text-white text-center">
         <Container size="narrow">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
+          <h2 className="font-editorial text-2xl sm:text-4xl font-semibold tracking-tight">
             Ready to use {feature.eyebrow} in your agency?
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-xl mx-auto">

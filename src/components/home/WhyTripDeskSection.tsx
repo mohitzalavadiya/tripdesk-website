@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container } from '@/components/layout/Container';
+import { Reveal } from '@/components/ui/Reveal';
 import { Globe, Briefcase, MapPin, Building2, Shield, Users, Compass, CalendarCheck } from 'lucide-react';
 import { BRAND } from '@/lib/constants';
 
@@ -64,81 +65,83 @@ const TEAM_ROLES = [
 export function WhyTripDeskSection() {
   return (
     <>
-      {/* Section 8: Who Uses Your Travel Desk */}
-      <section id="audiences" className="scroll-mt-24 bg-[#15283F] py-16 sm:py-24 lg:py-28 text-white">
+      {/* Who Uses Your Travel Desk — Warm Alabaster */}
+      <section id="audiences" className="scroll-mt-24 bg-[#F7F5F0] py-16 sm:py-24 lg:py-28 border-b border-[#E6E1D6]">
         <Container size="default">
-          <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-[#A5B4FC] mb-3.5">
-              <span>Built for Travel Businesses</span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl lg:text-[46px] font-black tracking-tight text-white leading-[1.14]">
-              Who uses {BRAND.name}
+          <Reveal className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#4F46E5]">
+              Built for Travel Businesses
+            </span>
+            <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-[#15283F] leading-[1.12]">
+              Who uses {BRAND.name}.
             </h2>
-            <p className="mt-4 text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              One connected workspace designed for travel teams that handle custom itineraries, client quotations, bookings, and supplier coordination.
+            <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              One connected workspace designed for travel teams handling custom itineraries, client quotations, bookings, and supplier coordination.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {AUDIENCES.map((item) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 border-t border-[#DED8CB] pt-10">
+            {AUDIENCES.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-xs hover:bg-white/10 transition-colors"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#4F46E5] text-white">
-                    <Icon className="h-5 w-5" />
+                <Reveal key={item.title} delayMs={idx * 60}>
+                  <div className="flex flex-col">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#15283F] text-[#A5B4FC] mb-4">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-editorial text-xl font-semibold text-[#15283F]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-white tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
         </Container>
       </section>
 
-      {/* Section 9: Owner and Team Benefits */}
-      <section id="team-benefits" className="scroll-mt-24 bg-[#F4F7FA] py-16 sm:py-24 lg:py-28 border-b border-[#DCE4EE]">
-        <Container size="default">
-          <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#DCE4EE] text-[11px] font-bold uppercase tracking-wider text-[#4F46E5] mb-3.5">
-              <span>Role-Based Collaboration</span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl lg:text-[46px] font-black tracking-tight text-[#15283F] leading-[1.14]">
+      {/* Owner & Team Roles — Deep Navy */}
+      <section id="team-benefits" className="relative overflow-hidden scroll-mt-24 bg-[#15283F] text-white py-16 sm:py-24 lg:py-28">
+        <div
+          className="pointer-events-none absolute -top-28 right-1/4 h-80 w-80 rounded-full bg-[#4F46E5]/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <Container size="default" className="relative z-10">
+          <Reveal className="max-w-3xl mb-12 sm:mb-14">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#A5B4FC]">
+              Role-Based Collaboration
+            </span>
+            <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.12]">
               Clear structure for owners and travel teams.
             </h2>
-            <p className="mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
               Invite staff members into your agency workspace with configurable permissions across CRM enquiries, trips, quotations, bookings, finance, and reports.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {TEAM_ROLES.map((item) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-white/15 pt-10">
+            {TEAM_ROLES.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="flex flex-col rounded-2xl border border-[#DCE4EE] bg-white p-6 shadow-2xs"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
-                    <Icon className="h-5 w-5" />
+                <Reveal key={item.title} delayMs={idx * 50}>
+                  <div className="flex flex-col">
+                    <div className="flex items-center gap-2 text-[#A5B4FC] mb-3">
+                      <Icon className="h-4.5 w-4.5 shrink-0" />
+                      <span className="text-[11px] font-bold uppercase tracking-widest">
+                        {item.role}
+                      </span>
+                    </div>
+                    <h3 className="font-editorial text-xl font-semibold text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#4F46E5] mt-4 block">
-                    {item.role}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#15283F] mt-1.5 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
+                </Reveal>
               );
             })}
           </div>

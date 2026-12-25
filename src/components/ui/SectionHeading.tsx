@@ -25,17 +25,17 @@ export function SectionHeading({
   }[align];
 
   return (
-    <div className={cn('flex flex-col max-w-3xl mb-8 sm:mb-16', alignClasses, className)}>
+    <div className={cn('flex flex-col max-w-3xl mb-10 sm:mb-16', alignClasses, className)}>
       {eyebrow && (
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF2FF] border border-[#4F46E5]/20 text-[10px] sm:text-[11px] font-bold tracking-wider text-[#4F46E5] uppercase mb-3 sm:mb-4 shadow-2xs">
-          <span>{eyebrow}</span>
-        </div>
+        <span className="text-[11px] sm:text-xs font-bold tracking-widest text-[#4F46E5] uppercase mb-3">
+          {eyebrow}
+        </span>
       )}
-      <TitleTag className="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight text-[#15283F] leading-[1.16] sm:leading-[1.12]">
+      <TitleTag className="font-editorial text-3xl sm:text-4xl lg:text-[48px] font-semibold tracking-tight text-[#15283F] leading-[1.12]">
         {title}
       </TitleTag>
       {description && (
-        <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
+        <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl font-normal">
           {description}
         </p>
       )}

@@ -61,7 +61,7 @@ const MODULE_ICONS: Record<string, LucideIcon> = {
 
 export default function FeaturesPage() {
   return (
-    <div className="py-12 sm:py-20 lg:py-28 bg-white">
+    <div className="py-12 sm:py-20 lg:py-28 bg-[#F7F5F0]">
       <Container size="default">
         <SectionHeading
           eyebrow="Product Catalogue"
@@ -99,7 +99,7 @@ export default function FeaturesPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">
                 Category 01 • Customer Relationship Management
               </span>
-              <h2 className="mt-1.5 text-2xl sm:text-3xl font-black text-[#15283F] tracking-tight">
+              <h2 className="mt-1.5 font-editorial text-2xl sm:text-4xl font-semibold text-[#15283F] tracking-tight">
                 Customer Relationship Management
               </h2>
               <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
@@ -145,7 +145,7 @@ export default function FeaturesPage() {
                     <Icon className="h-3.5 w-3.5" />
                     <span>{item.badge}</span>
                   </div>
-                  <h3 className="text-lg font-black text-[#15283F] tracking-tight leading-snug">
+                  <h3 className="font-editorial text-xl font-semibold text-[#15283F] tracking-tight leading-snug">
                     {item.title}
                   </h3>
                   <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -162,7 +162,7 @@ export default function FeaturesPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">
             Category 02 • Travel Agency Operations
           </span>
-          <h2 className="mt-1.5 text-2xl sm:text-3xl font-black text-[#15283F] tracking-tight">
+          <h2 className="mt-1.5 font-editorial text-2xl sm:text-4xl font-semibold text-[#15283F] tracking-tight">
             Connected Operational Modules
           </h2>
         </div>
@@ -184,7 +184,7 @@ export default function FeaturesPage() {
                     <span>{module.badge}</span>
                   </div>
 
-                  <h3 className="text-xl sm:text-3xl font-black text-[#15283F] tracking-tight leading-tight">
+                  <h3 className="font-editorial text-2xl sm:text-4xl font-semibold text-[#15283F] tracking-tight leading-tight">
                     {module.title}
                   </h3>
 
@@ -234,7 +234,7 @@ export default function FeaturesPage() {
 
         {/* Bottom Conversion Card */}
         <div className="mt-14 sm:mt-20 rounded-3xl bg-[#15283F] p-6 sm:p-12 lg:p-14 text-center text-white shadow-xl border border-[#1E3756]">
-          <h3 className="text-xl sm:text-3xl lg:text-4xl font-black tracking-tight">
+          <h3 className="font-editorial text-2xl sm:text-4xl font-semibold tracking-tight">
             {BRAND.name} is Currently Free to Use.
           </h3>
           <p className="mt-3 sm:mt-4 text-xs sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">

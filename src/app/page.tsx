@@ -1,16 +1,17 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { HeroSection } from '@/components/home/HeroSection';
+import { TravelRealitySection } from '@/components/home/TravelRealitySection';
 import { CapabilitiesStrip } from '@/components/home/CapabilitiesStrip';
 import { CrmSection } from '@/components/home/CrmSection';
+import { PortalsShowcaseSection } from '@/components/home/PortalsShowcaseSection';
 import { ProductOverviewSection } from '@/components/home/ProductOverviewSection';
-import { ProblemSection } from '@/components/home/ProblemSection';
 import { HowItWorksSection } from '@/components/home/HowItWorksSection';
 import { WhyTripDeskSection } from '@/components/home/WhyTripDeskSection';
 import { SecurityAndTrustSection } from '@/components/home/SecurityAndTrustSection';
-import { FreeAccessSection } from '@/components/home/FreeAccessSection';
+import { ResourcesPreviewSection } from '@/components/home/ResourcesPreviewSection';
 import { FaqPreviewSection } from '@/components/home/FaqPreviewSection';
-import { FinalCtaSection } from '@/components/home/FinalCtaSection';
+import { FreeAccessSection } from '@/components/home/FreeAccessSection';
 
 export const metadata: Metadata = {
   alternates: {
@@ -21,36 +22,41 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
-      {/* 1-2. Hero & Dashboard Proof */}
+      {/* 1. Approved Benchmark: Cinematic Hero & Crisp Unblurred Dashboard */}
       <HeroSection />
 
-      {/* 3. Real Application Preview Tabs */}
+      {/* 2. Approved Benchmark: Editorial Travel-Tech Reality */}
+      <TravelRealitySection />
+
+      {/* 3. Interactive Real Application Walkthrough */}
       <CapabilitiesStrip />
 
-      {/* 4. CRM Introduction */}
+      {/* 4. Built-in Travel Agency CRM */}
       <CrmSection />
 
-      {/* 5. Travel Agency Operations */}
+      {/* 5. Approved Benchmark: Client-Facing Portals */}
+      <PortalsShowcaseSection />
+
+      {/* 6. Complete Agency Operations Index */}
       <ProductOverviewSection />
 
-      {/* 6. Problem and Solution */}
-      <ProblemSection />
-
-      {/* 7. Complete Workflow */}
+      {/* 7. Connected 6-Step Workflow */}
       <HowItWorksSection />
 
-      {/* 8-9. Who Uses Your Travel Desk & Team Benefits */}
+      {/* 8. Who Uses Your Travel Desk & Team Roles */}
       <WhyTripDeskSection />
 
-      {/* 10-11. Security, Support & Product-Focused Trust */}
+      {/* 9. Governance, Permissions & Support */}
       <SecurityAndTrustSection />
 
-      {/* 12. Free Access CTA */}
-      <FreeAccessSection />
+      {/* 10. Editorial Travel Resources & Blog Preview */}
+      <ResourcesPreviewSection />
 
-      {/* 13. FAQ Preview & Final CTA */}
+      {/* 11. Frequently Asked Questions */}
       <FaqPreviewSection />
-      <FinalCtaSection />
+
+      {/* 12. Twilight Closing Free-Access CTA */}
+      <FreeAccessSection />
     </div>
   );
 }
