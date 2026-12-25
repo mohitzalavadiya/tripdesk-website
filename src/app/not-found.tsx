@@ -6,18 +6,18 @@ import { Compass, Home, ArrowRight } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[75vh] items-center justify-center py-16 sm:py-24 bg-slate-50">
+    <div className="flex min-h-[75vh] items-center justify-center py-16 sm:py-24 bg-[#F7F5F0]">
       <Container size="narrow">
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-14 text-center shadow-lg shadow-slate-200/50">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 mb-6 shadow-2xs">
-            <Compass className="h-8 w-8 animate-pulse" />
+        <div className="rounded-3xl border border-[#DCE4EE] bg-white p-8 sm:p-14 text-center shadow-lg shadow-[#15283F]/5">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EEF2FF] text-[#4F46E5] mb-6">
+            <Compass className="h-8 w-8" />
           </div>
 
-          <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">
             404 — Page Not Found
           </span>
 
-          <h1 className="mt-3 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          <h1 className="mt-3 font-editorial text-3xl sm:text-4xl font-semibold text-[#15283F] tracking-tight">
             Off the Map
           </h1>
 
@@ -26,7 +26,7 @@ export default function NotFound() {
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Button href="/" variant="primary" size="lg" className="w-full sm:w-auto shadow-md shadow-indigo-600/20">
+            <Button href="/" variant="primary" size="lg" className="w-full sm:w-auto">
               <Home className="h-4 w-4 mr-1.5" />
               <span>Back to Homepage</span>
             </Button>
@@ -37,13 +37,13 @@ export default function NotFound() {
           </div>
 
           <div className="mt-10 pt-6 border-t border-slate-100 flex items-center justify-center gap-6 text-xs text-slate-500">
-            <Link href="/faq" className="hover:text-indigo-600 transition-colors">
+            <Link href="/faq" className="hover:text-[#4F46E5] transition-colors">
               FAQ
             </Link>
-            <Link href="/how-it-works" className="hover:text-indigo-600 transition-colors">
+            <Link href="/how-it-works" className="hover:text-[#4F46E5] transition-colors">
               How It Works
             </Link>
-            <Link href="/request-demo" className="hover:text-indigo-600 transition-colors">
+            <Link href="/request-demo" className="hover:text-[#4F46E5] transition-colors">
               Request Demo
             </Link>
           </div>

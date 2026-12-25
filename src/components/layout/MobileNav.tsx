@@ -5,7 +5,13 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
-import { NAV_LINKS, APP_SIGNUP_URL, APP_LOGIN_URL, BRAND } from '@/lib/constants';
+import {
+  PRODUCT_NAV_ITEMS,
+  RESOURCES_NAV_ITEMS,
+  APP_SIGNUP_URL,
+  APP_LOGIN_URL,
+  BRAND,
+} from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 
@@ -68,7 +74,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity touch-none overscroll-none"
+        className="fixed inset-0 bg-[#15283F]/60 backdrop-blur-xs transition-opacity touch-none overscroll-none"
         onClick={onClose}
         onTouchMove={(e) => {
           e.preventDefault();
@@ -78,69 +84,112 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
       {/* Slide-over menu */}
       <div
-        className="fixed inset-y-0 right-0 z-50 w-full max-w-[290px] sm:max-w-xs bg-white p-4 sm:p-6 shadow-2xl flex flex-col justify-between overflow-y-auto overscroll-contain select-auto"
+        className="fixed inset-y-0 right-0 z-50 w-full max-w-[300px] sm:max-w-xs bg-white p-4 sm:p-6 shadow-2xl flex flex-col justify-between overflow-y-auto overscroll-contain select-auto"
         style={{ touchAction: 'pan-y' }}
       >
         <div>
-          <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-slate-200">
+          <div className="flex items-center justify-between pb-4 border-b border-[#DCE4EE]">
             <div onClick={onClose}>
               <BrandLogo />
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 sm:p-2 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-600"
+              className="p-2 text-slate-500 hover:text-[#15283F] rounded-lg hover:bg-[#F4F7FA] focus-visible:outline-2 focus-visible:outline-[#4F46E5]"
               aria-label="Close menu"
             >
-              <X className="h-5 w-5 sm:h-6 sm:w-6" />
+              <X className="h-5 w-5" />
             </button>
           </div>
 
-          <nav className="mt-4 sm:mt-6 flex flex-col space-y-1 sm:space-y-1.5" aria-label="Mobile Navigation Links">
-            {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
-              return (
+          <nav className="mt-4 space-y-5" aria-label="Mobile Navigation Links">
+            <div>
+              <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                Product
+              </p>
+              <div className="space-y-0.5">
+                {PRODUCT_NAV_ITEMS.map((link) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-[#EEF2FF] text-[#4F46E5] font-semibold'
+                          : 'text-[#15283F] hover:bg-[#F4F7FA]'
+                      }`}
+                      onClick={onClose}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                Resources &amp; Company
+              </p>
+              <div className="space-y-0.5">
+                {RESOURCES_NAV_ITEMS.map((link) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-[#EEF2FF] text-[#4F46E5] font-semibold'
+                          : 'text-[#15283F] hover:bg-[#F4F7FA]'
+                      }`}
+                      onClick={onClose}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`block px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-lg text-sm sm:text-base font-medium transition-colors ${
-                    isActive
-                      ? 'bg-indigo-50 text-indigo-600 font-semibold'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  href="/about"
+                  className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    pathname === '/about'
+                      ? 'bg-[#EEF2FF] text-[#4F46E5] font-semibold'
+                      : 'text-[#15283F] hover:bg-[#F4F7FA]'
                   }`}
                   onClick={onClose}
                 >
-                  {link.label}
+                  About
                 </Link>
-              );
-            })}
-            <Link
-              href="/request-demo"
-              className={`block px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-lg text-sm sm:text-base font-medium transition-colors ${
-                pathname === '/request-demo'
-                  ? 'bg-indigo-50 text-indigo-600 font-semibold'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-              }`}
-              onClick={onClose}
-            >
-              Request Demo
-            </Link>
+                <Link
+                  href="/contact"
+                  className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    pathname === '/contact'
+                      ? 'bg-[#EEF2FF] text-[#4F46E5] font-semibold'
+                      : 'text-[#15283F] hover:bg-[#F4F7FA]'
+                  }`}
+                  onClick={onClose}
+                >
+                  Contact
+                </Link>
+              </div>
+            </div>
           </nav>
         </div>
 
-        <div className="pt-4 sm:pt-6 border-t border-slate-200 flex flex-col gap-2.5 sm:gap-3">
+        <div className="pt-5 mt-5 border-t border-[#DCE4EE] flex flex-col gap-2.5">
           <Button
             href={APP_LOGIN_URL}
             variant="outline"
-            className="w-full justify-center text-xs sm:text-sm py-2 sm:py-2.5"
+            className="w-full justify-center text-xs sm:text-sm py-2.5"
             isExternal
           >
-            Agency Login
+            Log In
           </Button>
           <Button
             href={APP_SIGNUP_URL}
             variant="primary"
-            className="w-full justify-center text-xs sm:text-sm py-2 sm:py-2.5"
+            className="w-full justify-center text-xs sm:text-sm py-2.5"
             isExternal
           >
             {BRAND.primaryCta}

@@ -158,7 +158,7 @@ export function AnalyticsConsent() {
                   website and improve it. You can accept or reject optional analytics. Read our{' '}
                   <Link
                     href="/privacy"
-                    className="text-indigo-600 font-semibold underline hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-indigo-600 rounded-xs"
+                    className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA] focus-visible:outline-2 focus-visible:outline-[#4F46E5] rounded-xs"
                   >
                     Privacy Policy
                   </Link>{' '}
@@ -171,7 +171,7 @@ export function AnalyticsConsent() {
                   type="button"
                   onClick={handleClose}
                   aria-label="Close preferences without changing"
-                  className="text-slate-400 hover:text-slate-600 transition-colors p-1 -mr-1 -mt-1 rounded-lg focus-visible:outline-2 focus-visible:outline-indigo-600 cursor-pointer"
+                  className="text-slate-400 hover:text-slate-600 transition-colors p-1 -mr-1 -mt-1 rounded-lg focus-visible:outline-2 focus-visible:outline-[#4F46E5] cursor-pointer"
                 >
                   <span className="sr-only">Close</span>
                   <svg
@@ -195,14 +195,14 @@ export function AnalyticsConsent() {
               <button
                 type="button"
                 onClick={handleReject}
-                className="w-full sm:w-auto inline-flex items-center justify-center text-xs sm:text-sm font-semibold px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors focus-visible:outline-2 focus-visible:outline-indigo-600 shadow-2xs cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center text-xs sm:text-sm font-semibold px-4 py-2 sm:py-2.5 rounded-xl border border-[#DCE4EE] bg-white text-[#15283F] hover:bg-[#F4F7FA] transition-colors focus-visible:outline-2 focus-visible:outline-[#4F46E5] shadow-2xs cursor-pointer"
               >
                 Reject analytics
               </button>
               <button
                 type="button"
                 onClick={handleAccept}
-                className="w-full sm:w-auto inline-flex items-center justify-center text-xs sm:text-sm font-semibold px-4 py-2 sm:py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition-colors focus-visible:outline-2 focus-visible:outline-indigo-600 shadow-sm shadow-indigo-600/20 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center text-xs sm:text-sm font-semibold px-4 py-2 sm:py-2.5 rounded-xl bg-[#4F46E5] text-white hover:bg-[#4338CA] transition-colors focus-visible:outline-2 focus-visible:outline-[#4F46E5] shadow-sm shadow-[#4F46E5]/20 cursor-pointer"
               >
                 Accept analytics
               </button>

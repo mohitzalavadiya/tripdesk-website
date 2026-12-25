@@ -1,17 +1,17 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { HeroSection } from '@/components/home/HeroSection';
+import { TravelRealitySection } from '@/components/home/TravelRealitySection';
 import { CapabilitiesStrip } from '@/components/home/CapabilitiesStrip';
-import { ProblemSection } from '@/components/home/ProblemSection';
 import { CrmSection } from '@/components/home/CrmSection';
+import { PortalsShowcaseSection } from '@/components/home/PortalsShowcaseSection';
 import { ProductOverviewSection } from '@/components/home/ProductOverviewSection';
-import { ProductScreensSection } from '@/components/home/ProductScreensSection';
-import { WhyTripDeskSection } from '@/components/home/WhyTripDeskSection';
 import { HowItWorksSection } from '@/components/home/HowItWorksSection';
-import { FreeAccessSection } from '@/components/home/FreeAccessSection';
-import { BookDemoSection } from '@/components/home/BookDemoSection';
+import { WhyTripDeskSection } from '@/components/home/WhyTripDeskSection';
+import { SecurityAndTrustSection } from '@/components/home/SecurityAndTrustSection';
+import { ResourcesPreviewSection } from '@/components/home/ResourcesPreviewSection';
 import { FaqPreviewSection } from '@/components/home/FaqPreviewSection';
-import { FinalCtaSection } from '@/components/home/FinalCtaSection';
+import { FreeAccessSection } from '@/components/home/FreeAccessSection';
 
 export const metadata: Metadata = {
   alternates: {
@@ -22,41 +22,41 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
-      {/* 1. Hero */}
+      {/* 1. Approved Benchmark: Cinematic Hero & Crisp Unblurred Dashboard */}
       <HeroSection />
 
-      {/* 2. Core Capabilities Proof Strip */}
+      {/* 2. Approved Benchmark: Editorial Travel-Tech Reality */}
+      <TravelRealitySection />
+
+      {/* 3. Interactive Real Application Walkthrough */}
       <CapabilitiesStrip />
 
-      {/* 3. Problem / The Struggle */}
-      <ProblemSection />
-
-      {/* 4. Built-in CRM */}
+      {/* 4. Built-in Travel Agency CRM */}
       <CrmSection />
 
-      {/* 5. Product Overview (8 Modules) */}
+      {/* 5. Approved Benchmark: Client-Facing Portals */}
+      <PortalsShowcaseSection />
+
+      {/* 6. Complete Agency Operations Index */}
       <ProductOverviewSection />
 
-      {/* 5. Inside the Platform: Editorial Screen Spotlights */}
-      <ProductScreensSection />
-
-      {/* 6. Why Your Travel Desk (High-Contrast Navy Section) */}
-      <WhyTripDeskSection />
-
-      {/* 7. How It Works (6-Stage Lifecycle) */}
+      {/* 7. Connected 6-Step Workflow */}
       <HowItWorksSection />
 
-      {/* 8. Free Access */}
-      <FreeAccessSection />
+      {/* 8. Who Uses Your Travel Desk & Team Roles */}
+      <WhyTripDeskSection />
 
-      {/* 9. Book a Demo */}
-      <BookDemoSection />
+      {/* 9. Governance, Permissions & Support */}
+      <SecurityAndTrustSection />
 
-      {/* 10. FAQ Preview */}
+      {/* 10. Editorial Travel Resources & Blog Preview */}
+      <ResourcesPreviewSection />
+
+      {/* 11. Frequently Asked Questions */}
       <FaqPreviewSection />
 
-      {/* 11. Final Closing CTA */}
-      <FinalCtaSection />
+      {/* 12. Twilight Closing Free-Access CTA */}
+      <FreeAccessSection />
     </div>
   );
 }

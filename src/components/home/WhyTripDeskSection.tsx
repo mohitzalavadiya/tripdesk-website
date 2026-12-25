@@ -1,108 +1,152 @@
 import React from 'react';
 import { Container } from '@/components/layout/Container';
-import { Zap, Network, Award, Layers } from 'lucide-react';
+import { Reveal } from '@/components/ui/Reveal';
+import { Globe, Briefcase, MapPin, Building2, Shield, Users, Compass, CalendarCheck } from 'lucide-react';
 import { BRAND } from '@/lib/constants';
 
-const ROLES = [
+const AUDIENCES = [
   {
-    icon: Award,
-    role: 'FOUNDERS & OWNERS',
-    title: 'Complete visibility & margin control',
+    icon: Briefcase,
+    title: 'Travel Agencies',
     description:
-      'Track total monthly gross bookings, outstanding receivables, quotation win rates, and team productivity without chasing individual consultants.',
+      'Keep customer enquiries, follow-ups, package proposals, confirmed bookings, and payment balances organized in one shared team workspace.',
   },
   {
-    icon: Zap,
-    role: 'TOUR PLANNERS',
-    title: 'Intuitive day-wise workspaces',
+    icon: Compass,
+    title: 'Customized Holiday Planners',
     description:
-      'Drag-and-drop itinerary builders with connected hotel tariffs, private vehicle routes, and dynamic meal plans configured in minutes.',
+      'Build day-by-day itineraries tailored to each traveler group and generate clear quotations without maintaining separate Word and Excel sheets.',
   },
   {
-    icon: Network,
-    role: 'SALES & COMMERCIAL',
-    title: 'Instant proposals with locked markups',
+    icon: MapPin,
+    title: 'Independent Tour Operators',
     description:
-      'Dispatch branded client PDF proposals with auto-calculated package pricing and protected agency profit margins before competitors respond.',
+      'Coordinate multi-destination tours, stored hotel and vehicle rates, operational confirmations, and client payment installments together.',
   },
   {
-    icon: Layers,
-    role: 'OPERATIONS & FLEET',
-    title: 'Voucher dispatch & zero chaos',
+    icon: Globe,
+    title: 'Destination Management Companies',
     description:
-      'Lock in accepted itineraries, generate hotel rooming lists, and dispatch driver duty slips directly with zero communication breakdowns.',
+      'Manage local supplier records, hotel rate sheets, vehicle dispatches, and booking operations across destinations from a single platform.',
   },
 ];
 
-const METRICS = [
-  { value: '1 Min', label: 'Instant Onboarding', desc: 'Ready out of the box with zero IT setup' },
-  { value: '100%', label: 'Travel Specialized', desc: 'Engineered for itineraries, vouchers & tariffs' },
-  { value: '0', label: 'Spreadsheets Needed', desc: 'End-to-end client quotation to ledger flow' },
+const TEAM_ROLES = [
+  {
+    icon: Shield,
+    role: 'AGENCY OWNERS',
+    title: 'Operational visibility & access control',
+    description:
+      'Review dashboard totals for bookings, collections, receivables, payables, and gross profit while managing staff accounts and module permissions.',
+  },
+  {
+    icon: Users,
+    role: 'SALES & CRM STAFF',
+    title: 'Enquiry pipelines & follow-up tracking',
+    description:
+      'Manage assigned travel enquiries, log customer interactions, stay on top of pending or overdue follow-ups, and convert qualified leads into trips.',
+  },
+  {
+    icon: Building2,
+    role: 'TRIP PLANNERS',
+    title: 'Itineraries, suppliers & quotations',
+    description:
+      'Assemble day-wise schedules from stored hotels, vehicles, and activities, apply configured markups and taxes, and prepare client quotations.',
+  },
+  {
+    icon: CalendarCheck,
+    role: 'BOOKING & OPERATIONS',
+    title: 'Confirmations, dispatches & ledgers',
+    description:
+      'Manage confirmed bookings, hotel confirmations, vehicle dispatches, travel vouchers, invoices, and customer or supplier payment records.',
+  },
 ];
 
 export function WhyTripDeskSection() {
   return (
-    <section className="bg-white py-12 sm:py-20 lg:py-32 border-b border-slate-200/80">
-      <Container size="default">
-        {/* Perk-Style Editorial Heading */}
-        <div className="max-w-4xl mx-auto text-center mb-8 sm:mb-20">
-          <h2 className="text-2xl sm:text-5xl lg:text-[56px] font-black tracking-tight text-slate-950 leading-[1.14] sm:leading-[1.1]">
-            Powerful for agency owners.
-            <br />
-            Effortless for travel consultants.
-          </h2>
-          <p className="mt-3.5 sm:mt-5 text-xs sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Generic CRMs and spreadsheets don&apos;t understand day-wise itineraries, room allocations,
-            or supplier vouchers. {BRAND.name} is engineered around how modern travel operators actually work.
-          </p>
-        </div>
+    <>
+      {/* Who Uses Your Travel Desk — Warm Alabaster */}
+      <section id="audiences" className="scroll-mt-24 bg-[#F7F5F0] py-16 sm:py-24 lg:py-28 border-b border-[#E6E1D6]">
+        <Container size="default">
+          <Reveal className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#4F46E5]">
+              Built for Travel Businesses
+            </span>
+            <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-[#15283F] leading-[1.12]">
+              Who uses {BRAND.name}.
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              One connected workspace designed for travel teams handling custom itineraries, client quotations, bookings, and supplier coordination.
+            </p>
+          </Reveal>
 
-        {/* 4 Role Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7">
-          {ROLES.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="group relative flex flex-col justify-between rounded-2xl sm:rounded-[28px] border border-slate-200/80 bg-[#F4F3EE] p-5 sm:p-9 transition-all duration-300 hover:bg-white hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1.5"
-              >
-                <div>
-                  <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-white border border-slate-200/80 text-indigo-600 shadow-2xs group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600 transition-colors duration-200">
-                    <Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 border-t border-[#DED8CB] pt-10">
+            {AUDIENCES.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <Reveal key={item.title} delayMs={idx * 60}>
+                  <div className="flex flex-col">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#15283F] text-[#A5B4FC] mb-4">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-editorial text-xl font-semibold text-[#15283F]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-
-                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-slate-500 group-hover:text-indigo-600 transition-colors mt-4 sm:mt-6 block">
-                    {item.role}
-                  </span>
-
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-950 mt-1.5 sm:mt-2 tracking-tight leading-snug group-hover:text-indigo-600 transition-colors">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Perk-Style Operational Metrics Strip */}
-        <div className="mt-8 sm:mt-16 rounded-2xl sm:rounded-[28px] border border-slate-200/90 bg-[#F4F3EE] p-5 sm:p-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
-            {METRICS.map((metric, i) => (
-              <div key={metric.label} className={`text-center ${i > 0 ? 'pt-5 md:pt-0 md:px-6' : ''}`}>
-                <p className="text-3xl sm:text-5xl font-black text-indigo-600 font-mono tracking-tight">
-                  {metric.value}
-                </p>
-                <p className="mt-1.5 sm:mt-2 text-sm sm:text-base font-bold text-slate-950">{metric.label}</p>
-                <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-600">{metric.desc}</p>
-              </div>
-            ))}
+                </Reveal>
+              );
+            })}
           </div>
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+
+      {/* Owner & Team Roles — Deep Navy */}
+      <section id="team-benefits" className="relative overflow-hidden scroll-mt-24 bg-[#15283F] text-white py-16 sm:py-24 lg:py-28">
+        <div
+          className="pointer-events-none absolute -top-28 right-1/4 h-80 w-80 rounded-full bg-[#4F46E5]/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <Container size="default" className="relative z-10">
+          <Reveal className="max-w-3xl mb-12 sm:mb-14">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#A5B4FC]">
+              Role-Based Collaboration
+            </span>
+            <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.12]">
+              Clear structure for owners and travel teams.
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+              Invite staff members into your agency workspace with configurable permissions across CRM enquiries, trips, quotations, bookings, finance, and reports.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-white/15 pt-10">
+            {TEAM_ROLES.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <Reveal key={item.title} delayMs={idx * 50}>
+                  <div className="flex flex-col">
+                    <div className="flex items-center gap-2 text-[#A5B4FC] mb-3">
+                      <Icon className="h-4.5 w-4.5 shrink-0" />
+                      <span className="text-[11px] font-bold uppercase tracking-widest">
+                        {item.role}
+                      </span>
+                    </div>
+                    <h3 className="font-editorial text-xl font-semibold text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

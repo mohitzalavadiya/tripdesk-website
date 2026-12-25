@@ -125,7 +125,7 @@ export function ContactForm() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Rahul Sharma"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-[#15283F] placeholder:text-slate-400 focus:border-[#4F46E5] focus:outline-none focus:ring-1 focus:ring-[#4F46E5]"
               />
               {fieldErrors.name && (
                 <p className="mt-1 text-xs text-rose-600">{fieldErrors.name[0]}</p>
@@ -142,7 +142,7 @@ export function ContactForm() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="rahul@agency.com"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-[#15283F] placeholder:text-slate-400 focus:border-[#4F46E5] focus:outline-none focus:ring-1 focus:ring-[#4F46E5]"
               />
               {fieldErrors.email && (
                 <p className="mt-1 text-xs text-rose-600">{fieldErrors.email[0]}</p>
@@ -161,7 +161,7 @@ export function ContactForm() {
               value={formData.subject}
               onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
               placeholder="e.g. Onboarding questions or feature inquiry"
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-[#15283F] placeholder:text-slate-400 focus:border-[#4F46E5] focus:outline-none focus:ring-1 focus:ring-[#4F46E5]"
             />
             {fieldErrors.subject && (
               <p className="mt-1 text-xs text-rose-600">{fieldErrors.subject[0]}</p>
@@ -179,7 +179,7 @@ export function ContactForm() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               placeholder="Tell us about your travel agency and requirements..."
-              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-[#15283F] placeholder:text-slate-400 focus:border-[#4F46E5] focus:outline-none focus:ring-1 focus:ring-[#4F46E5]"
             />
             {fieldErrors.message && (
               <p className="mt-1 text-xs text-rose-600">{fieldErrors.message[0]}</p>
@@ -192,7 +192,7 @@ export function ContactForm() {
               variant="primary"
               size="lg"
               disabled={loading}
-              className="w-full justify-center shadow-md shadow-indigo-600/20"
+              className="w-full justify-center"
             >
               {loading ? (
                 <>
@@ -207,7 +207,7 @@ export function ContactForm() {
               By submitting this form, you acknowledge our{' '}
               <Link
                 href="/privacy"
-                className="text-indigo-600 font-medium underline hover:text-indigo-700 transition-colors"
+                className="text-[#4F46E5] font-medium underline hover:text-[#4338CA] transition-colors"
               >
                 Privacy Policy
               </Link>
@@ -219,7 +219,7 @@ export function ContactForm() {
 
       <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <div className="flex items-center gap-2">
-          <Mail className="h-4 w-4 text-indigo-600" />
+          <Mail className="h-4 w-4 text-[#4F46E5]" />
           <span>{BRAND.contactEmail}</span>
         </div>
         <div className="text-slate-400">

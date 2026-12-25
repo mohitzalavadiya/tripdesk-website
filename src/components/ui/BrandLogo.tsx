@@ -43,7 +43,7 @@ export function BrandLogo({
           />
           <div className="flex flex-col leading-none">
             <span className="text-base sm:text-lg font-black tracking-tight text-white">
-              Your Travel <span className="text-indigo-400">Desk</span>
+              Your Travel <span className="text-[#A5B4FC]">Desk</span>
             </span>
             {showSubtitle && (
               <span className="text-[9px] uppercase font-bold tracking-widest text-slate-400 mt-0.5">
