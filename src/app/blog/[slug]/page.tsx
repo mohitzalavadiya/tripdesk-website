@@ -88,7 +88,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
     description: article.excerpt,
     image: `${CANONICAL_SITE_URL}${article.image || '/images/product/product-dashboard-showcase.webp'}`,
     datePublished: article.publishedAt,
-    dateModified: article.publishedAt,
+    dateModified: article.updatedAt || article.publishedAt,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${CANONICAL_SITE_URL}/blog/${article.slug}`,
@@ -139,11 +139,11 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           {article.excerpt}
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-medium text-slate-500 pb-6 border-b border-[#DCE4EE]">
+        <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-medium text-slate-600 pb-6 border-b border-[#E6E1D6]">
           <span className="font-semibold text-[#15283F]">{article.author}</span>
           <span className="inline-flex items-center gap-1">
             <Calendar className="h-3.5 w-3.5" />
-            {article.publishedAt}
+            {article.updatedAt ? `Updated ${article.updatedAt}` : article.publishedAt}
           </span>
           <span className="inline-flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" />
@@ -181,6 +181,50 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
                     <li key={b}>{b}</li>
                   ))}
                 </ul>
+              )}
+              {section.table && (
+                <div className="mt-5 overflow-x-auto rounded-2xl border border-[#E6E1D6] bg-white">
+                  <table className="w-full text-left text-xs sm:text-sm">
+                    <thead className="border-b border-[#E6E1D6] bg-[#F7F5F0]/80 text-[#15283F]">
+                      <tr>
+                        {section.table.headers.map((header) => (
+                          <th key={header} className="py-3 px-4 font-semibold whitespace-nowrap">
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E6E1D6] text-slate-700">
+                      {section.table.rows.map((row, rowIdx) => (
+                        <tr key={rowIdx}>
+                          {row.map((cell, cellIdx) => (
+                            <td
+                              key={cellIdx}
+                              className={`py-3 px-4 align-top ${cellIdx === 0 ? 'font-medium text-[#15283F]' : ''}`}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {section.table.caption && (
+                    <p className="border-t border-[#E6E1D6] bg-[#F7F5F0]/50 px-4 py-2.5 text-xs text-slate-600">
+                      {section.table.caption}
+                    </p>
+                  )}
+                </div>
+              )}
+              {section.callout && (
+                <div className="mt-5 rounded-2xl border border-[#E6E1D6] bg-white p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#4F46E5] mb-1.5">
+                    {section.callout.title}
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                    {section.callout.body}
+                  </p>
+                </div>
               )}
             </section>
           ))}

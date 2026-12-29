@@ -28,13 +28,13 @@ export default function ContactPage() {
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-6 sm:mb-10">
-          <div className="rounded-2xl border border-[#DCE4EE] bg-[#F4F7FA] p-4 sm:p-5 shadow-2xs flex items-start gap-3">
+          <div className="rounded-2xl border border-[#E6E1D6] bg-white p-4 sm:p-5 shadow-2xs flex items-start gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5] shrink-0 mt-0.5">
               <Mail className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="text-sm sm:text-base font-bold text-[#15283F] leading-snug">Email Support</h2>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-normal">
+              <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-normal">
                 General inquiries &amp; operational help:
               </p>
               <a
@@ -46,13 +46,13 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DCE4EE] bg-[#F4F7FA] p-4 sm:p-5 shadow-2xs flex items-start gap-3">
+          <div className="rounded-2xl border border-[#E6E1D6] bg-white p-4 sm:p-5 shadow-2xs flex items-start gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5] shrink-0 mt-0.5">
               <Calendar className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="text-sm sm:text-base font-bold text-[#15283F] leading-snug">Looking for a Demo?</h2>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-normal">
+              <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-normal">
                 Personalized guided walkthrough:
               </p>
               <Link

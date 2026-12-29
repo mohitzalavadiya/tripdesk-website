@@ -42,7 +42,7 @@ export default function AboutPage() {
         />
 
         <div className="mt-8 sm:mt-14 space-y-8 sm:space-y-10 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-          <div className="rounded-2xl sm:rounded-3xl border border-[#DCE4EE] bg-[#F4F7FA] p-6 sm:p-10 shadow-xs">
+          <div className="rounded-2xl sm:rounded-3xl border border-[#E6E1D6] bg-white p-6 sm:p-10 shadow-xs">
             <h2 className="font-editorial text-xl sm:text-3xl font-semibold text-[#15283F] mb-3 sm:mb-4 tracking-tight">
               Why We Built {BRAND.name}
             </h2>
@@ -54,6 +54,22 @@ export default function AboutPage() {
             </p>
           </div>
 
+          <div className="rounded-2xl sm:rounded-3xl border border-[#E6E1D6] bg-white p-6 sm:p-8 shadow-2xs">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3 tracking-tight">
+              Operator &amp; Support Details
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {BRAND.name} is operated by <strong className="text-[#15283F]">Mohit Zalavadiya</strong>, based in <strong className="text-[#15283F]">Surat, Gujarat, India</strong>. For product questions, onboarding guidance, or operational feedback, contact our support inbox directly at{' '}
+              <a
+                href={`mailto:${BRAND.contactEmail}`}
+                className="font-semibold text-[#4F46E5] underline hover:text-[#4338CA]"
+              >
+                {BRAND.contactEmail}
+              </a>
+              .
+            </p>
+          </div>
+
           <div>
             <h2 className="font-editorial text-xl sm:text-3xl font-semibold text-[#15283F] mb-4 sm:mb-6 tracking-tight">
               Our Core Principles
@@ -62,7 +78,7 @@ export default function AboutPage() {
               {PRINCIPLES.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-[#DCE4EE] bg-white p-5 sm:p-6 shadow-2xs hover:border-[#4F46E5]/40 transition-colors"
+                  className="rounded-2xl border border-[#E6E1D6] bg-white p-5 sm:p-6 shadow-2xs hover:border-[#4F46E5]/40 transition-colors"
                 >
                   <h3 className="text-sm sm:text-base font-bold text-[#15283F] flex items-center gap-2.5">
                     <CheckCircle2 className="h-4 w-4 sm:h-5 sm:w-5 text-[#4F46E5] shrink-0" />
