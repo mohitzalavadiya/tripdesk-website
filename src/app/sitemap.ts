@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: RELEASE_DATE },
     { path: '/terms', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: RELEASE_DATE },
     { path: '/cookies', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: RELEASE_DATE },
+    { path: '/data-deletion', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: '2026-12-29' },
   ];
 
   return staticRoutes.map((r) => ({

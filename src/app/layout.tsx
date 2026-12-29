@@ -130,13 +130,13 @@ export default function RootLayout({
     <html lang="en" className={`${plusJakartaSans.variable} ${fraunces.variable} h-full antialiased`}>
       <head>
         <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5072777128304113"
           crossOrigin="anonymous"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#F7F5F0] text-[#15283F] font-sans selection:bg-[#EEF2FF] selection:text-[#15283F]">
