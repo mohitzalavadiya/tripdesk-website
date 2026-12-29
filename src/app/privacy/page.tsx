@@ -40,9 +40,14 @@ export default function PrivacyPage() {
 
         <div className="mb-8 pb-4 border-b border-[#E6E1D6] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
           <span>Last updated: 25 December 2026</span>
-          <Link href="/cookies" className="text-[#4F46E5] font-semibold hover:underline">
-            View Cookie Policy →
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/data-deletion" className="text-[#4F46E5] font-semibold hover:underline">
+              Data Deletion Instructions
+            </Link>
+            <Link href="/cookies" className="text-[#4F46E5] font-semibold hover:underline">
+              View Cookie Policy →
+            </Link>
+          </div>
         </div>
 
         {/* Table of Contents */}
