@@ -36,7 +36,7 @@ export default function DataDeletionPage() {
         />
 
         <div className="mb-8 pb-4 border-b border-[#E6E1D6] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
-          <span>Last updated: 29 December 2026</span>
+          <span>Last updated: 30 December 2026</span>
           <Link href="/privacy" className="text-[#4F46E5] font-semibold hover:underline">
             View Privacy Policy →
           </Link>
@@ -105,12 +105,12 @@ export default function DataDeletionPage() {
             <ol className="mt-3 list-decimal pl-5 space-y-2">
               <li>Log in to the relevant <strong>{BRAND.name}</strong> agency account.</li>
               <li>
-                Navigate to <strong>Settings → Integrations → Facebook &amp; Instagram</strong>.
+                Navigate to <strong>Settings → Integrations</strong> (Facebook &amp; Instagram Lead Ads).
               </li>
               <li>
-                Select the <strong>Disconnect Meta Account</strong> action.
+                Select the <strong>Disconnect</strong> button.
               </li>
-              <li>Confirm the disconnection when prompted.</li>
+              <li>Confirm the disconnection by clicking <strong>Disconnect Meta</strong> when prompted.</li>
             </ol>
             <p className="mt-4">
               You can also review or revoke app access directly from your Facebook account&apos;s{' '}

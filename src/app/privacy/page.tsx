@@ -9,7 +9,7 @@ import { BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Privacy Policy — Your Travel Desk',
   description:
-    'Privacy Policy for Your Travel Desk marketing website and SaaS platform. Explains data categories, providers, GA4 consent, user rights, India DPDP context, and future advertising disclosures.',
+    'Privacy Policy for Your Travel Desk marketing website and SaaS platform. Explains data categories, Facebook and Instagram Lead Ads integration, providers, GA4 consent, user rights, and future advertising disclosures.',
   alternates: {
     canonical: '/privacy',
   },
@@ -19,12 +19,13 @@ const TOC = [
   { id: 'overview', label: '1. Scope & Overview' },
   { id: 'marketing-site', label: '2. Marketing Website Data' },
   { id: 'saas-app', label: '3. TripDesk SaaS Application Data' },
-  { id: 'providers', label: '4. Infrastructure & Service Providers' },
-  { id: 'analytics', label: '5. Cookies & Google Analytics 4' },
-  { id: 'future-ads', label: '6. Advertising & Future Google AdSense' },
-  { id: 'retention', label: '7. Security, Retention & Transfers' },
-  { id: 'rights', label: '8. Privacy Rights & India DPDP Context' },
-  { id: 'changes', label: '9. Changes & Contact' },
+  { id: 'meta-lead-ads', label: '4. Facebook & Instagram Lead Ads Integration' },
+  { id: 'providers', label: '5. Infrastructure & Third-Party Platforms' },
+  { id: 'analytics', label: '6. Cookies & Google Analytics 4' },
+  { id: 'future-ads', label: '7. Advertising & Future Google AdSense' },
+  { id: 'retention', label: '8. Security, Retention & Transfers' },
+  { id: 'rights', label: '9. Privacy Rights & India DPDP Context' },
+  { id: 'changes', label: '10. Changes & Contact' },
 ];
 
 export default function PrivacyPage() {
@@ -39,7 +40,7 @@ export default function PrivacyPage() {
         />
 
         <div className="mb-8 pb-4 border-b border-[#E6E1D6] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
-          <span>Last updated: 25 December 2026</span>
+          <span>Last updated: 30 December 2026</span>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/data-deletion" className="text-[#4F46E5] font-semibold hover:underline">
               Data Deletion Instructions
@@ -134,12 +135,51 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section id="providers" className="scroll-mt-24">
+          <section id="meta-lead-ads" className="scroll-mt-24 rounded-2xl border border-[#E6E1D6] bg-white p-5 sm:p-6">
             <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
-              4. Infrastructure &amp; Third-Party Service Providers
+              4. Facebook and Instagram Lead Ads Integration
             </h2>
             <p>
-              To operate the marketing website and software application, we rely on third-party service providers who process information under their own terms and privacy practices:
+              Travel agencies using {BRAND.name} can independently connect their own Facebook accounts and select the Facebook Pages and Instant Forms they are authorised to manage. This integration is designed strictly for <strong>Facebook and Instagram Instant Form</strong> submissions (it does not support WhatsApp messages, Messenger conversations, or website conversion leads).
+            </p>
+            <p className="mt-3">
+              Through authorised Meta APIs, the integration retrieves submitted lead details depending on the fields configured on the agency&apos;s form and made available by Meta. Retrieved information may include:
+            </p>
+            <ul className="mt-3 list-disc pl-5 space-y-2">
+              <li>Meta account identifiers and basic profile information used for connection (such as Meta user ID and name).</li>
+              <li>Facebook Page and Instant Form identifiers and metadata (such as Page ID, Page name, form ID, form name, status, and locale).</li>
+              <li>Available Instagram account information linked to a connected Facebook Page (such as Instagram business account ID and username).</li>
+              <li>Lead contact details and custom Instant Form responses (such as name, email address, phone number, and any other answers submitted on the agency&apos;s form).</li>
+              <li>Lead IDs and form submission timestamps.</li>
+              <li>Available advertising attribution identifiers and names (such as ad ID, ad name, ad-set ID, ad-set name, campaign ID, and campaign name).</li>
+            </ul>
+            <p className="mt-3">
+              <strong>How the information is used:</strong> Retrieved submissions are imported into the connected agency&apos;s TripDesk workspace as CRM customer and enquiry records. The agency and its authorised staff use that information to respond to the travel enquiry, contact the prospective customer, and assist with travel planning. {BRAND.name} does <strong>not</strong> use an agency&apos;s lead information for {BRAND.name}&apos;s own advertising or marketing.
+            </p>
+            <p className="mt-3">
+              <strong>Roles &amp; responsibilities:</strong> Each connected travel agency independently owns and manages its CRM records and is responsible for holding the appropriate authority, providing required privacy notices, and maintaining a lawful basis to collect, access, and use Instant Form submissions. {BRAND.name} processes this information to provide the CRM integration and related software services on behalf of the connected agency.
+            </p>
+            <p className="mt-3">
+              <strong>Access &amp; credential protection:</strong> Agency data is isolated by workspace, with access limited through authenticated accounts and configurable staff permissions. Meta integration credentials are protected using encryption.
+            </p>
+            <p className="mt-3">
+              <strong>Disconnection &amp; deletion requests:</strong> Disconnecting the Meta integration stops further synchronisation from Facebook and Instagram, but does not automatically delete customer or enquiry records independently maintained in the agency&apos;s CRM. Users may request deletion of Meta-derived information by following our{' '}
+              <Link
+                href="/data-deletion"
+                className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]"
+              >
+                Data Deletion Instructions
+              </Link>{' '}
+              (<code>https://yourtraveldesk.in/data-deletion</code>).
+            </p>
+          </section>
+
+          <section id="providers" className="scroll-mt-24">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
+              5. Infrastructure &amp; Third-Party Platforms
+            </h2>
+            <p>
+              To operate the marketing website and software application, we rely on third-party infrastructure and service providers who process information under their own terms and privacy practices:
             </p>
             <ul className="mt-3 list-disc pl-5 space-y-2">
               <li><strong>Resend:</strong> Outbound email delivery for marketing contact and demo request notifications.</li>
@@ -148,13 +188,16 @@ export default function PrivacyPage() {
               <li><strong>Google Analytics 4 (optional, consent-gated):</strong> Aggregate website traffic measurement on the marketing site only after explicit opt-in consent.</li>
             </ul>
             <p className="mt-3">
-              We do not publish unverified guarantees about specific server regions, third-party internal backup schedules, or certifications. Where providers operate servers outside India, information may be processed internationally in accordance with those providers&apos; safeguards and applicable law.
+              <strong>External connected platform — Meta Platforms:</strong> When an agency chooses to enable the Facebook and Instagram Lead Ads integration, Meta Platforms is the external platform through which authorised Facebook and Instagram Page and Instant Form lead data is accessed via Meta APIs. Meta Platforms is not a hosting provider for {BRAND.name}.
+            </p>
+            <p className="mt-3">
+              We do not publish unverified guarantees about specific server regions, third-party internal backup schedules, or certifications. Where providers or connected platforms operate servers outside India, information may be processed internationally in accordance with their safeguards and applicable law.
             </p>
           </section>
 
           <section id="analytics" className="scroll-mt-24">
             <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
-              5. Cookies &amp; Google Analytics 4
+              6. Cookies &amp; Google Analytics 4
             </h2>
             <p>
               We distinguish between essential website functionality and optional analytics. Our marketing website has Google Analytics 4 (GA4) configured, but GA4 is <strong>never loaded or initialized</strong> on your first visit unless you explicitly click <strong>Accept analytics</strong> on the privacy banner.
@@ -190,7 +233,7 @@ export default function PrivacyPage() {
 
           <section id="future-ads" className="scroll-mt-24 rounded-2xl border border-[#E6E1D6] bg-white p-5 sm:p-6">
             <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
-              6. Advertising &amp; Conditional Future Google AdSense Disclosure
+              7. Advertising &amp; Conditional Future Google AdSense Disclosure
             </h2>
             <p className="font-semibold text-[#15283F]">
               Current status: Third-party advertising (including Google AdSense) is not currently active on this website. No advertising scripts or advertising cookies are currently placed.
@@ -239,7 +282,7 @@ export default function PrivacyPage() {
 
           <section id="retention" className="scroll-mt-24">
             <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
-              7. Security, Retention &amp; International Transfers
+              8. Security, Retention &amp; International Transfers
             </h2>
             <p>
               We apply reasonable application-level safeguards including authenticated access controls, role-based staff permissions, agency-scoped data boundaries, server-side input validation, and audit logging for key workspace events. However, no internet transmission or storage system can be guaranteed to be completely secure.
@@ -251,7 +294,7 @@ export default function PrivacyPage() {
 
           <section id="rights" className="scroll-mt-24">
             <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
-              8. Privacy Rights &amp; India DPDP Framework
+              9. Privacy Rights &amp; India DPDP Framework
             </h2>
             <p>
               Depending on your relationship with us and applicable law—including India&apos;s <strong>Digital Personal Data Protection Act, 2023</strong> and the <strong>Digital Personal Data Protection Rules, 2025</strong> (which take effect on a phased commencement timeline)—you may request access to, correction of, or erasure of personal information we hold about you, withdraw consent where processing relies on consent, or raise a privacy grievance.
@@ -273,7 +316,7 @@ export default function PrivacyPage() {
 
           <section id="changes" className="scroll-mt-24">
             <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
-              9. Changes to This Policy &amp; Contact
+              10. Changes to This Policy &amp; Contact
             </h2>
             <p>
               We may update this Privacy Policy as our platform, providers, or legal obligations evolve. Material changes will be reflected on this page with an updated revision date.
