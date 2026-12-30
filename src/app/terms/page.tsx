@@ -38,7 +38,7 @@ export default function TermsPage() {
         />
 
         <div className="mb-8 pb-4 border-b border-[#E6E1D6] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
-          <span>Last updated: 25 December 2026</span>
+          <span>Last updated: 30 December 2026</span>
           <Link href="/privacy" className="text-[#4F46E5] font-semibold hover:underline">
             View Privacy Policy →
           </Link>
@@ -129,6 +129,13 @@ export default function TermsPage() {
                 Privacy Policy
               </Link>
               . We are not responsible for the performance, cancellation policies, pricing, or service delivery of hotels, transport operators, airlines, activity providers, or other external travel suppliers managed inside your records.
+            </p>
+            <p className="mt-3">
+              <strong>Facebook and Instagram Lead Ads integration:</strong> If you choose to connect your agency&apos;s Meta account for Instant Form Lead Ads, you confirm that you are authorised to connect those Facebook Pages and Lead Forms, that you hold the necessary notices and lawful basis to collect and contact submitted leads, and that you will use retrieved lead information strictly for legitimate travel-enquiry follow-up and CRM management. Disconnecting the Meta integration stops further synchronisation but does not automatically delete customer or enquiry records independently maintained in your CRM. Instructions for disconnecting and requesting deletion of Meta-derived data are published at{' '}
+              <Link href="/data-deletion" className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]">
+                Data Deletion Instructions
+              </Link>
+              .
             </p>
           </section>
 
