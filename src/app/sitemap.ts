@@ -30,10 +30,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/about', changeFrequency: 'monthly' as const, priority: 0.7, lastModified: RELEASE_DATE },
     { path: '/faq', changeFrequency: 'monthly' as const, priority: 0.75, lastModified: RELEASE_DATE },
     { path: '/contact', changeFrequency: 'monthly' as const, priority: 0.7, lastModified: RELEASE_DATE },
-    { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: RELEASE_DATE },
-    { path: '/terms', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: RELEASE_DATE },
+    { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: '2026-12-30' },
+    { path: '/terms', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: '2026-12-30' },
     { path: '/cookies', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: RELEASE_DATE },
-    { path: '/data-deletion', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: '2026-12-29' },
+    { path: '/data-deletion', changeFrequency: 'yearly' as const, priority: 0.3, lastModified: '2026-12-30' },
   ];
 
   return staticRoutes.map((r) => ({

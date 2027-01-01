@@ -236,7 +236,7 @@ export default function PrivacyPage() {
               7. Advertising &amp; Conditional Future Google AdSense Disclosure
             </h2>
             <p className="font-semibold text-[#15283F]">
-              Current status: Third-party advertising (including Google AdSense) is not currently active on this website. No advertising scripts or advertising cookies are currently placed.
+              Current status: The Google AdSense publisher script is loaded on public marketing pages to support site verification. No display ad units or Auto ads are currently active, and this website does not place ads inside the SaaS application.
             </p>
             <p className="mt-3">
               Authenticated SaaS workspaces (<code>app.yourtraveldesk.in</code>), login screens, and private customer or traveler portals are kept free from advertising. If Google AdSense is enabled in the future strictly on public informational pages of the marketing website, the following will apply:

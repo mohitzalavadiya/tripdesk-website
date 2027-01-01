@@ -18,6 +18,7 @@ const COMPANY_LEGAL_LINKS = [
   { label: 'Privacy', href: '/privacy' },
   { label: 'Terms', href: '/terms' },
   { label: 'Cookies', href: '/cookies' },
+  { label: 'Data Deletion', href: '/data-deletion' },
 ];
 
 export function Footer() {
