@@ -17,6 +17,7 @@ export const BRAND = {
   supportingText: 'Your Travel Desk is currently free to use. No subscription fee.',
   contactEmail: 'supportyourtraveldesk@gmail.com',
   supportEmail: 'supportyourtraveldesk@gmail.com',
+  instagramUrl: 'https://www.instagram.com/yourtraveldesk.in/',
 } as const;
 
 export const PRODUCT_NAV_ITEMS = [

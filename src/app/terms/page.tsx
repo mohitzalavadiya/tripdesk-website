@@ -4,15 +4,14 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service — Your Travel Desk',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms of Service',
   description:
     'Terms of Service governing access to Your Travel Desk travel agency management software and public marketing website.',
-  alternates: {
-    canonical: '/terms',
-  },
-};
+  path: '/terms',
+});
 
 const TOC = [
   { id: 'service', label: '1. Service Scope & Current Free Access' },

@@ -134,6 +134,7 @@ export function DemoRequestForm() {
           <input
             id="fullName"
             type="text"
+            autoComplete="name"
             required
             value={formData.fullName}
             onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
@@ -152,6 +153,7 @@ export function DemoRequestForm() {
           <input
             id="workEmail"
             type="email"
+            autoComplete="email"
             required
             value={formData.workEmail}
             onChange={(e) => setFormData({ ...formData, workEmail: e.target.value })}
@@ -172,6 +174,7 @@ export function DemoRequestForm() {
           <input
             id="agencyName"
             type="text"
+            autoComplete="organization"
             required
             value={formData.agencyName}
             onChange={(e) => setFormData({ ...formData, agencyName: e.target.value })}
@@ -190,6 +193,7 @@ export function DemoRequestForm() {
           <input
             id="phone"
             type="tel"
+            autoComplete="tel"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="+91 98765 43210"

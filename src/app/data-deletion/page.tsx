@@ -4,15 +4,14 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Data Deletion Instructions',
   description:
     'Learn how to disconnect your Facebook or Instagram integration and request deletion of Meta-derived data associated with Your Travel Desk.',
-  alternates: {
-    canonical: '/data-deletion',
-  },
-};
+  path: '/data-deletion',
+});
 
 const TOC = [
   { id: 'overview', label: '1. Overview' },

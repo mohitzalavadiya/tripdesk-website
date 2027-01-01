@@ -21,7 +21,7 @@ const fraunces = Fraunces({
   weight: ['400', '500', '600', '700'],
 });
 
-const SEO_TITLE = `${BRAND.name} — Travel Agency Management Software with CRM`;
+const SEO_TITLE = `Travel Agency Management Software | ${BRAND.name}`;
 const SEO_DESCRIPTION =
   'Manage customer enquiries, CRM follow-ups, trips, quotations and bookings with Your Travel Desk. Travel agency management software, currently free to use.';
 
@@ -95,6 +95,7 @@ const jsonLd = {
       url: CANONICAL_SITE_URL,
       email: BRAND.contactEmail,
       logo: `${CANONICAL_SITE_URL}/logo-mark.png`,
+      sameAs: [BRAND.instagramUrl],
       founder: {
         '@type': 'Person',
         name: 'Mohit Zalavadiya',

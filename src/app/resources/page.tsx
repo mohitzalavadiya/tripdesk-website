@@ -5,16 +5,15 @@ import Image from 'next/image';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BLOG_ARTICLES } from '@/lib/blogData';
+import { buildPageMetadata } from '@/lib/metadata';
 import { ArrowRight, BookOpen, HelpCircle, Workflow } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Travel Resources & Agency Guides',
   description:
     'Practical guides, workflow walkthroughs, and FAQs for travel agencies, holiday planners, and tour operators organizing CRM, itineraries, bookings, and payments.',
-  alternates: {
-    canonical: '/resources',
-  },
-};
+  path: '/resources',
+});
 
 export default function ResourcesPage() {
   return (

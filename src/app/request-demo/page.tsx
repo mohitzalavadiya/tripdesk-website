@@ -3,16 +3,15 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/layout/Container';
 import { DemoRequestForm } from '@/components/forms/DemoRequestForm';
 import { BRAND } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 import { CheckCircle2, Sparkles, Clock } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Request a Demo — Your Travel Desk',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Request a Demo',
   description:
     'Schedule a personalized product demonstration of Your Travel Desk with a travel workflow specialist. Explore itineraries, quotations, bookings, and payment tracking.',
-  alternates: {
-    canonical: '/request-demo',
-  },
-};
+  path: '/request-demo',
+});
 
 export default function RequestDemoPage() {
   return (
