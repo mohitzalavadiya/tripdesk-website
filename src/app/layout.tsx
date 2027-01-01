@@ -95,7 +95,11 @@ const jsonLd = {
       url: CANONICAL_SITE_URL,
       email: BRAND.contactEmail,
       logo: `${CANONICAL_SITE_URL}/logo-mark.png`,
-      sameAs: [BRAND.instagramUrl],
+      sameAs: [
+        BRAND.instagramUrl,
+        BRAND.linkedinUrl,
+        BRAND.facebookUrl,
+      ],
       founder: {
         '@type': 'Person',
         name: 'Mohit Zalavadiya',

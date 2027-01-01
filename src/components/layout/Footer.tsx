@@ -32,7 +32,7 @@ export function Footer() {
             <p className="mt-3 text-sm text-slate-600 max-w-xs leading-relaxed">
               A simpler way to manage your travel business.
             </p>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               <a
                 href={BRAND.instagramUrl}
                 target="_blank"
@@ -55,6 +55,50 @@ export function Footer() {
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </svg>
                 <span>Instagram</span>
+              </a>
+              <a
+                href={BRAND.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Your Travel Desk on LinkedIn"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#E6E1D6] bg-white/70 px-3 py-1.5 text-xs font-medium text-[#15283F] transition-colors hover:border-[#4F46E5]/40 hover:text-[#4F46E5]"
+              >
+                <svg
+                  className="h-4 w-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={BRAND.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Your Travel Desk on Facebook"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#E6E1D6] bg-white/70 px-3 py-1.5 text-xs font-medium text-[#15283F] transition-colors hover:border-[#4F46E5]/40 hover:text-[#4F46E5]"
+              >
+                <svg
+                  className="h-4 w-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+                <span>Facebook</span>
               </a>
             </div>
           </div>

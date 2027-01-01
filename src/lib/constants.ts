@@ -18,6 +18,8 @@ export const BRAND = {
   contactEmail: 'supportyourtraveldesk@gmail.com',
   supportEmail: 'supportyourtraveldesk@gmail.com',
   instagramUrl: 'https://www.instagram.com/yourtraveldesk.in/',
+  linkedinUrl: 'https://www.linkedin.com/company/yourtraveldesk/',
+  facebookUrl: 'https://www.facebook.com/share/1G9GQTftzJ/',
 } as const;
 
 export const PRODUCT_NAV_ITEMS = [
