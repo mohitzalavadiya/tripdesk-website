@@ -28,6 +28,7 @@ export function ParallaxLayer({
     const isDesktop = window.matchMedia('(min-width: 768px)').matches;
     if (prefersReduced || !isDesktop) return;
 
+    el.style.willChange = 'transform';
     let ticking = false;
     const update = () => {
       if (!el) return;
@@ -47,11 +48,14 @@ export function ParallaxLayer({
 
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      el.style.willChange = '';
+    };
   }, [speed]);
 
   return (
-    <div ref={ref} className={`will-change-transform ${className}`}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );
