@@ -95,10 +95,10 @@ export default function CookiePolicyPage() {
 
           <section className="rounded-2xl border border-[#E6E1D6] bg-white p-5 sm:p-6">
             <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
-              3. Advertising Technologies (Not Currently Active)
+              3. Advertising Technologies
             </h2>
             <p>
-              <strong>No advertising cookies or third-party advertising networks (such as Google AdSense) are currently active on this website.</strong>
+              <strong>The Google AdSense publisher script is loaded on public marketing pages to support site verification.</strong> No display ad units or Auto ads are currently active on this website, and authenticated SaaS workspaces remain free from advertising. Any technologies read or processed when that script is requested are governed by Google&apos;s own privacy and advertising policies.
             </p>
             <p className="mt-3">
               If Google AdSense is enabled in the future on public informational pages, this section will be updated to list applicable advertising cookies and partner disclosures, and a Google-certified Consent Management Platform integrated with the IAB Transparency and Consent Framework (TCF) will be configured for EEA, UK, and Swiss visitors as required by Google&apos;s publisher policies. Authenticated SaaS workspaces and private customer portals will remain free from advertising.
