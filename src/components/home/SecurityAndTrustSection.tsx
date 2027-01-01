@@ -55,6 +55,12 @@ export function SecurityAndTrustSection() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
+                href="/about"
+                className="text-sm font-semibold text-slate-600 hover:text-[#15283F] transition-colors"
+              >
+                About {BRAND.name}
+              </Link>
+              <Link
                 href="/privacy"
                 className="text-sm font-semibold text-slate-600 hover:text-[#15283F] transition-colors"
               >

@@ -9,7 +9,7 @@ import { buildPageMetadata } from '@/lib/metadata';
 import { ArrowRight, Briefcase, Compass, MapPin, Globe, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Solutions — For Travel Agencies, Tour Operators & DMCs',
+  title: 'Travel Agency & Tour Operator Solutions',
   description:
     'Discover how Your Travel Desk supports travel agencies, customized holiday planners, independent tour operators, and destination management companies.',
   path: '/solutions',
@@ -25,6 +25,8 @@ const SEGMENTS = [
       'Track client proposals and confirmed bookings with shared links.',
       'Monitor advance deposits, pending receivables, and supplier payables.',
     ],
+    primaryLink: { label: 'Explore CRM & Enquiry Management', href: '/features/crm' },
+    secondaryLink: { label: 'Booking operations', href: '/features/bookings' },
   },
   {
     icon: Compass,
@@ -35,6 +37,8 @@ const SEGMENTS = [
       'Keep traveler counts, room preferences, and transport notes tied to the trip.',
       'Share polished read-only quotation and trip portals bearing your agency logo.',
     ],
+    primaryLink: { label: 'Explore Trip & Itinerary Workspaces', href: '/features/trips' },
+    secondaryLink: { label: 'Client portals', href: '/features/portals' },
   },
   {
     icon: MapPin,
@@ -45,6 +49,8 @@ const SEGMENTS = [
       'Coordinate hotel confirmations and vehicle dispatches per booking.',
       'Track partial customer installments and booking payment statuses.',
     ],
+    primaryLink: { label: 'Explore Quotations & Proposals', href: '/features/quotations' },
+    secondaryLink: { label: 'Finance & payments', href: '/features/finance' },
   },
   {
     icon: Globe,
@@ -55,6 +61,8 @@ const SEGMENTS = [
       'Control view, edit, and export permissions with owner and staff profiles.',
       'Record operational changes in agency audit logs for accountability.',
     ],
+    primaryLink: { label: 'Explore Suppliers & Rate Sheets', href: '/features/suppliers' },
+    secondaryLink: { label: 'Reports & analytics', href: '/features/reports' },
   },
 ];
 
@@ -104,18 +112,54 @@ export default function SolutionsPage() {
                     </ul>
                   </div>
 
-                  <div className="mt-6">
+                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
                     <Link
-                      href="/features"
+                      href={seg.primaryLink.href}
                       className="inline-flex items-center gap-1.5 text-sm font-bold text-[#15283F] border-b-2 border-[#4F46E5] pb-0.5 hover:text-[#4F46E5] transition-colors"
                     >
-                      <span>Explore matching features</span>
+                      <span>{seg.primaryLink.label}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      href={seg.secondaryLink.href}
+                      className="text-sm font-semibold text-[#4F46E5] hover:underline"
+                    >
+                      {seg.secondaryLink.label}
                     </Link>
                   </div>
                 </div>
               );
             })}
+          </div>
+
+          <div className="mt-14 rounded-2xl border border-[#E6E1D6] bg-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="text-lg font-bold text-[#15283F]">
+                Not sure which module to start with?
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm text-slate-600 max-w-xl">
+                Review the full{' '}
+                <Link href="/product" className="text-[#4F46E5] font-semibold hover:underline">
+                  product architecture
+                </Link>
+                , walk through the{' '}
+                <Link href="/how-it-works" className="text-[#4F46E5] font-semibold hover:underline">
+                  6-step enquiry-to-payment workflow
+                </Link>
+                , or read practical{' '}
+                <Link href="/resources" className="text-[#4F46E5] font-semibold hover:underline">
+                  agency operations guides
+                </Link>
+                .
+              </p>
+            </div>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#15283F] hover:text-[#4F46E5] shrink-0"
+            >
+              <span>About {BRAND.name}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </Container>
       </section>

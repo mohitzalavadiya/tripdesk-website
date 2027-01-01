@@ -18,6 +18,39 @@ export function generateStaticParams() {
   return BLOG_SLUGS.map((slug) => ({ slug }));
 }
 
+const BLOG_SEO_META: Record<string, { title: string; description: string }> = {
+  'travel-enquiry-follow-up-workflow': {
+    title: 'Travel Enquiry Follow-Up Workflow Guide',
+    description:
+      'A practical workflow for travel agencies to standardize enquiry intake, track overdue and daily follow-ups, and move qualified leads to bookings.',
+  },
+  'structuring-multi-day-travel-itineraries': {
+    title: 'Structuring Multi-Day Travel Itineraries',
+    description:
+      'How travel agencies organize day-wise itineraries, hotel stays, transport notes, and traveler details so clients review proposals faster.',
+  },
+  'tracking-partial-payments-and-supplier-payables': {
+    title: 'Tracking Partial Payments & Supplier Payables',
+    description:
+      'Keep booking installments, pending customer receivables, and supplier payouts accurate without losing track in manual agency spreadsheets.',
+  },
+  'preparing-accurate-travel-quotations': {
+    title: 'Preparing Margin-Safe Travel Quotations',
+    description:
+      'Avoid spreadsheet costing mistakes with structured line items, markups, discounts, taxes, and snapshot pricing on every travel quotation.',
+  },
+  'booking-confirmation-to-departure-checklist': {
+    title: 'Booking Confirmation to Departure Checklist',
+    description:
+      'An operational checklist covering hotel confirmations, vehicle dispatches, travel vouchers, and payment checks after quotation acceptance.',
+  },
+  'organizing-hotel-vehicle-rate-sheets': {
+    title: 'Organizing Hotel & Vehicle Rate Sheets',
+    description:
+      'Structure seasonal hotel tariffs, room categories, meal plans, and vehicle rates so travel teams quote trips quickly and consistently.',
+  },
+};
+
 export async function generateMetadata({
   params,
 }: BlogArticlePageProps): Promise<Metadata> {
@@ -25,14 +58,18 @@ export async function generateMetadata({
   const article = BLOG_ARTICLES.find((a) => a.slug === slug);
   if (!article) return { title: 'Article Not Found' };
 
+  const seo = BLOG_SEO_META[article.slug];
+  const metaTitle = seo?.title || article.title;
+  const metaDescription = seo?.description || article.excerpt;
+
   return {
-    title: article.title,
-    description: article.excerpt,
+    title: metaTitle,
+    description: metaDescription,
     alternates: { canonical: `/blog/${article.slug}` },
     openGraph: {
       type: 'article',
-      title: article.title,
-      description: article.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       url: `${CANONICAL_SITE_URL}/blog/${article.slug}`,
       images: [
         {
@@ -44,30 +81,45 @@ export async function generateMetadata({
   };
 }
 
-const RELATED_FEATURE_MAP: Record<string, { label: string; href: string }> = {
+const RELATED_FEATURE_MAP: Record<
+  string,
+  { label: string; href: string; hubLabel: string; hubHref: string }
+> = {
   'travel-enquiry-follow-up-workflow': {
     label: 'Explore CRM & Enquiry Management',
     href: '/features/crm',
+    hubLabel: 'Travel Agency CRM Overview',
+    hubHref: '/travel-agency-crm',
   },
   'structuring-multi-day-travel-itineraries': {
     label: 'Explore Trip & Itinerary Management',
     href: '/features/trips',
+    hubLabel: 'Quotation & Itinerary Software',
+    hubHref: '/travel-quotation-and-itinerary-management',
   },
   'tracking-partial-payments-and-supplier-payables': {
     label: 'Explore Finance & Payment Tracking',
     href: '/features/finance',
+    hubLabel: 'Product Architecture',
+    hubHref: '/product',
   },
   'preparing-accurate-travel-quotations': {
     label: 'Explore Quotations & Proposals',
     href: '/features/quotations',
+    hubLabel: 'Quotation & Itinerary Software',
+    hubHref: '/travel-quotation-and-itinerary-management',
   },
   'booking-confirmation-to-departure-checklist': {
     label: 'Explore Bookings & Operations',
     href: '/features/bookings',
+    hubLabel: 'Travel Agency Software for India',
+    hubHref: '/travel-agency-management-software',
   },
   'organizing-hotel-vehicle-rate-sheets': {
     label: 'Explore Suppliers & Rate Sheets',
     href: '/features/suppliers',
+    hubLabel: 'Resource Library',
+    hubHref: '/resources',
   },
 };
 
@@ -252,6 +304,17 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               </Button>
             )}
           </div>
+          {relatedFeature && (
+            <p className="mt-4 text-xs text-slate-300">
+              See also:{' '}
+              <Link
+                href={relatedFeature.hubHref}
+                className="font-semibold text-[#A5B4FC] underline hover:text-white transition-colors"
+              >
+                {relatedFeature.hubLabel}
+              </Link>
+            </p>
+          )}
         </div>
 
         {related.length > 0 && (

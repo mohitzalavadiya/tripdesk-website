@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: PAGE_URL,
-    title: 'Travel Quotation & Itinerary Management Software | Your Travel Desk',
+    title: 'Travel Quotation & Itinerary Software | Your Travel Desk',
     description:
-      'Connect day-wise tour planning directly with quotation costing, snapshot pricing, agency branding, and shareable client links — without subscription fees.',
+      'Build day-wise travel itineraries, link hotel rate sheets and vehicles, prepare quotes with markups and taxes, and share branded client links free of charge.',
     siteName: BRAND.name,
     images: [
       {
