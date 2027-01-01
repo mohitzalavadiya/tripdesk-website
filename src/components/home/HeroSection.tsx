@@ -34,19 +34,19 @@ export function HeroSection() {
       {/* Balanced top spacing right beneath sticky header */}
       <Container size="default" className="relative z-10 pt-7 sm:pt-10 lg:pt-12 pb-0">
         {/* Centered Editorial Display Header */}
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
           <div className="animate-hero-stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xs text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#A5B4FC] mb-4 sm:mb-5">
             <span className="h-2 w-2 rounded-full bg-[#A5B4FC]" aria-hidden="true" />
-            <span>Travel Agency Software • Currently Free to Use</span>
+            <span>Built-in CRM • Currently Free to Use</span>
           </div>
 
-          <h1 className="animate-hero-stagger-2 font-editorial text-[34px] sm:text-6xl lg:text-[66px] font-semibold tracking-tight text-white leading-[1.08] break-words">
-            Travel is unforgettable.
-            <br className="hidden sm:inline" /> Your agency workspace should be calm.
+          <h1 className="animate-hero-stagger-2 font-editorial text-[32px] sm:text-5xl lg:text-[60px] font-semibold tracking-tight text-white leading-[1.1] break-words">
+            Travel Agency Management
+            <br className="hidden sm:inline" /> Software for Calm Operations.
           </h1>
 
           <p className="animate-hero-stagger-3 mt-4 sm:mt-5 text-sm sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
-            From customer enquiries and follow-ups to day-wise itineraries, quotations, confirmed bookings, and payment ledgers — manage your travel business from one connected workspace.
+            Run your travel agency from one connected workspace — customer enquiries, CRM follow-ups, day-wise itineraries, quotations, confirmed bookings, supplier rate sheets, and payment ledgers, currently free to use.
           </p>
 
           <div className="animate-hero-stagger-4 mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">

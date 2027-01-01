@@ -43,13 +43,27 @@ export function ProductOverviewSection() {
               More than a CRM. Complete agency operations.
             </h2>
           </div>
-          <Link
-            href="/features"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#15283F] border-b-2 border-[#4F46E5] pb-0.5 hover:text-[#4F46E5] transition-colors shrink-0 self-start lg:self-auto"
-          >
-            <span>Explore Full Feature Catalogue</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 shrink-0 self-start lg:self-auto">
+            <Link
+              href="/travel-agency-management-software"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#15283F] border-b-2 border-[#4F46E5] pb-0.5 hover:text-[#4F46E5] transition-colors"
+            >
+              <span>Platform Guide</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/travel-quotation-and-itinerary-management"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] hover:underline"
+            >
+              <span>Quotes &amp; Itineraries</span>
+            </Link>
+            <Link
+              href="/features"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15283F] hover:text-[#4F46E5]"
+            >
+              <span>All Features</span>
+            </Link>
+          </div>
         </Reveal>
 
         {/* Clean 2-Column Editorial Index */}

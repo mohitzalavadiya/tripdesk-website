@@ -28,7 +28,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${feature.eyebrow} — ${BRAND.name}`,
+    title: `${feature.eyebrow}`,
     description: feature.subtitle,
     alternates: {
       canonical: `/features/${feature.slug}`,

@@ -63,13 +63,19 @@ export function CrmSection() {
               Enquiries move to <strong className="text-[#15283F]">Converted</strong> only upon authorized booking confirmation, or can be marked <strong className="text-[#15283F]">Lost</strong> or <strong className="text-[#15283F]">Cancelled</strong>.
             </p>
 
-            <div className="mt-7">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
               <Link
-                href="/features/crm"
+                href="/travel-agency-crm"
                 className="inline-flex items-center gap-2 text-sm font-bold text-[#15283F] border-b-2 border-[#4F46E5] pb-0.5 hover:text-[#4F46E5] transition-colors"
               >
-                <span>Explore CRM &amp; Enquiry Management</span>
+                <span>Explore Travel Agency CRM</span>
                 <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/features/crm"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] hover:underline"
+              >
+                <span>CRM Feature Specs</span>
               </Link>
             </div>
           </Reveal>

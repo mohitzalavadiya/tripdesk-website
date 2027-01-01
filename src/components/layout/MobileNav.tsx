@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
 import {
   PRODUCT_NAV_ITEMS,
+  SOLUTIONS_NAV_ITEMS,
   RESOURCES_NAV_ITEMS,
   APP_SIGNUP_URL,
   APP_LOGIN_URL,
@@ -109,6 +110,31 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
               </p>
               <div className="space-y-0.5">
                 {PRODUCT_NAV_ITEMS.map((link) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-[#EEF2FF] text-[#4F46E5] font-semibold'
+                          : 'text-[#15283F] hover:bg-[#F4F7FA]'
+                      }`}
+                      onClick={onClose}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Solutions
+              </p>
+              <div className="space-y-0.5">
+                {SOLUTIONS_NAV_ITEMS.map((link) => {
                   const isActive = pathname === link.href;
                   return (
                     <Link
