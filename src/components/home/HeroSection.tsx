@@ -16,7 +16,8 @@ export function HeroSection() {
             src="/images/hero-horizon.jpg"
             alt="Misty mountain valley and tranquil lake at golden dawn"
             fill
-            priority
+            loading="eager"
+            quality={60}
             sizes="100vw"
             className="object-cover object-center opacity-55"
           />

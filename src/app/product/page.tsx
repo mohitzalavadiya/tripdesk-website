@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
-import { APP_SIGNUP_URL, BRAND, PRODUCT_MODULES } from '@/lib/constants';
+import { APP_SIGNUP_URL, BRAND, CANONICAL_SITE_URL, PRODUCT_MODULES } from '@/lib/constants';
 import {
   ArrowRight,
   Inbox,
@@ -16,12 +16,39 @@ import {
   Globe,
 } from 'lucide-react';
 
+const PRODUCT_TITLE = 'Product Overview — Connected Travel Agency Platform';
+const PRODUCT_OG_TITLE = `${PRODUCT_TITLE} | ${BRAND.name}`;
+const PRODUCT_DESCRIPTION =
+  'See how Your Travel Desk connects CRM enquiries, follow-ups, trip workspaces, quotations, bookings, rate sheets, finance, reports, and client portals in one platform.';
+const PRODUCT_OG_IMAGE = `${CANONICAL_SITE_URL}/images/product/product-dashboard-showcase.webp`;
+
 export const metadata: Metadata = {
-  title: 'Product Overview — Connected Travel Agency Platform',
-  description:
-    'See how Your Travel Desk connects CRM enquiries, follow-ups, trip workspaces, quotations, bookings, rate sheets, finance, reports, and client portals in one platform.',
+  title: PRODUCT_TITLE,
+  description: PRODUCT_DESCRIPTION,
   alternates: {
     canonical: '/product',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: `${CANONICAL_SITE_URL}/product`,
+    title: PRODUCT_OG_TITLE,
+    description: PRODUCT_DESCRIPTION,
+    siteName: BRAND.name,
+    images: [
+      {
+        url: PRODUCT_OG_IMAGE,
+        width: 1600,
+        height: 920,
+        alt: 'Your Travel Desk Executive Dashboard Overview',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: PRODUCT_OG_TITLE,
+    description: PRODUCT_DESCRIPTION,
+    images: [PRODUCT_OG_IMAGE],
   },
 };
 
