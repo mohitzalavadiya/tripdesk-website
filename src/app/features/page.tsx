@@ -12,6 +12,7 @@ import {
   CRM_FEATURES,
   CRM_PIPELINE_STAGES,
 } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 import {
   Compass,
   FileText,
@@ -30,14 +31,12 @@ import {
   LucideIcon,
 } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Features — Travel Agency CRM & Management Modules',
   description:
     'Explore Your Travel Desk features: travel agency CRM, enquiry pipeline, follow-ups, trip workspaces, quotations, confirmed bookings, supplier rate sheets, invoices, and reports.',
-  alternates: {
-    canonical: '/features',
-  },
-};
+  path: '/features',
+});
 
 const CRM_ICONS: Record<string, LucideIcon> = {
   Inbox,

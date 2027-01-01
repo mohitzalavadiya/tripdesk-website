@@ -8,6 +8,7 @@ import { ScreenshotFrame } from '@/components/ui/ScreenshotFrame';
 import { FaqAccordion } from '@/components/ui/FaqAccordion';
 import { APP_SIGNUP_URL, BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
 import { FEATURE_DETAILS, FEATURE_SLUGS } from '@/lib/featuresData';
+import { buildPageMetadata } from '@/lib/metadata';
 import { ArrowRight, CheckCircle2, ChevronRight, AlertCircle } from 'lucide-react';
 
 interface FeatureDetailPageProps {
@@ -27,13 +28,13 @@ export async function generateMetadata({
     return { title: 'Feature Not Found' };
   }
 
-  return {
-    title: `${feature.eyebrow}`,
+  return buildPageMetadata({
+    title: feature.eyebrow,
     description: feature.subtitle,
-    alternates: {
-      canonical: `/features/${feature.slug}`,
-    },
-  };
+    path: `/features/${feature.slug}`,
+    image: feature.screenshot ?? undefined,
+    imageAlt: feature.screenshot ? feature.screenshotAlt : undefined,
+  });
 }
 
 export default async function FeatureDetailPage({ params }: FeatureDetailPageProps) {

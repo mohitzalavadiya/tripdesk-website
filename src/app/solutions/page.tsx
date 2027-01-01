@@ -5,16 +5,15 @@ import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import { APP_SIGNUP_URL, BRAND } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 import { ArrowRight, Briefcase, Compass, MapPin, Globe, CheckCircle2 } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Solutions — For Travel Agencies, Tour Operators & DMCs',
   description:
     'Discover how Your Travel Desk supports travel agencies, customized holiday planners, independent tour operators, and destination management companies.',
-  alternates: {
-    canonical: '/solutions',
-  },
-};
+  path: '/solutions',
+});
 
 const SEGMENTS = [
   {
@@ -85,7 +84,7 @@ export default function SolutionsPage() {
                 >
                   <div>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#15283F] text-[#A5B4FC]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#15283F] text-[#A5B4FC]">
                         <Icon className="h-5 w-5" />
                       </div>
                       <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#15283F]">

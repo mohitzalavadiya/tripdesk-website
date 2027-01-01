@@ -1,0 +1,68 @@
+# Your Travel Desk
+
+> Travel agency management software with built-in CRM, currently free to use. Run customer enquiries, follow-ups, day-wise itineraries, quotations, confirmed bookings, supplier rate sheets, invoices, and payment ledgers in one connected web workspace.
+
+- **Website:** https://yourtraveldesk.in
+- **Application:** https://app.yourtraveldesk.in
+- **Instagram:** https://www.instagram.com/yourtraveldesk.in/
+- **Support Email:** supportyourtraveldesk@gmail.com
+- **Operator:** Mohit Zalavadiya (Surat, Gujarat, India)
+- **Pricing Status:** Currently free to use (no subscription fee)
+
+## Who It Is For
+
+- Travel agencies managing inbound, domestic, or outbound enquiries
+- Customized holiday planners building multi-day itineraries and proposals
+- Independent tour operators coordinating hotels, vehicles, and dispatches
+- Destination management companies (DMCs) managing contracted supplier rate sheets
+
+## Core Capabilities
+
+- **CRM, Enquiries & Follow-ups:** Enquiry intake, pipeline stages (New, Contacted, Qualified, Follow-Up, Quotation Sent, Negotiation, Converted, Lost, Cancelled), overdue/today/upcoming follow-up queues, customer profiles, and interaction timelines.
+- **Trip Workspaces & Itineraries:** Day-wise multi-day itineraries, destinations, passenger lists, hotel stays, vehicle transfers, and activities.
+- **Quotations & Commercial Proposals:** Trip-linked quotations with configurable markups, discounts, taxes, status tracking (Draft, Sent, Viewed, Accepted), and shareable read-only client links.
+- **Bookings & Operations:** Confirmed bookings converted from accepted quotations, hotel/vehicle dispatches, and travel documents/vouchers.
+- **Suppliers & Rate Sheets:** Destinations, hotels, room types, meal plans, vehicles, activities, and contracted seasonal rate sheets.
+- **Finance & Payments:** Booking invoices with tax/GST support, partial customer payments, outstanding receivables, and supplier payables.
+- **Reports & Analytics:** Executive dashboard metrics (bookings, collections, gross profit, conversion funnel) with CSV and PDF exports.
+- **Client Portals & Agency Branding:** Agency logo and name displayed on supported client-facing quotations, itineraries, and vouchers.
+
+## Product & Feature Pages
+
+- [Product Overview](https://yourtraveldesk.in/product): Connected platform architecture across CRM, trips, quotes, bookings, and finance.
+- [Travel Agency Management Software](https://yourtraveldesk.in/travel-agency-management-software): Full overview of managing travel agency operations in one workspace.
+- [Travel Agency CRM](https://yourtraveldesk.in/travel-agency-crm): Enquiry pipeline, follow-up queues, and booking conversion workflow.
+- [Travel Quotation & Itinerary Management](https://yourtraveldesk.in/travel-quotation-and-itinerary-management): Day-wise planning, rate sheets, and client proposals.
+- [Solutions by Agency Type](https://yourtraveldesk.in/solutions): Workflows for travel agencies, holiday planners, tour operators, and DMCs.
+- [All Features](https://yourtraveldesk.in/features): Full module catalogue.
+- [CRM & Enquiries Feature](https://yourtraveldesk.in/features/crm): Enquiry management, follow-ups, and customer profiles.
+- [Trips & Itineraries Feature](https://yourtraveldesk.in/features/trips): Multi-day trip workspaces.
+- [Quotations Feature](https://yourtraveldesk.in/features/quotations): Trip-linked commercial proposals.
+- [Bookings & Operations Feature](https://yourtraveldesk.in/features/bookings): Confirmed bookings and travel vouchers.
+- [Suppliers & Rate Sheets Feature](https://yourtraveldesk.in/features/suppliers): Hotels, vehicles, activities, and tariffs.
+- [Finance & Payments Feature](https://yourtraveldesk.in/features/finance): Invoices, partial payments, receivables, and payables.
+- [Reports & Analytics Feature](https://yourtraveldesk.in/features/reports): Executive dashboard and exports.
+- [Customer Quotation & Trip Portals](https://yourtraveldesk.in/features/portals): Branded shareable client links.
+- [How It Works](https://yourtraveldesk.in/how-it-works): 6-step workflow from enquiry to invoice and payment tracking.
+
+## Resources & Editorial Guides
+
+- [Resources Library](https://yourtraveldesk.in/resources): Operational guides and playbooks for travel agencies.
+- [Blog](https://yourtraveldesk.in/blog): Practical articles on CRM, itineraries, quotations, and agency finance.
+- [Travel Enquiry Follow-Up Workflow](https://yourtraveldesk.in/blog/travel-enquiry-follow-up-workflow): Standardizing intake briefs, pipeline stages, and follow-up queues.
+- [Structuring Multi-Day Travel Itineraries](https://yourtraveldesk.in/blog/structuring-multi-day-travel-itineraries): Building clear, client-ready itineraries.
+- [Tracking Partial Payments & Supplier Payables](https://yourtraveldesk.in/blog/tracking-partial-payments-and-supplier-payables): Managing booking collections and vendor payouts.
+- [Preparing Accurate Travel Quotations](https://yourtraveldesk.in/blog/preparing-accurate-travel-quotations): Margin-safe quotation preparation.
+- [Booking Confirmation to Departure Checklist](https://yourtraveldesk.in/blog/booking-confirmation-to-departure-checklist): Operational checklist after quotation acceptance.
+- [Organizing Hotel & Vehicle Rate Sheets](https://yourtraveldesk.in/blog/organizing-hotel-vehicle-rate-sheets): Structuring supplier rates for faster quoting.
+
+## Company, Support & Legal
+
+- [About](https://yourtraveldesk.in/about): Focus, philosophy, and operator details.
+- [FAQ](https://yourtraveldesk.in/faq): Answers on CRM, trips, quotations, bookings, suppliers, and free access.
+- [Request a Demo](https://yourtraveldesk.in/request-demo): Schedule a guided product walkthrough.
+- [Contact](https://yourtraveldesk.in/contact): Support email and contact form.
+- [Privacy Policy](https://yourtraveldesk.in/privacy): Data handling, consent, and Meta Lead Ads disclosures.
+- [Terms of Service](https://yourtraveldesk.in/terms): Platform terms.
+- [Cookie Policy](https://yourtraveldesk.in/cookies): Browser storage and analytics consent details.
+- [Data Deletion Instructions](https://yourtraveldesk.in/data-deletion): Meta integration disconnection and deletion process.

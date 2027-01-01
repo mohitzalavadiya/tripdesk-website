@@ -4,25 +4,16 @@ import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { BRAND } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 import { Mail, Calendar, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Contact Support — Free Travel Agency Software Help',
   description:
     'Contact Your Travel Desk for free travel agency management software support, CRM onboarding guidance, product questions, or a personalized demo walkthrough.',
-  alternates: {
-    canonical: '/contact',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: 'https://yourtraveldesk.in/contact',
-    title: 'Contact Support — Free Travel Agency Software Help | Your Travel Desk',
-    description:
-      'Contact Your Travel Desk for free travel agency management software support, CRM onboarding guidance, product questions, or a personalized demo walkthrough.',
-  },
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

@@ -4,17 +4,16 @@ import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { FaqAccordion } from '@/components/ui/FaqAccordion';
 import { FAQ_ITEMS, BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import { ArrowRight, MessageSquare } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Frequently Asked Questions — Your Travel Desk',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Frequently Asked Questions',
   description:
     'Comprehensive answers to questions about Your Travel Desk CRM, enquiry and follow-up management, free access, quotation generation, and onboarding.',
-  alternates: {
-    canonical: '/faq',
-  },
-};
+  path: '/faq',
+});
 
 export default function FaqPage() {
   const categories = Array.from(new Set(FAQ_ITEMS.map((item) => item.category)));

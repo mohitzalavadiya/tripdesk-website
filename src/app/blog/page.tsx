@@ -5,16 +5,15 @@ import Image from 'next/image';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { BLOG_ARTICLES } from '@/lib/blogData';
+import { buildPageMetadata } from '@/lib/metadata';
 import { ArrowRight, Clock } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Blog — Travel Agency Operations, CRM & Guides',
   description:
     'Original editorial articles for travel agency owners and operators on CRM follow-ups, multi-day itinerary design, quotations, and payment tracking.',
-  alternates: {
-    canonical: '/blog',
-  },
-};
+  path: '/blog',
+});
 
 export default function BlogPage() {
   return (
@@ -27,7 +26,7 @@ export default function BlogPage() {
           titleAs="h1"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-10">
           {BLOG_ARTICLES.map((article) => (
             <Link
               key={article.slug}
@@ -40,7 +39,7 @@ export default function BlogPage() {
                     src={article.image}
                     alt={article.imageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
@@ -55,9 +54,9 @@ export default function BlogPage() {
                 )}
               </div>
               <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#4F46E5]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-[#4F46E5]">
                   <span>{article.category}</span>
-                  <span className="inline-flex items-center gap-1 text-slate-500 font-medium normal-case tracking-normal">
+                  <span className="inline-flex items-center gap-1 text-slate-500 font-medium normal-case tracking-normal shrink-0">
                     <Clock className="h-3 w-3" />
                     {article.readTime}
                   </span>

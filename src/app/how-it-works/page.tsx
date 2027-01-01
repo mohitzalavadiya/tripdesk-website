@@ -6,6 +6,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import { ScreenshotFrame } from '@/components/ui/ScreenshotFrame';
 import { BRAND, APP_SIGNUP_URL } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 import {
   Inbox,
   CalendarClock,
@@ -17,14 +18,12 @@ import {
   Info,
 } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'How It Works — CRM & Travel Agency Workflow',
   description:
     'See how Your Travel Desk connects customer enquiries and follow-ups with trip planning, quotations, confirmed bookings, invoices, and payment tracking.',
-  alternates: {
-    canonical: '/how-it-works',
-  },
-};
+  path: '/how-it-works',
+});
 
 const STEP_DETAILS = [
   {

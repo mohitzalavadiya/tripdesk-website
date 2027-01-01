@@ -4,16 +4,15 @@ import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import { BRAND, APP_SIGNUP_URL } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'About Us — Purpose-Built Travel SaaS',
   description:
     'Learn about Your Travel Desk, a focused SaaS operating system engineered to eliminate spreadsheet chaos for independent travel agencies and tour operators.',
-  alternates: {
-    canonical: '/about',
-  },
-};
+  path: '/about',
+});
 
 const PRINCIPLES = [
   {

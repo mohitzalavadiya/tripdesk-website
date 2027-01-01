@@ -5,15 +5,14 @@ import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CookiePreferencesButton } from '@/components/analytics/CookiePreferencesButton';
 import { BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy',
   description:
     'Privacy Policy for Your Travel Desk marketing website and SaaS platform. Explains data categories, Facebook and Instagram Lead Ads integration, providers, GA4 consent, user rights, and future advertising disclosures.',
-  alternates: {
-    canonical: '/privacy',
-  },
-};
+  path: '/privacy',
+});
 
 const TOC = [
   { id: 'overview', label: '1. Scope & Overview' },

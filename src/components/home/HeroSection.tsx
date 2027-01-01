@@ -19,7 +19,7 @@ export function HeroSection() {
             preload
             fetchPriority="high"
             quality={60}
-            sizes="calc(100vw + 96px)"
+            sizes="100vw"
             className="object-cover object-center opacity-55"
           />
         </ParallaxLayer>

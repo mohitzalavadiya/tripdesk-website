@@ -5,15 +5,14 @@ import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CookiePreferencesButton } from '@/components/analytics/CookiePreferencesButton';
 import { BRAND } from '@/lib/constants';
+import { buildPageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Cookie Policy — Your Travel Desk',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Cookie Policy',
   description:
     'Learn which browser storage, essential technologies, and optional consent-based analytics cookies Your Travel Desk uses, plus future advertising cookie disclosures.',
-  alternates: {
-    canonical: '/cookies',
-  },
-};
+  path: '/cookies',
+});
 
 export default function CookiePolicyPage() {
   return (
@@ -41,20 +40,35 @@ export default function CookiePolicyPage() {
             <p>
               These technologies are required for basic website operation and to honor your privacy choices. They cannot be turned off through the analytics banner:
             </p>
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-[#E6E1D6] bg-white">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="border-b border-[#E6E1D6] bg-[#F7F5F0]/70 text-[#15283F]">
+            <div className="mt-4 rounded-2xl border border-[#E6E1D6] bg-white overflow-hidden">
+              <table className="block sm:table w-full text-left text-xs sm:text-sm">
+                <thead className="hidden sm:table-header-group border-b border-[#E6E1D6] bg-[#F7F5F0]/70 text-[#15283F]">
                   <tr>
-                    <th className="py-3 px-4 font-bold">Key / Mechanism</th>
-                    <th className="py-3 px-4 font-bold">Purpose</th>
-                    <th className="py-3 px-4 font-bold">Duration</th>
+                    <th scope="col" className="py-3 px-4 font-bold">Key / Mechanism</th>
+                    <th scope="col" className="py-3 px-4 font-bold">Purpose</th>
+                    <th scope="col" className="py-3 px-4 font-bold">Duration</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6E1D6]">
-                  <tr>
-                    <td className="py-3 px-4 font-semibold text-[#15283F]">ytd_analytics_consent_v1 (localStorage)</td>
-                    <td className="py-3 px-4">Remembers whether you accepted or rejected optional Google Analytics 4.</td>
-                    <td className="py-3 px-4">Until cleared in browser or updated via Cookie Preferences.</td>
+                <tbody className="block sm:table-row-group divide-y divide-[#E6E1D6]">
+                  <tr className="block sm:table-row p-4 sm:p-0 space-y-3 sm:space-y-0">
+                    <td className="block sm:table-cell sm:py-3 sm:px-4 font-semibold text-[#15283F] break-words">
+                      <span className="block sm:hidden text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-0.5" aria-hidden="true">
+                        Key / Mechanism
+                      </span>
+                      ytd_analytics_consent_v1 (localStorage)
+                    </td>
+                    <td className="block sm:table-cell sm:py-3 sm:px-4">
+                      <span className="block sm:hidden text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-0.5" aria-hidden="true">
+                        Purpose
+                      </span>
+                      Remembers whether you accepted or rejected optional Google Analytics 4.
+                    </td>
+                    <td className="block sm:table-cell sm:py-3 sm:px-4">
+                      <span className="block sm:hidden text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-0.5" aria-hidden="true">
+                        Duration
+                      </span>
+                      Until cleared in browser or updated via Cookie Preferences.
+                    </td>
                   </tr>
                 </tbody>
               </table>

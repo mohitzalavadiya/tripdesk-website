@@ -32,6 +32,31 @@ export function Footer() {
             <p className="mt-3 text-sm text-slate-600 max-w-xs leading-relaxed">
               A simpler way to manage your travel business.
             </p>
+            <div className="mt-4">
+              <a
+                href={BRAND.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Your Travel Desk on Instagram"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#E6E1D6] bg-white/70 px-3 py-1.5 text-xs font-medium text-[#15283F] transition-colors hover:border-[#4F46E5]/40 hover:text-[#4F46E5]"
+              >
+                <svg
+                  className="h-4 w-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>Instagram</span>
+              </a>
+            </div>
           </div>
 
           {/* Middle: Platform */}
