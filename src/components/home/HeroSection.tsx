@@ -16,9 +16,10 @@ export function HeroSection() {
             src="/images/hero-horizon.jpg"
             alt="Misty mountain valley and tranquil lake at golden dawn"
             fill
-            loading="eager"
+            preload
+            fetchPriority="high"
             quality={60}
-            sizes="100vw"
+            sizes="calc(100vw + 96px)"
             className="object-cover object-center opacity-55"
           />
         </ParallaxLayer>
@@ -107,8 +108,9 @@ export function HeroSection() {
                 src="/images/product/product-dashboard-showcase.webp"
                 alt="Your Travel Desk Executive Dashboard Overview"
                 fill
-                priority
-                sizes="(max-width: 1200px) 100vw, 1140px"
+                loading="eager"
+                fetchPriority="low"
+                sizes="(max-width: 1200px) calc(100vw - 44px), 1120px"
                 className="object-cover object-top"
               />
             </div>

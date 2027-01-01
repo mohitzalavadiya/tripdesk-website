@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const STATIC_ASSET_CACHE = [
   {
     key: "Cache-Control",
-    value: "public, max-age=604800, stale-while-revalidate=2592000",
+    value: "public, max-age=2592000, stale-while-revalidate=31536000",
   },
 ];
 

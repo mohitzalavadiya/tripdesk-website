@@ -45,7 +45,8 @@ export function TravelRealitySection() {
                     src="/images/intro-resort.jpg"
                     alt="Boutique resort courtyard and infinity pool at golden hour"
                     fill
-                    sizes="(max-width: 1024px) 58vw, 38vw"
+                    quality={60}
+                    sizes="(max-width: 640px) 52vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 hover:scale-105"
                   />
                 </div>
@@ -58,7 +59,8 @@ export function TravelRealitySection() {
                   src="/images/intro-road.jpg"
                   alt="Scenic winding Himalayan mountain road at sunrise"
                   fill
-                  sizes="(max-width: 1024px) 42vw, 28vw"
+                  quality={60}
+                  sizes="(max-width: 640px) 38vw, (max-width: 1024px) 36vw, 24vw"
                   className="object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>

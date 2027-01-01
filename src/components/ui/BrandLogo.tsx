@@ -30,7 +30,8 @@ export function BrandLogo({
           width={36}
           height={36}
           className="h-9 w-9 shrink-0 rounded-lg shadow-sm"
-          priority
+          loading="eager"
+          fetchPriority="low"
         />
       ) : isDark ? (
         <div className="flex items-center gap-2.5">
@@ -60,7 +61,8 @@ export function BrandLogo({
             width={160}
             height={40}
             className="h-10 sm:h-12 w-auto shrink-0 max-w-44 sm:max-w-none"
-            priority
+            loading="eager"
+            fetchPriority="low"
           />
         </div>
       )}

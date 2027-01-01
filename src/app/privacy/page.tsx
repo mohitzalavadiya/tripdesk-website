@@ -7,7 +7,7 @@ import { CookiePreferencesButton } from '@/components/analytics/CookiePreference
 import { BRAND, CANONICAL_SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — Your Travel Desk',
+  title: 'Privacy Policy',
   description:
     'Privacy Policy for Your Travel Desk marketing website and SaaS platform. Explains data categories, Facebook and Instagram Lead Ads integration, providers, GA4 consent, user rights, and future advertising disclosures.',
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const TOC = [
   { id: 'overview', label: '1. Scope & Overview' },
   { id: 'marketing-site', label: '2. Marketing Website Data' },
-  { id: 'saas-app', label: '3. TripDesk SaaS Application Data' },
+  { id: 'saas-app', label: '3. Your Travel Desk SaaS Application Data' },
   { id: 'meta-lead-ads', label: '4. Facebook & Instagram Lead Ads Integration' },
   { id: 'providers', label: '5. Infrastructure & Third-Party Platforms' },
   { id: 'analytics', label: '6. Cookies & Google Analytics 4' },
@@ -114,7 +114,7 @@ export default function PrivacyPage() {
 
           <section id="saas-app" className="scroll-mt-24">
             <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3">
-              3. TripDesk SaaS Application Data
+              3. Your Travel Desk SaaS Application Data
             </h2>
             <p>
               Within the authenticated travel agency application (<code>app.yourtraveldesk.in</code>), agencies and their authorized staff may enter, store, and manage operational business data, including:
@@ -154,7 +154,7 @@ export default function PrivacyPage() {
               <li>Available advertising attribution identifiers and names (such as ad ID, ad name, ad-set ID, ad-set name, campaign ID, and campaign name).</li>
             </ul>
             <p className="mt-3">
-              <strong>How the information is used:</strong> Retrieved submissions are imported into the connected agency&apos;s TripDesk workspace as CRM customer and enquiry records. The agency and its authorised staff use that information to respond to the travel enquiry, contact the prospective customer, and assist with travel planning. {BRAND.name} does <strong>not</strong> use an agency&apos;s lead information for {BRAND.name}&apos;s own advertising or marketing.
+              <strong>How the information is used:</strong> Retrieved submissions are imported into the connected agency&apos;s Your Travel Desk workspace as CRM customer and enquiry records. The agency and its authorised staff use that information to respond to the travel enquiry, contact the prospective customer, and assist with travel planning. {BRAND.name} does <strong>not</strong> use an agency&apos;s lead information for {BRAND.name}&apos;s own advertising or marketing.
             </p>
             <p className="mt-3">
               <strong>Roles &amp; responsibilities:</strong> Each connected travel agency independently owns and manages its CRM records and is responsible for holding the appropriate authority, providing required privacy notices, and maintaining a lawful basis to collect, access, and use Instant Form submissions. {BRAND.name} processes this information to provide the CRM integration and related software services on behalf of the connected agency.
@@ -183,7 +183,7 @@ export default function PrivacyPage() {
             </p>
             <ul className="mt-3 list-disc pl-5 space-y-2">
               <li><strong>Resend:</strong> Outbound email delivery for marketing contact and demo request notifications.</li>
-              <li><strong>Supabase:</strong> Authentication, session management, and supporting backend infrastructure for the TripDesk SaaS application.</li>
+              <li><strong>Supabase:</strong> Authentication, session management, and supporting backend infrastructure for the Your Travel Desk SaaS application.</li>
               <li><strong>PostgreSQL database &amp; cloud hosting:</strong> Application hosting, edge delivery, and relational database storage for SaaS workspaces.</li>
               <li><strong>Google Analytics 4 (optional, consent-gated):</strong> Aggregate website traffic measurement on the marketing site only after explicit opt-in consent.</li>
             </ul>
@@ -300,7 +300,7 @@ export default function PrivacyPage() {
               Depending on your relationship with us and applicable law—including India&apos;s <strong>Digital Personal Data Protection Act, 2023</strong> and the <strong>Digital Personal Data Protection Rules, 2025</strong> (which take effect on a phased commencement timeline)—you may request access to, correction of, or erasure of personal information we hold about you, withdraw consent where processing relies on consent, or raise a privacy grievance.
             </p>
             <p className="mt-3">
-              If your information was entered into an agency&apos;s TripDesk workspace, we recommend contacting that travel agency directly first, as the agency manages its own customer records. For marketing website submissions or direct platform enquiries, please contact{' '}
+              If your information was entered into an agency&apos;s Your Travel Desk workspace, we recommend contacting that travel agency directly first, as the agency manages its own customer records. For marketing website submissions or direct platform enquiries, please contact{' '}
               <a
                 href={`mailto:${BRAND.contactEmail}`}
                 className="text-[#4F46E5] font-semibold underline hover:text-[#4338CA]"
