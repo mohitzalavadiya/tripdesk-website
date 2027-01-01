@@ -28,7 +28,7 @@ import {
 const PAGE_URL = `${CANONICAL_SITE_URL}/travel-agency-management-software`;
 
 export const metadata: Metadata = {
-  title: 'Travel Agency Management Software for India',
+  title: 'Travel Agency Software for India',
   description:
     'Manage travel enquiries, CRM follow-ups, day-wise itineraries, quotations, bookings, rate sheets, GST invoices, and payments in one free-to-use workspace.',
   alternates: {
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: PAGE_URL,
-    title: 'Travel Agency Management Software for India & Beyond | Your Travel Desk',
+    title: 'Travel Agency Software for India | Your Travel Desk',
     description:
-      'Replace scattered spreadsheets, Word itineraries, and chat threads with connected CRM, trips, quotations, bookings, invoices, and reports. Currently free to use.',
+      'Manage travel enquiries, CRM follow-ups, day-wise itineraries, quotations, bookings, rate sheets, GST invoices, and payments in one free-to-use workspace.',
     siteName: BRAND.name,
     images: [
       {
@@ -256,7 +256,7 @@ export default function TravelAgencyManagementSoftwarePage() {
                 <span>Cloud SaaS • Currently Free to Use</span>
               </div>
               <h1 className="font-editorial text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.1]">
-                Travel Agency Management Software Built for Daily Operations.
+                Travel Agency Management Software for Indian Travel Businesses
               </h1>
               <p className="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed">
                 Manage enquiries, CRM follow-ups, day-wise itineraries, supplier rate sheets, quotations, confirmed bookings, GST/tax invoices, and payment ledgers from one connected browser workspace — without subscription fees or enterprise bloat.

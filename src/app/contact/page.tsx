@@ -9,7 +9,7 @@ import { Mail, Calendar, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact Support — Free Travel Agency Software Help',
+  title: 'Contact Support',
   description:
     'Contact Your Travel Desk for free travel agency management software support, CRM onboarding guidance, product questions, or a personalized demo walkthrough.',
   path: '/contact',

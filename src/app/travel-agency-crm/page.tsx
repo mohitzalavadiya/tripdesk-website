@@ -27,7 +27,7 @@ import {
 const PAGE_URL = `${CANONICAL_SITE_URL}/travel-agency-crm`;
 
 export const metadata: Metadata = {
-  title: 'Travel Agency CRM — Enquiries & Follow-ups',
+  title: 'Travel Agency CRM Software',
   description:
     'Organize travel enquiries, overdue and upcoming follow-ups, customer profiles, interaction history, and booking conversions in one free travel agency CRM.',
   alternates: {
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: PAGE_URL,
-    title: 'Travel Agency CRM — Enquiry, Follow-up & Lead Pipeline Software | Your Travel Desk',
+    title: 'Travel Agency CRM Software | Your Travel Desk',
     description:
-      'Stop losing travel enquiries across chat threads and spreadsheets. Track leads from New through Converted upon booking confirmation inside one travel CRM.',
+      'Organize travel enquiries, overdue and upcoming follow-ups, customer profiles, interaction history, and booking conversions in one free travel agency CRM.',
     siteName: BRAND.name,
     images: [
       {

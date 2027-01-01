@@ -16,10 +16,10 @@ import {
   Globe,
 } from 'lucide-react';
 
-const PRODUCT_TITLE = 'Product Overview — Connected Travel Agency Platform';
+const PRODUCT_TITLE = 'Product Architecture & Modules';
 const PRODUCT_OG_TITLE = `${PRODUCT_TITLE} | ${BRAND.name}`;
 const PRODUCT_DESCRIPTION =
-  'See how Your Travel Desk connects CRM enquiries, follow-ups, trip workspaces, quotations, bookings, rate sheets, finance, reports, and client portals in one platform.';
+  'See how Your Travel Desk connects CRM enquiries, trips, quotations, bookings, rate sheets, GST invoices, payments, and client portals in one free workspace.';
 const PRODUCT_OG_IMAGE = `${CANONICAL_SITE_URL}/images/product/product-dashboard-showcase.webp`;
 
 export const metadata: Metadata = {
@@ -201,6 +201,100 @@ export default function ProductPage() {
                     className="object-cover object-top"
                   />
                 </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E6E1D6]">
+        <Container size="default">
+          <div className="max-w-3xl mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#4F46E5]">
+              Workflow Relationships
+            </span>
+            <h2 className="mt-2 font-editorial text-3xl sm:text-4xl font-semibold text-[#15283F]">
+              How records move through the platform.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Every module shares the same underlying agency records so teams do not re-type customer details, travel dates, or pricing across disconnected spreadsheets.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-2xl border border-[#E6E1D6] bg-[#F7F5F0] p-6">
+              <h3 className="text-base font-bold text-[#15283F]">
+                Connected Entity Chain
+              </h3>
+              <ul className="mt-4 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <li>
+                  <strong className="text-[#15283F]">Enquiry → Trip Workspace:</strong>{' '}
+                  Converting a qualified{' '}
+                  <Link href="/features/crm" className="text-[#4F46E5] font-semibold hover:underline">
+                    CRM enquiry
+                  </Link>{' '}
+                  carries traveler counts, destinations, and contact details directly into a{' '}
+                  <Link href="/features/trips" className="text-[#4F46E5] font-semibold hover:underline">
+                    trip workspace
+                  </Link>.
+                </li>
+                <li>
+                  <strong className="text-[#15283F]">Trip → Quotation:</strong>{' '}
+                  Assemble{' '}
+                  <Link href="/features/quotations" className="text-[#4F46E5] font-semibold hover:underline">
+                    commercial proposals
+                  </Link>{' '}
+                  from trip items and your own{' '}
+                  <Link href="/features/suppliers" className="text-[#4F46E5] font-semibold hover:underline">
+                    hotel, vehicle, and activity rate sheets
+                  </Link>{' '}
+                  with configurable markups, discounts, and taxes.
+                </li>
+                <li>
+                  <strong className="text-[#15283F]">Quotation → Booking &amp; Documents:</strong>{' '}
+                  Accepted quotes become confirmed{' '}
+                  <Link href="/features/bookings" className="text-[#4F46E5] font-semibold hover:underline">
+                    bookings
+                  </Link>{' '}
+                  explicitly—never silently—with reference numbers, vouchers, and shared{' '}
+                  <Link href="/features/portals" className="text-[#4F46E5] font-semibold hover:underline">
+                    client portals
+                  </Link>.
+                </li>
+                <li>
+                  <strong className="text-[#15283F]">Booking → Invoices, Payments &amp; Reports:</strong>{' '}
+                  Issue GST-ready invoices, record partial customer installments and supplier payables in{' '}
+                  <Link href="/features/finance" className="text-[#4F46E5] font-semibold hover:underline">
+                    finance
+                  </Link>
+                  , and review collections and margins inside{' '}
+                  <Link href="/features/reports" className="text-[#4F46E5] font-semibold hover:underline">
+                    reports
+                  </Link>.
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-[#E6E1D6] bg-[#F7F5F0] p-6">
+              <h3 className="text-base font-bold text-[#15283F]">
+                Intended Users &amp; Product Boundaries
+              </h3>
+              <p className="mt-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                {BRAND.name} is designed for independent travel agencies, customized holiday planners, tour operators, and DMCs that manage client-specific itineraries and negotiated supplier rates.
+              </p>
+              <p className="mt-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                It intentionally stays focused on agency operations rather than trying to replace global distribution systems. Specifically, it does <strong className="text-[#15283F]">not</strong> bundle live GDS/flight-ticketing APIs, preloaded global hotel databases, built-in WhatsApp Business API messaging, AI call recording, or AI-generated itineraries. Agencies can optionally import Facebook and Instagram Instant Form Lead Ads enquiries into the CRM.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold">
+                <Link href="/solutions" className="text-[#4F46E5] hover:underline">
+                  Solutions by agency type →
+                </Link>
+                <Link href="/how-it-works" className="text-[#15283F] hover:text-[#4F46E5]">
+                  6-step workflow →
+                </Link>
+                <Link href="/about" className="text-[#15283F] hover:text-[#4F46E5]">
+                  About {BRAND.name} →
+                </Link>
               </div>
             </div>
           </div>

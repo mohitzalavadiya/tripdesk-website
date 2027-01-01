@@ -19,13 +19,21 @@ export function ResourcesPreviewSection() {
               Practical guides for modern travel agencies.
             </h2>
           </div>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-white border-b-2 border-[#A5B4FC] pb-0.5 hover:text-[#A5B4FC] transition-colors shrink-0"
-          >
-            <span>Browse all articles</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-5 shrink-0">
+            <Link
+              href="/resources"
+              className="text-sm font-semibold text-slate-200 hover:text-[#A5B4FC] transition-colors"
+            >
+              Resource library
+            </Link>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-white border-b-2 border-[#A5B4FC] pb-0.5 hover:text-[#A5B4FC] transition-colors"
+            >
+              <span>Browse all articles</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">

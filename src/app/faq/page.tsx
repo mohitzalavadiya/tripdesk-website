@@ -81,7 +81,15 @@ export default function FaqPage() {
           </div>
           <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#15283F] tracking-tight">Still have questions?</h3>
           <p className="mt-2 text-xs sm:text-base text-slate-600 max-w-md mx-auto font-normal">
-            Our team is happy to discuss your agency&apos;s workflow or arrange a live product walkthrough.
+            Explore the{' '}
+            <Link href="/product" className="font-semibold text-[#4F46E5] hover:underline">
+              product overview
+            </Link>{' '}
+            and{' '}
+            <Link href="/resources" className="font-semibold text-[#4F46E5] hover:underline">
+              agency guides
+            </Link>
+            , or arrange a live walkthrough with our team.
           </p>
           <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <Link

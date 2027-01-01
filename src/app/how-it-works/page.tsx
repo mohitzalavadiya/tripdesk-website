@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'How It Works — CRM & Travel Agency Workflow',
+  title: 'How It Works — Agency Workflow',
   description:
     'See how Your Travel Desk connects customer enquiries and follow-ups with trip planning, quotations, confirmed bookings, invoices, and payment tracking.',
   path: '/how-it-works',

@@ -52,6 +52,12 @@ export function ProductOverviewSection() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
+              href="/product"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15283F] hover:text-[#4F46E5]"
+            >
+              <span>Product Architecture</span>
+            </Link>
+            <Link
               href="/travel-quotation-and-itinerary-management"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] hover:underline"
             >

@@ -32,9 +32,9 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Features — Travel Agency CRM & Management Modules',
+  title: 'CRM & Travel Agency Software Features',
   description:
-    'Explore Your Travel Desk features: travel agency CRM, enquiry pipeline, follow-ups, trip workspaces, quotations, confirmed bookings, supplier rate sheets, invoices, and reports.',
+    'Explore verified Your Travel Desk modules: CRM enquiries, follow-ups, trip itineraries, quotations, bookings, rate sheets, GST invoices, and reports.',
   path: '/features',
 });
 

@@ -9,7 +9,7 @@ import { buildPageMetadata } from '@/lib/metadata';
 import { ArrowRight, Clock } from 'lucide-react';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Blog — Travel Agency Operations, CRM & Guides',
+  title: 'Travel Agency Operations Blog',
   description:
     'Original editorial articles for travel agency owners and operators on CRM follow-ups, multi-day itinerary design, quotations, and payment tracking.',
   path: '/blog',

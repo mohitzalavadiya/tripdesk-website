@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
@@ -111,6 +112,35 @@ export default function AboutPage() {
                 <span>{BRAND.primaryCta}</span>
                 <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#E6E1D6] bg-white p-6 sm:p-8 shadow-2xs">
+            <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#15283F] mb-3 tracking-tight">
+              Product Transparency &amp; Helpful Links
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              We publish only capabilities that exist in the working application and keep legal, privacy, and data-handling policies easy to inspect. {BRAND.name} focuses on CRM, itineraries, quotations, bookings, supplier rate sheets, GST-ready invoicing, and payment ledgers—without claiming GDS flight APIs, preloaded hotel databases, or built-in WhatsApp Business API sending.
+            </p>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-semibold">
+              <Link href="/product" className="text-[#4F46E5] hover:underline">
+                Product architecture &amp; modules →
+              </Link>
+              <Link href="/features" className="text-[#4F46E5] hover:underline">
+                Full feature catalogue →
+              </Link>
+              <Link href="/solutions" className="text-[#4F46E5] hover:underline">
+                Solutions by agency type →
+              </Link>
+              <Link href="/resources" className="text-[#4F46E5] hover:underline">
+                Travel agency guides &amp; resources →
+              </Link>
+              <Link href="/privacy" className="text-[#15283F] hover:text-[#4F46E5]">
+                Privacy Policy →
+              </Link>
+              <Link href="/contact" className="text-[#15283F] hover:text-[#4F46E5]">
+                Contact support →
+              </Link>
             </div>
           </div>
         </div>
