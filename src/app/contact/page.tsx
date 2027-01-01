@@ -8,11 +8,19 @@ import { Mail, Calendar, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Contact Support & Inquiries — Your Travel Desk',
+  title: 'Contact Support — Free Travel Agency Software Help',
   description:
-    'Get in touch with the Your Travel Desk team for product assistance, CRM questions, and onboarding guidance.',
+    'Contact Your Travel Desk for free travel agency management software support, CRM onboarding guidance, product questions, or a personalized demo walkthrough.',
   alternates: {
     canonical: '/contact',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://yourtraveldesk.in/contact',
+    title: 'Contact Support — Free Travel Agency Software Help | Your Travel Desk',
+    description:
+      'Contact Your Travel Desk for free travel agency management software support, CRM onboarding guidance, product questions, or a personalized demo walkthrough.',
   },
 };
 

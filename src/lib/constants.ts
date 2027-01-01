@@ -69,19 +69,24 @@ export const PRODUCT_NAV_ITEMS = [
 
 export const SOLUTIONS_NAV_ITEMS = [
   {
+    label: 'Travel Agency Management Software',
+    description: 'Complete guide to running agency operations in one workspace',
+    href: '/travel-agency-management-software',
+  },
+  {
+    label: 'Travel Agency CRM',
+    description: 'Enquiry pipeline, follow-up queues, and booking conversion',
+    href: '/travel-agency-crm',
+  },
+  {
+    label: 'Quotations & Itineraries',
+    description: 'Day-wise trip planning, rate sheets, and client proposals',
+    href: '/travel-quotation-and-itinerary-management',
+  },
+  {
     label: 'Solutions by Agency Type',
     description: 'Travel agencies, holiday planners, operators, and DMCs',
     href: '/solutions',
-  },
-  {
-    label: 'Owner & Team Benefits',
-    description: 'Role-based permissions for agency owners and staff',
-    href: '/#team-benefits',
-  },
-  {
-    label: 'Enquiry-to-Booking Workflow',
-    description: 'Step-by-step connected travel agency lifecycle',
-    href: '/how-it-works',
   },
 ] as const;
 
